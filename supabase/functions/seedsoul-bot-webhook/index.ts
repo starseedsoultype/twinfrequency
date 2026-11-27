@@ -1,6 +1,6 @@
 // seedsoul-bot-webhook v7 — @SeedSoulTest_bot
 //
-// Replaces the ManyChat webhook. Jobs:
+// Telegram bot webhook. Jobs:
 //   1. Record everyone who opens the bot into telegram_subscribers
 //   2. Deliver the welcome photo and the free relationships guide on /start
 //   3. Ask where the person is in their connection, and answer per stage
