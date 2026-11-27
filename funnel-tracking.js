@@ -1,7 +1,7 @@
 (function () {
-  function mcEvent(eventName) {
-    if (window.fbq) {
-      window.fbq('trackCustom', eventName, { page: window.location.pathname });
+  function gaEvent(eventName) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, { page: window.location.pathname });
     }
   }
 
@@ -22,7 +22,7 @@
       [/\/congratulations\.html$/, 'tf_app_result_viewed'],
     ];
     for (var i = 0; i < pages.length; i++) {
-      if (pages[i][0].test(path)) { mcEvent(pages[i][1]); break; }
+      if (pages[i][0].test(path)) { gaEvent(pages[i][1]); break; }
     }
 
     document.addEventListener('click', function (event) {
@@ -31,10 +31,10 @@
       var href = target.getAttribute('href') || '';
       var text = (target.innerText || target.value || '').trim();
       var combined = text + ' ' + href;
-      if (/telegram|t\.me/i.test(combined))              { mcEvent('tf_app_clicked_telegram'); }
-      if (/gumroad|unlock|purchase|buy/i.test(combined)) { mcEvent('tf_app_clicked_buy'); }
-      if (/sign[\s-]?up|create\s+account/i.test(text))  { mcEvent('tf_app_signup_clicked'); }
-      if (/\blog[\s-]?in\b|sign[\s-]?in\b/i.test(text)) { mcEvent('tf_app_login_clicked'); }
+      if (/telegram|t\.me/i.test(combined))              { gaEvent('tf_app_clicked_telegram'); }
+      if (/gumroad|unlock|purchase|buy/i.test(combined)) { gaEvent('tf_app_clicked_buy'); }
+      if (/sign[\s-]?up|create\s+account/i.test(text))  { gaEvent('tf_app_signup_clicked'); }
+      if (/\blog[\s-]?in\b|sign[\s-]?in\b/i.test(text)) { gaEvent('tf_app_login_clicked'); }
     }, true);
   });
 })();
