@@ -1,6 +1,4 @@
-
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <!-- Google Analytics 4 (no cookies) -->
@@ -13,425 +11,9 @@
 </script>
 <!-- TikTok Pixel (consent aware, see tiktok.js) -->
 <script src="/tiktok.js"></script>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Origin · Twin Frequency</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --bg: #0a0a0a;
-  --bg2: #111111;
-  --bg3: #161616;
-  --border: rgba(201,169,110,0.1);
-  --border2: rgba(201,169,110,0.22);
-  --text: #e8e4df;
-  --text2: #c8bfb4;
-  --text3: #8a8090;
-  --text4: #6b6478;
-  --gold: #c9a96e;
-  --gold-soft: #e8d5b0;
-  --green: #4a9e6e;
-  --red: #c0544a;
-}
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: ‘Jost’, sans-serif;
-  font-weight: 300;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 0 16px 80px;
-}
-
-/* PROGRESS */
-.progress-wrap {
-  width: 100%; max-width: 640px;
-  position: sticky; top: 0;
-  background: var(--bg);
-  z-index: 10;
-  padding: 20px 0 16px;
-  display: none;
-}
-.progress-meta {
-  display: flex; justify-content: space-between;
-  font-size: 10px; letter-spacing: 0.25em; color: var(--text4);
-  text-transform: uppercase; margin-bottom: 10px;
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-}
-.progress-bg { width: 100%; height: 1px; background: var(--border); }
-.progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, rgba(201,169,110,0.4), #c9a96e);
-  transition: width 0.4s ease;
-}
-
-/* INTRO */
-#intro {
-  max-width: 480px; width: 100%;
-  text-align: center; padding-top: 72px;
-}
-.eyebrow {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 9px; letter-spacing: 0.4em; color: var(--text4);
-  text-transform: uppercase; margin-bottom: 20px;
-}
-.intro-title {
-  font-family: ‘Cormorant Garamond’, serif;
-  font-size: 30px; color: var(--gold-soft); letter-spacing: 0.06em;
-  margin-bottom: 20px; font-weight: 300; font-style: italic;
-}
-.intro-body {
-  font-size: 14px; color: var(--text3); line-height: 1.9;
-  margin-bottom: 14px; font-weight: 300;
-}
-.divider { width: 40px; height: 1px; background: var(--border2); margin: 28px auto; }
-.intro-note {
-  font-size: 11px; color: var(--text4); letter-spacing: 0.08em;
-  margin-bottom: 40px; font-style: italic;
-}
-.start-btn {
-  padding: 14px 48px;
-  border: 1px solid rgba(201,169,110,0.5);
-  background: transparent; color: var(--gold-soft);
-  font-family: ‘Jost’, sans-serif; font-size: 11px;
-  letter-spacing: 0.3em; text-transform: uppercase;
-  cursor: pointer; border-radius: 2px; transition: all 0.2s;
-}
-.start-btn:hover {
-  background: rgba(201,169,110,0.06);
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-/* QUIZ */
-#quiz { max-width: 640px; width: 100%; padding-top: 20px; display: none; }
-
-.q-block { animation: fadeIn 0.35s ease; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-.q-num {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 9px; letter-spacing: 0.3em; color: var(--text4);
-  text-transform: uppercase; margin-bottom: 16px;
-}
-.q-text {
-  font-family: ‘Cormorant Garamond’, serif;
-  font-size: 19px; color: var(--text); line-height: 1.75;
-  margin-bottom: 28px; font-style: italic; font-weight: 300;
-}
-
-/* FORCE4 */
-.opts-force4 { display: flex; flex-direction: column; gap: 8px; }
-.opt-btn {
-  background: var(--bg2); border: 1px solid var(--border);
-  padding: 16px 18px; text-align: left; cursor: pointer;
-  font-family: ‘Jost’, sans-serif; font-size: 13px;
-  font-weight: 300; color: var(--text2);
-  line-height: 1.65; border-radius: 2px; transition: all 0.2s;
-  position: relative; -webkit-tap-highlight-color: transparent;
-}
-.opt-btn:hover { border-color: var(--border2); color: var(--text); background: var(--bg3); }
-.opt-btn:active { transform: scale(0.99); }
-.opt-btn.selected {
-  border-color: rgba(201,169,110,0.5); color: var(--gold-soft);
-  background: rgba(201,169,110,0.05);
-}
-.opt-btn.selected::after {
-  content: ‘✦’; position: absolute; right: 16px; top: 50%;
-  transform: translateY(-50%); color: var(--gold); font-size: 11px;
-}
-
-/* MOST LEAST */
-.ml-step {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 10px; letter-spacing: 0.2em; color: var(--gold);
-  text-transform: uppercase; margin-bottom: 14px; text-align: center;
-  padding: 9px; background: rgba(201,169,110,0.05); border-radius: 2px;
-  border: 1px solid var(--border2);
-}
-.opts-ml2 { display: flex; flex-direction: column; gap: 8px; }
-.ml2-btn {
-  width: 100%; padding: 16px 18px; text-align: left; cursor: pointer;
-  font-family: ‘Jost’, sans-serif; font-size: 13px; font-weight: 300;
-  color: var(--text2); line-height: 1.65; border-radius: 2px;
-  transition: all 0.2s; position: relative;
-  border: 1px solid var(--border); background: var(--bg2);
-  -webkit-tap-highlight-color: transparent;
-}
-.ml2-btn:hover { border-color: var(--border2); }
-.ml2-btn:active { transform: scale(0.99); }
-.ml2-btn.is-most {
-  border-color: rgba(74,158,110,0.6); background: rgba(74,158,110,0.06); color: var(--text);
-}
-.ml2-btn.is-most::after {
-  content: ‘✦ MOST’; position: absolute; right: 14px; top: 50%;
-  transform: translateY(-50%); color: var(--green);
-  font-size: 9px; letter-spacing: 0.2em; font-family: ‘Jost’, sans-serif;
-}
-.ml2-btn.is-least {
-  border-color: rgba(192,84,74,0.5); background: rgba(192,84,74,0.06); color: var(--text);
-}
-.ml2-btn.is-least::after {
-  content: ‘✕ LEAST’; position: absolute; right: 14px; top: 50%;
-  transform: translateY(-50%); color: var(--red);
-  font-size: 9px; letter-spacing: 0.2em; font-family: ‘Jost’, sans-serif;
-}
-.ml2-btn.is-disabled { opacity: 0.4; cursor: default; }
-
-/* RANKING */
-.rank-instruction {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 10px; letter-spacing: 0.2em; color: var(--text4);
-  text-transform: uppercase; margin-bottom: 16px;
-}
-.opts-rank { display: flex; flex-direction: column; gap: 8px; }
-.rank-item {
-  display: flex; gap: 12px; align-items: center;
-  background: var(--bg2); border: 1px solid var(--border);
-  padding: 12px 14px; border-radius: 2px; transition: all 0.2s;
-}
-.rank-item.rank-selected {
-  border-color: rgba(201,169,110,0.4);
-  background: rgba(201,169,110,0.04);
-}
-.rank-num {
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 1px solid var(--border2); color: var(--gold);
-  font-size: 11px; font-weight: 300; font-family: ‘Jost’, sans-serif;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; background: var(--bg3);
-}
-.rank-text {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 13px; color: var(--text2); line-height: 1.5; flex: 1;
-}
-.rank-item.rank-unset { border-color: var(--border); }
-.rank-item.rank-unset .rank-num { color: var(--text4); }
-.rank-arrows { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
-.rank-arrow {
-  width: 40px; height: 40px; background: var(--bg3);
-  border: 1px solid var(--border); border-radius: 2px;
-  color: var(--text4); font-size: 15px; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: all 0.15s; user-select: none; -webkit-tap-highlight-color: transparent;
-}
-.rank-arrow:hover { border-color: var(--border2); color: var(--gold); }
-.rank-arrow:active { background: var(--bg2); }
-.rank-arrow:disabled { opacity: 0.2; pointer-events: none; }
-
-/* BINARY */
-.opts-binary { display: flex; flex-direction: column; gap: 8px; }
-
-/* NAV */
-.nav-row {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border);
-}
-.nav-back {
-  background: transparent; border: 1px solid var(--border);
-  color: var(--text4); padding: 10px 20px; cursor: pointer;
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 10px; letter-spacing: 0.25em;
-  text-transform: uppercase; border-radius: 2px; transition: all 0.2s;
-}
-.nav-back:hover { border-color: var(--border2); color: var(--text3); }
-.nav-back:disabled { opacity: 0.2; pointer-events: none; }
-.nav-next {
-  background: transparent;
-  border: 1px solid rgba(201,169,110,0.5);
-  color: var(--gold-soft); padding: 12px 28px; cursor: pointer;
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 11px; letter-spacing: 0.3em;
-  text-transform: uppercase; border-radius: 2px; transition: all 0.2s;
-}
-.nav-next:hover {
-  background: rgba(201,169,110,0.06);
-  border-color: var(--gold); color: var(--gold);
-}
-.nav-next:disabled { opacity: 0.25; cursor: not-allowed; }
-
-/* RESULT */
-#result { max-width: 640px; width: 100%; display: none; padding-top: 40px; }
-.result-eyebrow {
-  text-align: center; font-size: 9px; letter-spacing: 0.45em;
-  color: var(--text4); text-transform: uppercase; margin-bottom: 20px;
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-}
-.result-crystal { display: flex; justify-content: center; margin-bottom: 24px; }
-.result-group { display: none; }
-.result-subtitle {
-  font-size: 10px; color: var(--text4); letter-spacing: 0.25em;
-  text-transform: uppercase; text-align: center; margin-bottom: 32px;
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-}
-.result-origin {
-  font-family: ‘Cormorant Garamond’, serif;
-  font-size: 34px; letter-spacing: 0.06em;
-  text-align: center; margin-bottom: 8px;
-  font-style: italic; font-weight: 300;
-}
-.result-channels { display: none; }
-
-.preview-box {
-  background: var(--bg2); border: 1px solid var(--border);
-  padding: 28px; border-radius: 3px; margin-bottom: 20px;
-}
-.preview-box h2 {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 9px; letter-spacing: 0.4em; color: var(--text4);
-  text-transform: uppercase; margin-bottom: 24px; text-align: center;
-}
-.preview-section { margin-bottom: 22px; }
-.preview-section:last-child { margin-bottom: 0; }
-.preview-label {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 9px; letter-spacing: 0.3em; color: var(--gold);
-  text-transform: uppercase; margin-bottom: 10px;
-}
-.preview-text {
-  font-size: 14px; color: var(--text2); line-height: 1.9; font-weight: 300;
-}
-.preview-blurred { filter: blur(5px); user-select: none; -webkit-user-select: none; pointer-events: none; }
-
-.unlock-box {
-  background: var(--bg2); border: 1px solid var(--border2);
-  padding: 32px 24px; border-radius: 3px;
-  text-align: center; margin-bottom: 20px;
-}
-.unlock-title {
-  font-family: ‘Cormorant Garamond’, serif;
-  font-size: 22px; color: var(--text); letter-spacing: 0.04em;
-  margin-bottom: 10px; font-style: italic; font-weight: 300;
-}
-.unlock-sub { font-size: 13px; color: var(--text3); line-height: 1.75; margin-bottom: 24px; font-weight: 300; }
-.unlock-list { text-align: left; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
-.unlock-item { font-size: 13px; color: var(--text2); display: flex; align-items: flex-start; gap: 10px; font-weight: 300; }
-.unlock-item::before { content: ‘✦’; color: var(--gold); flex-shrink: 0; margin-top: 2px; font-size: 10px; }
-.portal-num {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 10px; letter-spacing: 0.5em; color: var(--gold);
-  text-transform: uppercase; margin-bottom: 16px;
-}
-.price { font-family: ‘Cormorant Garamond’, serif; font-size: 34px; color: var(--gold-soft); margin-bottom: 6px; font-weight: 300; }
-.price-note { font-size: 10px; color: var(--text4); margin-bottom: 20px; letter-spacing: 0.08em; font-weight: 300; }
-.unlock-btn {
-  display: block; width: 100%; padding: 16px;
-  background: transparent;
-  border: 1px solid rgba(201,169,110,0.6);
-  color: var(--gold-soft);
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
-  cursor: pointer; border-radius: 2px; transition: all 0.2s;
-  text-decoration: none; text-align: center; box-sizing: border-box;
-}
-.unlock-btn:hover {
-  background: rgba(201,169,110,0.08);
-  border-color: var(--gold); color: var(--gold);
-}
-
-.retake-btn {
-  width: 100%; padding: 12px; background: transparent;
-  border: 1px solid var(--border); color: var(--text4);
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 10px; letter-spacing: 0.25em;
-  text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: all 0.2s;
-}
-.retake-btn:hover { border-color: var(--border2); color: var(--text3); }
-
-/* APP ENTRY BOX */
-.app-entry-box {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  padding: 28px 24px;
-  border-radius: 3px;
-  text-align: center;
-  margin-bottom: 20px;
-}
-.app-entry-label {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 9px; letter-spacing: 0.4em; color: var(--text4);
-  text-transform: uppercase; margin-bottom: 20px;
-}
-.app-entry-btn {
-  display: block; width: 100%; padding: 16px;
-  background: transparent;
-  border: 1px solid rgba(201,169,110,0.55);
-  color: var(--gold-soft);
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
-  cursor: pointer; border-radius: 2px; transition: all 0.25s;
-  margin-bottom: 14px;
-}
-.app-entry-btn:hover {
-  background: rgba(201,169,110,0.07);
-  border-color: var(--gold); color: var(--gold);
-}
-.app-entry-note {
-  font-size: 11px; color: var(--text4);
-  letter-spacing: 0.05em; line-height: 1.6; font-weight: 300;
-}
-
-/* EMAIL CAPTURE */
-#email-capture {
-  max-width: 480px; width: 100%;
-  text-align: center; padding-top: 72px; display: none;
-}
-.ec-eyebrow {
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 9px; letter-spacing: 0.4em; color: var(--text4);
-  text-transform: uppercase; margin-bottom: 24px;
-}
-.ec-title {
-  font-family: ‘Cormorant Garamond’, serif;
-  font-size: 28px; color: var(--gold-soft); letter-spacing: 0.04em;
-  margin-bottom: 14px; font-style: italic; font-weight: 300;
-}
-.ec-sub { font-size: 14px; color: var(--text3); line-height: 1.85; margin-bottom: 32px; font-weight: 300; }
-.ec-form { display: flex; flex-direction: column; gap: 12px; max-width: 340px; margin: 0 auto; }
-.ec-input {
-  padding: 14px 18px; background: var(--bg2);
-  border: 1px solid var(--border2); color: var(--text);
-  font-family: ‘Jost’, sans-serif; font-weight: 300; font-size: 14px;
-  border-radius: 2px; outline: none; text-align: center;
-  transition: border-color 0.2s;
-}
-.ec-input:focus { border-color: rgba(201,169,110,0.5); }
-.ec-input::placeholder { color: var(--text4); }
-.ec-btn {
-  padding: 15px; background: transparent;
-  border: 1px solid rgba(201,169,110,0.6);
-  color: var(--gold-soft);
-  font-family: ‘Jost’, sans-serif; font-weight: 300;
-  font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase;
-  cursor: pointer; border-radius: 2px; transition: all 0.2s;
-}
-.ec-btn:hover {
-  background: rgba(201,169,110,0.08);
-  border-color: var(--gold); color: var(--gold);
-}
-.ec-note { font-size: 10px; color: var(--text4); margin-top: 10px; letter-spacing: 0.05em; line-height: 1.6; font-weight: 300; }
-.ec-error { font-size: 12px; color: var(--red); margin-top: 4px; display: none; }
-
-/* SOUL RESONANCE PHRASE */
-.soul-resonance {
-  background: var(--bg2);
-  border: 1px solid var(--border);
-  border-left: 2px solid rgba(201,169,110,0.5);
-  padding: 22px 24px; border-radius: 2px; margin-bottom: 20px;
-  font-family: ‘Cormorant Garamond’, serif;
-  font-size: 16px; color: var(--text2); line-height: 1.85;
-  font-style: italic; font-weight: 300; text-align: center;
-}
-</style>
-
-
-<!-- TwinFunnel Tracking (Google Analytics events) -->
-<script src="funnel-tracking.js"></script>
-<!-- End TwinFunnel Tracking -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Origin Scan · TwinF</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -453,824 +35,176 @@ body {
 <meta name="twitter:description" content="Discover your Origin and explore meaningful connections through TwinF.">
 <meta name="twitter:image" content="https://twinfrequency.io/assets/og/twinf-linkedin.png">
 <meta name="twitter:image:alt" content="TwinF with a real Origin quiz screen">
+<link rel="stylesheet" href="tf.css">
 </head>
 <body>
+<header>
+  <div class="scan-head"><div class="wrap">
+    <a class="wordmark" href="login.html"><b>TwinF</b> <span>by StarSeedSoul</span></a>
+    <span class="scan-count" id="count"></span>
+  </div></div>
+  <div class="bar" id="bar" hidden><i></i></div>
+</header>
+<main>
+  <section class="screen dark on" id="intro"><div class="wrap">
+    <div>
+      <p class="res-eyebrow">The Origin Scan</p>
+      <h1 class="h1">24 soul origins. One of them is yours.</h1>
+      <p class="lead">You have always operated from a specific frequency. Most people spend years trying to name it.</p>
+      <button class="btn btn-lime big" id="start">Begin</button>
+      <p class="note">4 screens · 1 minute · pick what feels like you first</p>
+    </div>
+    <div class="faces" id="faces" aria-hidden="true"></div>
+  </div></section>
 
-<div class="progress-wrap" id="progressWrap">
-  <div class="progress-meta">
-    <span>Origin Consciousness</span>
-    <span id="progressText">1 / 28</span>
-  </div>
-  <div class="progress-bg"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
-</div>
+  <section class="screen" id="quiz" aria-live="polite"></section>
 
-<!-- INTRO -->
+  <section class="screen dark" id="email"><div class="wrap">
+    <div>
+      <h1 class="h1" tabindex="-1">Your Origin has been identified</h1>
+      <p class="lead">Enter your email to reveal your Origin and open your personal Soul Frequency preview.</p>
+      <form class="form" id="ecForm" novalidate>
+        <input type="hidden" name="access_key" value="5e2462a8-4fac-406d-bf44-c9457170c983">
+        <input type="hidden" name="subject" value="New Starseed Soul Quiz Lead">
+        <input type="hidden" name="from_name" value="Starseed Soul Quiz">
+        <input type="hidden" name="redirect" value="false">
+        <input type="hidden" name="soul_type" id="ecSoulType" value="">
+        <input type="email" name="email" id="ecEmail" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+        <p class="err" id="ecError" role="alert">Please enter a valid email address</p>
+        <button class="btn btn-lime big" type="submit">Reveal My Origin</button>
+      </form>
+      <p class="note">By submitting you agree to receive occasional updates. Unsubscribe anytime. <a href="legal.html">Privacy Policy</a></p>
+    </div>
+    <div class="faces" id="faces2" aria-hidden="true"></div>
+  </div></section>
 
-<div id="intro">
-  <div class="eyebrow">Origin Consciousness System</div>
-  <div class="intro-title">Your Starseed Soul Origin</div>
-  <div class="divider"></div>
-  <div class="intro-body">
-    Your soul arrived here carrying a specific frequency. A particular way of seeing, of knowing, of moving through this dimension. What follows is a remembering.
-  </div>
-  <div class="intro-body">
-    You are entering a PORTAL 11.11. The moment the soul sees itself completely. Answer from the place that knows before thinking begins.
-  </div>
-  <div class="intro-note">28 questions · 7 minutes · answer from inner knowing</div>
-  <button class="start-btn" onclick="startQuiz()">Begin</button>
-</div>
-
-<!-- QUIZ -->
-
-<div id="quiz"></div>
-
-<!-- RESULT -->
-
-<div id="result"></div>
-
-<!-- EMAIL CAPTURE -->
-<div id="email-capture">
-  <div class="ec-eyebrow">Origin Consciousness System</div>
-  <div class="ec-title">Your Origin has been identified</div>
-  <div class="ec-sub">Enter your email to receive your Soul Frequency reading and unlock your result.</div>
-  <form class="ec-form" id="ecForm">
-    <input type="hidden" name="access_key" value="5e2462a8-4fac-406d-bf44-c9457170c983">
-    <input type="hidden" name="subject" value="New Starseed Soul Quiz Lead">
-    <input type="hidden" name="from_name" value="Starseed Soul Quiz">
-    <input type="hidden" name="redirect" value="false">
-    <input type="hidden" name="soul_type" id="ecSoulType" value="">
-    <input class="ec-input" type="email" name="email" id="ecEmail" placeholder="your@email.com" required autocomplete="email">
-    <div class="ec-error" id="ecError">Please enter a valid email address</div>
-    <button class="ec-btn" type="submit">Reveal My Origin</button>
-    <div class="ec-note">By submitting you agree to receive your reading and occasional updates. Unsubscribe anytime. <a href="legal.html" style="color:inherit;text-decoration:underline;opacity:0.7;">Privacy Policy</a></div>
-  </form>
-</div>
-
+  <section class="screen" id="result"></section>
+</main>
 <script>
-// ── TYPES ──────────────────────────────────────────────────────────────────
+// LIVE = the real app. In a preview no lead and no statistics are sent.
+const LIVE=/(^|\.)twinfrequency\.io$/.test(location.hostname);
+const SCAN='https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/origin-scan';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=n=>String(n||'').toLowerCase().trim().replace(/[\s_]+/g,'-');
+// Came from onboarding (already registered) or from outside
+const isOnboarding=new URLSearchParams(location.search).get('redirect')==='onboarding';
 
+// Same scenes and words as starseed/quiz.html. The order inside a theme is fixed: the server reads the scenes by number. Never reorder.
+const THEMES=[
+ {k:'people',en:["People are drawn to me on their own, and I don't always understand why.","I connect people and put my own light into them.","I think a lot about how the bond between souls works.","Other people's storms don't catch me. I have my own orbit."]},
+ {k:'will',en:["For some reason I always end up put in front.","I light others up to begin.","I often wonder where to find the spark, and I am always making plans.","Where to go doesn't matter to me. If I'm called clearly, I'll go."]},
+ {k:'home',en:["I just do it so that it holds.","I create comfort for others.","Comfort matters to me, and I'm good at it.","Daily life hardly occupies me, someone will take care of it."]},
+ {k:'mind',en:["I see right away how everything works.","I love explaining and sorting things onto shelves.","I argue until I prove it.","I listen to smart people, going deep is not necessary."]}];
+const NAMES=['Siriusian', 'Pleiadian', 'Lemurian', 'Cassiopeian', 'Procyonian', 'Lyran', 'Arcturian', 'Orion', 'Vegan', 'Zeta Reticulan', 'Epsilon Eridan', 'Atlantean', 'Andromedan', 'Polarisian', 'Nibiruan', 'Egyptian', 'Titanian', 'Blue Avian', 'Tau Cetian', 'Aldebaran', 'Centaurian', 'Herculean', 'Anunnaki', 'Hyperborean'];
 
+// No long dashes on screen: any dash in a server text becomes ordinary punctuation, two texts keep their exact words.
+const SAME={'The question of desire, what you truly want and whether you are living your actual life, runs through everything you do.':'The question of desire (what you truly want, whether you are living your actual life) runs through everything you do.',
+ 'You understand the physical world with an authority that is simply native to you: money, the body, space, time.':'You understand the physical world (money, the body, space, time) with an authority that is simply native to you.'};
+const plain=t=>{let x=String(t??'');for(const k in SAME)x=x.replace(k,SAME[k]);return x.replace(/\s*[—–]\s*/g,', ');};
 
-// ── QUESTIONS ──────────────────────────────────────────────────────────────
-const QUESTIONS = [
-
-  {
-    id:1, type:"force4",
-    text:"You walk into a room where a conversation is already unfolding. Before you consciously decide to pay attention, what has your body already registered?",
-    opts:[
-      { text:"The physical reality. What feels grounded, what resources are present, the tangible facts of the space." },
-      { text:"The underlying structure. Whether the situation holds together or if something feels fundamentally off-balance." },
-      { text:"The unspoken dynamic. Who needs what, the invisible threads connecting the people, what is being carefully avoided." },
-      { text:"The current of desire. Who is truly alive in this moment, and where the real energy is trying to move." },
-    ]
-  },
-
-  {
-    id:9, type:"most_least",
-    text:"Select the gift you most naturally bring into a space, and the one that feels least like you.",
-    opts:[
-      { text:"A presence that creates deep safety, making others feel profoundly seen." },
-      { text:"A spark of aliveness that activates the energy and makes things move." },
-      { text:"An anchoring stability that helps others feel physically and practically grounded." },
-      { text:"A clarifying perspective that cuts through confusion and illuminates the path." },
-    ]
-  },
-
-  {
-    id:15, type:"force4",
-    text:"There is a theme your soul cannot stop exploring. You return to it, notice when others miss it, and care about it deeply. Which domain pulls you the most?",
-    opts:[
-      { text:"The art of genuine connection. What it means to truly meet another soul without losing yourself." },
-      { text:"The truth of our desires. What it means to follow your authentic calling and live fully alive." },
-      { text:"The mastery of the physical world. How we handle our bodies, our resources, and build a grounded life." },
-      { text:"The pursuit of clarity. How we find truth, build sound frameworks, and see without illusion." },
-    ]
-  },
-
-  {
-    id:21, type:"most_least",
-    text:"We all have areas where we prefer to simply receive rather than lead. Select the domain where you most naturally let others take the reins, and the one where you least do this.",
-    opts:[
-      { text:"In navigating group dynamics. If someone else is reading the room, I can just exist in it." },
-      { text:"In finding the spark. If the environment already has a strong current, I can just flow with it." },
-      { text:"In handling the physical details. If someone else manages the logistics and resources, I can just receive them." },
-      { text:"In building the framework. If a coherent system is provided, I can just work within it." },
-    ]
-  },
-
-  {
-    id:25, type:"ranking",
-    text:"Rank these four ways of moving through an experience, from most like you (1) to least like you (4).",
-    opts:[
-      { text:"I want to dwell inside the moment. Completion feels like a loss; the beauty is in the unfolding." },
-      { text:"I move toward the resolution. The point is to arrive, and lingering in the middle feels uncomfortable." },
-      { text:"I need to feel the tangible result. After it ends, I want to see what was actually built and what remains." },
-      { text:"I need to understand what it meant. After it ends, I want to see the pattern it revealed." },
-    ]
-  },
-
-  {
-    id:2, type:"force4",
-    text:"A stranger is pouring their heart out to you. Minutes in, without trying to analyze them, you already know something essential. What is it?",
-    opts:[
-      { text:"Whether their story actually makes sense, or if there is a crack in their reasoning." },
-      { text:"What they truly need from you, hiding just beneath the words they are saying." },
-      { text:"Whether they actually want to change, or if they are secretly holding onto the pain." },
-      { text:"The practical, concrete step they are avoiding that would actually solve their problem." },
-    ]
-  },
-
-  {
-    id:10, type:"most_least",
-    text:"Select the mark you most often leave on a conversation, and the one you least often leave.",
-    opts:[
-      { text:"People leave feeling deeply understood, as if something real was finally witnessed." },
-      { text:"People leave feeling activated, carrying a new spark of energy they didn\u2019t have before." },
-      { text:"People leave with a concrete shift, feeling a practical matter was finally handled." },
-      { text:"People leave with a new perspective, seeing their situation with sudden clarity." },
-    ]
-  },
-
-  {
-    id:16, type:"force4",
-    text:"You are watching someone handle a situation carelessly, and you feel an irresistible pull to step in. What are they mishandling?",
-    opts:[
-      { text:"Their impact on others. They are breaking the connection or ignoring the emotional reality." },
-      { text:"Their own truth. They are performing a life instead of honoring what they actually want." },
-      { text:"The practical reality. They are ignoring the physical facts or mismanaging resources." },
-      { text:"The logic of the situation. They are operating on a flawed assumption that will collapse." },
-    ]
-  },
-
-  {
-    id:22, type:"most_least",
-    text:"Select the pattern that most resonates with your experience, and the one that least resonates.",
-    opts:[
-      { text:"I sometimes absorb the emotional weight of a room before deciding if it\u2019s good for me." },
-      { text:"I sometimes get swept up in another person\u2019s energy before realizing it isn\u2019t my own." },
-      { text:"I sometimes accept the physical arrangements provided without questioning if they serve me." },
-      { text:"I sometimes adopt a way of thinking without testing if the foundation is truly sound." },
-    ]
-  },
-
-  {
-    id:26, type:"force4",
-    text:"A significant chapter in your life has just closed. What is your very first instinct?",
-    opts:[
-      { text:"To linger in the feeling of it, letting the experience wash over me a little longer." },
-      { text:"To cleanly close the door. The energy is already moving toward what comes next." },
-      { text:"To look at what remains. To assess the tangible reality of what was built." },
-      { text:"To extract the lesson. To understand the hidden structure of why it happened." },
-    ]
-  },
-
-  {
-    id:3, type:"force4",
-    text:"The energy in a group suddenly derails. People are confused and directionless. Before you even decide to act, where does your focus automatically go?",
-    opts:[
-      { text:"To the immediate physical fix. What tangible action will ground the situation right now." },
-      { text:"To the unspoken tension. Who caused the shift and what the people actually need to feel safe again." },
-      { text:"To the root cause. Where the plan broke down and what the most logical next step is." },
-      { text:"To the lost spark. What everyone is secretly craving but not saying, and how to bring the life back." },
-    ]
-  },
-
-  {
-    id:11, type:"most_least",
-    text:"Select the reason people most often seek you out, and the reason they least often do.",
-    opts:[
-      { text:"When they need to feel less alone, seeking someone who will truly hear them." },
-      { text:"When they feel numb, seeking someone who can remind them how to feel alive." },
-      { text:"When they are overwhelmed, seeking someone who knows how to ground the situation." },
-      { text:"When they are confused, seeking someone who can untangle the complexity." },
-    ]
-  },
-
-  {
-    id:17, type:"force4",
-    text:"There is a central question your soul has been exploring in this lifetime. Which of these feels closest to that core inquiry?",
-    opts:[
-      { text:"How do we create genuine intimacy without losing our own center?" },
-      { text:"How do we know when a desire is truly ours, and find the courage to follow it?" },
-      { text:"How do we build a life that feels deeply rooted and secure in the physical world?" },
-      { text:"How do we strip away illusions to see the pure, unvarnished truth?" },
-    ]
-  },
-
-  {
-    id:23, type:"most_least",
-    text:"Select the area where you most prefer to just receive the final outcome, and the area where you least prefer this.",
-    opts:[
-      { text:"Knowing where I stand with someone. I\u2019d rather just be told than have to figure it out." },
-      { text:"Knowing my own direction. I sometimes wish my desires would just arrive fully formed." },
-      { text:"Managing the logistics of life. I\u2019d love it if the practical details were just handled for me." },
-      { text:"Finding a framework to trust. I\u2019d rather be given a solid philosophy to work within." },
-    ]
-  },
-
-  {
-    id:27, type:"force4",
-    text:"When you are trying to deeply understand something, how does that clarity usually arrive?",
-    opts:[
-      { text:"Through connection. I need to talk it out and feel it in the presence of someone else." },
-      { text:"Through movement. I think toward a resolution and feel restless until I reach the point." },
-      { text:"Through tangible action. I need to work with it physically and understand it by doing." },
-      { text:"Through deconstruction. I need to take it apart, find the pattern, and see how it fits." },
-    ]
-  },
-
-  {
-    id:4, type:"force4",
-    text:"You watch others struggle to learn a skill that has simply always been second nature to you. What is it?",
-    opts:[
-      { text:"Knowing exactly what you want. You don\u2019t understand why others find it so hard to hear their own desires." },
-      { text:"Reading the emotional undercurrents of a room. You\u2019ve never needed a guide to understand people." },
-      { text:"Seeing the architecture of an idea. You instantly know if a concept is built on a solid foundation." },
-      { text:"Navigating the material world. You\u2019ve always felt a natural ease with the physical and practical aspects of life." },
-    ]
-  },
-
-  {
-    id:12, type:"most_least",
-    text:"Select the capacity that flows from you most effortlessly, and the one that flows least effortlessly.",
-    opts:[
-      { text:"The ability to create profound, authentic contact with another person." },
-      { text:"The ability to bring a palpable, magnetic energy into any space." },
-      { text:"The ability to manifest ideas into solid, tangible reality." },
-      { text:"The ability to distill chaos into elegant, structural clarity." },
-    ]
-  },
-
-  {
-    id:18, type:"force4",
-    text:"You have a high standard in one specific area, and you find it difficult to tolerate when others are careless with it. Which area is this?",
-    opts:[
-      { text:"How people treat one another. You have a deep reverence for the sacredness of connection." },
-      { text:"Authenticity of spirit. You can instantly feel when someone is performing rather than living truly." },
-      { text:"Respect for the material. You see the cost of ignoring physical reality, resources, or the body." },
-      { text:"Intellectual integrity. You feel a flawed argument or a false assumption like a wrong note in a song." },
-    ]
-  },
-
-  {
-    id:24, type:"most_least",
-    text:"Select the domain where you have historically been most likely to accept what wasn\u2019t quite right for you, and the domain where you are least likely to do this.",
-    opts:[
-      { text:"In relationships. I have sometimes stayed too long or trusted too readily." },
-      { text:"In following a path. I have sometimes been swept into a current that wasn\u2019t truly mine." },
-      { text:"In material situations. I have sometimes accepted practical arrangements without asking if they served me." },
-      { text:"In adopting beliefs. I have sometimes built my life on a foundation someone else created." },
-    ]
-  },
-
-  {
-    id:28, type:"ranking",
-    text:"Rank these four deep yearnings from what pulls your soul the most (1) to what pulls it the least (4).",
-    opts:[
-      { text:"To experience profound, unmasked intimacy and love." },
-      { text:"To live with unapologetic passion, following my truest spark." },
-      { text:"To build something enduring and real in the physical world." },
-      { text:"To see the universe clearly, without illusion or distortion." },
-    ]
-  },
-
-  {
-    id:5, type:"force4",
-    text:"A group decision is dragging on endlessly. What is the glaring issue that is obvious to you, but everyone else is ignoring?",
-    opts:[
-      { text:"The practical constraints. They are ignoring the actual, physical limitations of the situation." },
-      { text:"The hidden desires. No one is admitting what they actually want, so nothing can move forward." },
-      { text:"The unspoken tension. The real issue is who trusts whom, not the decision itself." },
-      { text:"The flawed premise. They are arguing over the wrong question entirely." },
-    ]
-  },
-
-  {
-    id:13, type:"most_least",
-    text:"Select the experience where you feel most fully yourself, and the one where you feel least fully yourself.",
-    opts:[
-      { text:"When a conversation deepens unexpectedly and a profound truth is shared between us." },
-      { text:"When I am moving toward something I deeply desire, and all distractions fall away." },
-      { text:"When I can feel the weight of something I have built and know it will last." },
-      { text:"When a complex concept suddenly clicks into place and I understand the hidden pattern." },
-    ]
-  },
-
-  {
-    id:19, type:"force4",
-    text:"We all have an edge where we push ourselves to perform a mastery we are still developing. Where do you feel the strain of this overreach?",
-    opts:[
-      { text:"In the emotional field. I try to hold space for more than is mine to carry." },
-      { text:"In my sense of direction. I project a certainty about what I want, even when I am still searching." },
-      { text:"In the material world. I try to project a competence with physical reality that I am still learning to embody." },
-      { text:"In my convictions. I defend viewpoints with more certainty than I actually feel inside." },
-    ]
-  },
-
-  {
-    id:6, type:"force4",
-    text:"You meet a stranger and instantly recognize them as part of your cosmic family. What gave them away?",
-    opts:[
-      { text:"The effortless, grounded way they navigated the physical details of the moment." },
-      { text:"The sharp, structural elegance of how they observed the world." },
-      { text:"The unspoken way they immediately felt and responded to the energy between you." },
-      { text:"The undeniable, authentic spark of life running beneath everything they did." },
-    ]
-  },
-
-  {
-    id:14, type:"most_least",
-    text:"Select the gift your soul has been offering the world since before you had words for it, and the one that feels least natural.",
-    opts:[
-      { text:"The gift of true meeting. Creating a space where people feel safe enough to drop their masks." },
-      { text:"The gift of awakening. Carrying a frequency that invites others to remember their own passion." },
-      { text:"The gift of grounding. Knowing how to anchor ideas into the tangible, physical world." },
-      { text:"The gift of vision. Seeing the truth clearly and having the courage to name it." },
-    ]
-  },
-
-  {
-    id:20, type:"force4",
-    text:"There is a specific territory where life has handed you your deepest lessons and most complex challenges. Which domain has been your greatest teacher?",
-    opts:[
-      { text:"The physical world. Navigating the reality of the body, resources, and earthly stability." },
-      { text:"The relational field. Navigating the beautiful, messy reality of human connection and love." },
-      { text:"The domain of truth. Navigating belief systems, illusions, and learning how to see clearly." },
-      { text:"The domain of desire. Navigating what it means to claim my own path and follow my spark." },
-    ]
-  },
-
-  {
-    id:7, type:"force4",
-    text:"There is something you do so naturally that you barely notice it, while others spend years trying to cultivate it. What is it?",
-    opts:[
-      { text:"Sensing the invisible currents between people and knowing exactly what is needed." },
-      { text:"Trusting my own internal compass and knowing which way to move before thinking begins." },
-      { text:"Existing comfortably in my body and moving through the practical world with ease." },
-      { text:"Instantly sensing whether an idea or system is fundamentally sound or flawed." },
-    ]
-  },
-
-  {
-    id:8, type:"force4",
-    text:"In moments when a deep, sudden knowing lands in your body\u2014faster than thought\u2014what are you usually recognizing?",
-    opts:[
-      { text:"The structural truth. A sudden, felt sense of whether something holds together or falls apart." },
-      { text:"The relational truth. A sudden awareness of who is being genuine and who is wearing a mask." },
-      { text:"The material truth. A sudden understanding of what is solid and what is fragile in the physical space." },
-      { text:"The energetic truth. A sudden recognition of where the real momentum wants to flow." },
-    ]
-  },
-];
-
-
-
-
-
-// ── STATE ──────────────────────────────────────────────────────────────────
-let current = 0;
-let answers = {};
-let tbQueue = [];
-
-// Контекст: пришёл из онбординга (зарегистрированный) или с лендинга
-const isOnboarding = new URLSearchParams(window.location.search).get('redirect') === 'onboarding';
-
-// ── GUMROAD LINKS — replace each URL with your actual Gumroad product link ──
-// To update: find GUMROAD_LINKS below, paste your link for each soul type
-const GUMROAD_LINKS = {
-  "Siriusian":       "https://starseedsoul.gumroad.com/l/soul-20",
-  "Pleiadian":       "https://starseedsoul.gumroad.com/l/soul-17",
-  "Lemurian":        "https://starseedsoul.gumroad.com/l/soul-13",
-  "Cassiopeian":     "https://starseedsoul.gumroad.com/l/soul-7",
-  "Procyonian":      "https://starseedsoul.gumroad.com/l/soul-19",
-  "Lyran":           "https://starseedsoul.gumroad.com/l/soul-14",
-  "Arcturian":       "https://starseedsoul.gumroad.com/l/soul-4",
-  "Orion":           "https://starseedsoul.gumroad.com/l/soul-16",
-  "Vegan":           "https://starseedsoul.gumroad.com/l/soul-23",
-  "Zeta Reticulan":  "https://starseedsoul.gumroad.com/l/soul-24",
-  "Epsilon Eridan":  "https://starseedsoul.gumroad.com/l/soul-10",
-  "Atlantean":       "https://starseedsoul.gumroad.com/l/soul-5",
-  "Andromedan":      "https://starseedsoul.gumroad.com/l/soul-2",
-  "Polarisian":      "https://starseedsoul.gumroad.com/l/soul-18",
-  "Nibiruan":        "https://starseedsoul.gumroad.com/l/soul-15",
-  "Egyptian":        "https://starseedsoul.gumroad.com/l/soul-9",
-  "Titanian":        "https://starseedsoul.gumroad.com/l/soul-22",
-  "Blue Avian":      "https://starseedsoul.gumroad.com/l/soul-6",
-  "Tau Cetian":      "https://starseedsoul.gumroad.com/l/soul-21",
-  "Aldebaran":       "https://starseedsoul.gumroad.com/l/soul-1",
-  "Centaurian":      "https://starseedsoul.gumroad.com/l/soul-8",
-  "Herculean":       "https://starseedsoul.gumroad.com/l/soul-11",
-  "Anunnaki":        "https://starseedsoul.gumroad.com/l/soul-3",
-  "Hyperborean":     "https://starseedsoul.gumroad.com/l/soul-12",
-};
-
-// ── ORIGIN ─────────────────────────────────────────────────────────────────
-// The answers go to the server as they are; it either asks one more question or returns the Origin.
-let scanBusy = false;
-function calculateResult() {
-  if (scanBusy) return;
-  scanBusy = true;
-  const qa = {}, tb = {};
-  QUESTIONS.forEach(q => { qa[q.id] = answers[q.id]; });
-  tbQueue.forEach(t => { if (answers[t.id] !== undefined) tb[t.id] = answers[t.id]; });
-  scanServer({ quiz: 'app', answers: qa, tb: tb }).then(function(r){
-    scanBusy = false;
-    if (r.ask) {
-      tbQueue.push({ id: r.ask.id, type: "binary", text: r.ask.text, opts: r.ask.opts.map(x => ({ text: x })) });
-      renderTB();
-      return;
-    }
-    resolvedType = r.result;
-    showEmailCapture();
-  }).catch(function(){ scanBusy = false; alert('The portal flickered. Please check your connection and try again.'); });
+async function server(body){
+  const r=await fetch(SCAN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('scan');
+  return r.json();
 }
+const calm=o=>server({quiz:'full',origin_name:o.name}).then(r=>({...o,...r.result,name:o.name})).catch(()=>o);
 
-// ── QUIZ ENGINE ────────────────────────────────────────────────────────────
-const _SCAN_URL = 'https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/origin-scan';
-let resolvedType = null;
-async function scanServer(payload){
-  const r = await fetch(_SCAN_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
-  if(!r.ok) throw new Error('scan failed');
-  return await r.json();
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  $('bar').hidden=id!=='quiz';
+  if(id!=='quiz')$('count').textContent='';
+  window.scrollTo(0,0);
+  const h=document.querySelector('#'+id+' .h1');if(h&&id!=='quiz')h.focus({preventScroll:true});
 }
-function getType(){ return resolvedType; }
+['faces','faces2'].forEach(id=>{$(id).innerHTML=NAMES.map((n,i)=>`<img src="origins/${slug(n)}-${i%2?'m':'f'}.jpg" alt="">`).join('');});
 
-function startQuiz() {
-  document.getElementById('intro').style.display = 'none';
-  document.getElementById('quiz').style.display = 'block';
-  document.getElementById('progressWrap').style.display = 'block';
-  renderQuestion();
-}
-
-function renderQuestion() {
-  const q = QUESTIONS[current];
-  updateProgress();
-  const quizEl = document.getElementById('quiz');
-
-  let html = `<div class="q-block">
-    <div class="q-num">Question ${current + 1} of ${QUESTIONS.length}</div>
-    <div class="q-text">${q.text}</div>`;
-
-  if (q.type === "force4") {
-    html += `<div class="opts-force4">`;
-    q.opts.forEach((opt, i) => {
-      const sel = answers[q.id] === i ? 'selected' : '';
-      html += `<button class="opt-btn ${sel}" onclick="selectForce4(${q.id}, ${i})">${opt.text}</button>`;
-    });
-    html += `</div>`;
+// One tap per theme. If two themes took the same scene number, one screen asks which is more the person's; the others choose again among the numbers still free. At the end the four numbers are all different.
+let chosen={},redo=[],hist=[],locked=false,busy=false,screen=null,barW=0,origin=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const tOrder=shuffle([0,1,2,3]),layout={};
+function nextScreen(){
+  for(const t of tOrder){
+    if(chosen[t]!==undefined)continue;
+    const taken=redo.includes(t)?Object.values(chosen):[];
+    const free=[0,1,2,3].filter(p=>!taken.includes(p));
+    if(free.length===1){chosen[t]=free[0];return nextScreen();}
+    return {kind:'theme',t,free};
   }
-  else if (q.type === "most_least") {
-    const saved = answers[q.id] || { most: null, least: null };
-    const hasMost = saved.most !== null;
-    const hasLeast = saved.least !== null;
+  for(let p=0;p<4;p++){const ts=tOrder.filter(t=>chosen[t]===p);if(ts.length>1)return {kind:'clash',p,ts};}
+  return null;
+}
+function render(fresh){
+  screen=nextScreen();
+  if(!screen){finish();return;}
+  const items=screen.kind==='theme'?screen.free.map(p=>[screen.t,p]):screen.ts.map(t=>[t,screen.p]);
+  const key=screen.kind+':'+items.map(x=>x.join('.')).join(',');
+  if(!layout[key])layout[key]=shuffle(items.map((_,i)=>i));
+  const tile=([t,p])=>`<button class="pic" data-t="${t}" data-p="${p}"><span class="pic-img"><img src="scan-pic/${THEMES[t].k}-${p+1}.jpg" alt="" onerror="this.remove()"></span><span class="pic-cap">${esc(THEMES[t].en[p])}</span></button>`;
+  $('count').textContent=!redo.length&&hist.length<4?(hist.length+1)+' / 4':'';
+  // the bar only grows; Back lets it step back
+  barW=Math.max(fresh===2?0:barW,Math.round(Math.min(Object.keys(chosen).length,3.6)/4*100));
+  document.querySelector('#bar i').style.width=barW+'%';
+  $('quiz').innerHTML=`<div class="q-in"><h1 class="q-title" tabindex="-1">${screen.kind==='clash'?'Which of these is more you?':'Which of these is you?'}</h1>
+    <div class="pics n${items.length}">${layout[key].map(i=>tile(items[i])).join('')}</div>
+    <div class="q-nav"><button class="back" ${hist.length?'':'disabled'}>‹ Back</button></div></div>`;
+  window.scrollTo(0,0);document.querySelector('.q-title').focus({preventScroll:true});
+}
+$('quiz').addEventListener('click',e=>{
+  if(locked)return;
+  const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('again')){finish();return;}
+  if(b.classList.contains('back')){const h=hist.pop();if(h){chosen=h.c;redo=h.r;render(2);}return;}
+  const pic=b.closest('.pic');if(!pic)return;
+  const t=+pic.dataset.t,p=+pic.dataset.p;
+  hist.push({c:{...chosen},r:[...redo]});
+  if(screen.kind==='theme')chosen[t]=p;
+  else screen.ts.filter(o=>o!==t).forEach(o=>{delete chosen[o];if(!redo.includes(o))redo.push(o);});
+  pic.classList.add('yes');
+  locked=true;setTimeout(()=>{locked=false;render(true);},420);
+});
 
-    let stepText = '';
-    if (!hasMost) stepText = 'Step 1 of 2 — Tap the one that is MOST like you';
-    else if (!hasLeast) stepText = 'Step 2 of 2 — Tap the one that is LEAST like you';
-    else stepText = 'Both selected — tap any to change';
-
-    html += `<div class="ml-step">${stepText}</div>
-    <div class="opts-ml2">`;
-    q.opts.forEach((opt, i) => {
-      const isMost = saved.most === i;
-      const isLeast = saved.least === i;
-      let cls = 'ml2-btn';
-      if (isMost) cls += ' is-most';
-      else if (isLeast) cls += ' is-least';
-      html += `<button class="${cls}" onclick="selectML2(${q.id}, ${i})">${opt.text}</button>`;
-    });
-    html += `</div>`;
-  }
-  else if (q.type === "ranking") {
-    const saved = answers[q.id];
-    const order = saved || q.opts.map((_, i) => i);
-    const isConfirmed = !!saved;
-    html += `<div class="rank-instruction">Use arrows to rank — most like you at top</div>
-    <div class="opts-rank" id="rankList">`;
-    order.forEach((optIdx, pos) => {
-      html += `<div class="rank-item" data-idx="${optIdx}" data-pos="${pos}">
-        <div class="rank-num">${pos + 1}</div>
-        <div class="rank-text">${q.opts[optIdx].text}</div>
-        <div class="rank-arrows">
-          <button class="rank-arrow" onclick="moveRank(${q.id}, ${pos}, -1)" ${pos === 0 ? 'disabled' : ''}>↑</button>
-          <button class="rank-arrow" onclick="moveRank(${q.id}, ${pos}, 1)" ${pos === order.length - 1 ? 'disabled' : ''}>↓</button>
-        </div>
-      </div>`;
-    });
-    html += `</div>`;
-    if (!isConfirmed) {
-      html += `<div style="margin-top:12px">
-        <button class="nav-next" style="width:100%" onclick="confirmRanking(${q.id})">Confirm this order</button>
-      </div>`;
-    }
-  }
-
-  const isAnswered = isQuestionAnswered(q);
-  const isLast = current === QUESTIONS.length - 1;
-  const hideNavNext = q.type === "ranking" && !isAnswered;
-
-  html += `<div class="nav-row">
-    <button class="nav-back" onclick="goBack()" ${current === 0 ? 'disabled' : ''}>Back</button>
-    <button class="nav-next" onclick="goNext()" ${isAnswered && !hideNavNext ? '' : 'disabled'} ${hideNavNext ? 'style="display:none"' : ''} id="nextBtn">
-      ${isLast ? 'See My Origin' : 'Continue'}
-    </button>
-  </div></div>`;
-
-  quizEl.innerHTML = html;
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function finish(){
+  if(busy)return;busy=true;
+  document.querySelector('#bar i').style.width='100%';
+  $('quiz').innerHTML='<p class="say">Looking for your Origin…</p>';
+  const a={};[0,1,2,3].forEach(t=>a[t+1]=chosen[t]);
+  server({quiz:'pic',answers:a}).then(r=>{busy=false;origin=r.result;$('ecSoulType').value=origin.name;show('email');})
+    .catch(()=>{busy=false;$('quiz').innerHTML='<div class="q-in center"><h1 class="q-title">The portal flickered.</h1><p>Please check your connection and try again.</p><button class="btn btn-lime again">Try again</button></div>';});
 }
 
-function renderTB() {
-  const tb = tbQueue[tbQueue.length - 1];
-  const quizEl = document.getElementById('quiz');
-  const tbLabel = 'One more question before your origin is revealed';
-  document.getElementById('progressText').textContent = 'Almost there';
+$('ecForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target,ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('ecEmail').value.trim());
+  $('ecError').classList.toggle('on',!ok);
+  if(!ok)return;
+  const b=f.querySelector('button');b.disabled=true;
+  if(LIVE){try{await fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f)});}catch(x){}}
+  origin=await calm(origin);
+  b.disabled=false;
+  if(LIVE&&window.gtag)gtag('event','generate_lead',{page:'/quiz'});
+  result();
+});
 
-  let html = `<div class="q-block">
-    <div class="q-num" style="color:var(--accent2)">${tbLabel}</div>
-    <div class="q-text">${tb.text}</div>
-    <div class="opts-binary">`;
-  tb.opts.forEach((opt, i) => {
-    const sel = answers[tb.id] === i ? 'selected' : '';
-    html += `<button class="opt-btn ${sel}" onclick="selectTB('${tb.id}', ${i})">${opt.text}</button>`;
-  });
-  html += `</div>
-    <div class="nav-row">
-      <button class="nav-back" onclick="goBackFromTB()">Back</button>
-      <button class="nav-next" onclick="finishTB()" ${answers[tb.id] !== undefined ? '' : 'disabled'} id="nextBtn">
-        Reveal My Origin
-      </button>
-    </div></div>`;
-
-  quizEl.innerHTML = html;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+function result(){
+  const o=origin,s=slug(o.name);
+  // registered: onboarding saves the Origin; new person: registration with the Origin filled in
+  const to=(isOnboarding?'onboarding.html?origin=':'login.html?join=1&origin=')+encodeURIComponent(o.name);
+  $('result').innerHTML=`<div class="res-hero dark"><div class="wrap">
+    <div><p class="res-eyebrow">Your origin has been revealed</p><h1 class="h1" tabindex="-1">${esc(o.name)}</h1><p class="lead">${esc(plain(o.resonance))}</p>
+      <a class="btn btn-lime big" href="${to}">Find Your Frequency Matches</a></div>
+    <div class="pair"><img src="origins/${s}-f.jpg" alt=""><img src="origins/${s}-m.jpg" alt=""></div>
+  </div></div>
+  <div class="res-body">
+    <div class="res-card"><h2>Your Core Frequency</h2><p>${esc(plain(o.core))}</p></div>
+    <div class="res-card"><h2>Your Creative Force</h2><p>${esc(plain(o.creative))}</p></div>
+    <div class="res-card"><h2>Your Growth Edge</h2><p>${esc(plain(o.growth))}</p></div>
+  </div>
+  <div class="enter"><p>Meet people who resonate with ${esc(o.name)}</p><a class="btn btn-lime big" href="${to}">Find Your Frequency Matches</a></div>`;
+  show('result');
 }
 
-function isQuestionAnswered(q) {
-  if (q.type === "most_least") {
-    const a = answers[q.id];
-    return a && a.most !== null && a.least !== null && a.most !== a.least;
-  }
-  if (q.type === "ranking") return answers[q.id] !== undefined;
-  return answers[q.id] !== undefined && answers[q.id] !== null;
-}
-
-function selectForce4(qId, idx) {
-  answers[qId] = idx;
-  renderQuestion();
-}
-
-function selectML2(qId, idx) {
-  if (!answers[qId]) answers[qId] = { most: null, least: null };
-  const a = answers[qId];
-
-  // Tapping current Most — clear both and restart
-  if (a.most === idx) { a.most = null; a.least = null; renderQuestion(); return; }
-  // Tapping current Least — clear least only
-  if (a.least === idx) { a.least = null; renderQuestion(); return; }
-  // No Most yet — set Most
-  if (a.most === null) { a.most = idx; renderQuestion(); return; }
-  // Has Most, no Least — set Least (cannot be same as Most)
-  if (a.least === null && idx !== a.most) { a.least = idx; renderQuestion(); return; }
-  // Both set, tapping unselected — replace Least (cannot be same as Most)
-  if (idx !== a.most) { a.least = idx; renderQuestion(); }
-}
-
-function selectTB(tbId, idx) {
-  answers[tbId] = idx;
-  renderTB();
-}
-
-function finishTB() {
-  calculateResult();
-}
-
-function goNext() {
-  const q = QUESTIONS[current];
-  if (!isQuestionAnswered(q)) return;
-  if (current === QUESTIONS.length - 1) {
-    calculateResult();
-    return;
-  }
-  current++;
-  renderQuestion();
-}
-
-function goBackFromTB() {
-  const tb = tbQueue[tbQueue.length - 1];
-  if (tb) delete answers[tb.id];
-  tbQueue.pop();
-  current = QUESTIONS.length - 1;
-  document.getElementById('progressText').textContent = `${QUESTIONS.length} / ${QUESTIONS.length}`;
-  document.getElementById('progressFill').style.width = '100%';
-  renderQuestion();
-}
-
-function goBack() {
-  if (current > 0) { current--; renderQuestion(); }
-}
-
-function updateProgress() {
-  const pct = Math.round((current / QUESTIONS.length) * 100);
-  document.getElementById('progressFill').style.width = pct + '%';
-  document.getElementById('progressText').textContent = `${current + 1} / ${QUESTIONS.length}`;
-}
-
-// ── ARROW RANKING ──────────────────────────────────────────────────────────
-function confirmRanking(qId) {
-  const q = QUESTIONS.find(q => q.id === qId);
-  if (!answers[qId]) answers[qId] = q.opts.map((_, i) => i);
-  renderQuestion();
-}
-
-function moveRank(qId, pos, dir) {
-  const q = QUESTIONS.find(q => q.id === qId);
-  const order = answers[qId] ? [...answers[qId]] : q.opts.map((_, i) => i);
-  const newPos = pos + dir;
-  if (newPos < 0 || newPos >= order.length) return;
-  [order[pos], order[newPos]] = [order[newPos], order[pos]];
-  answers[qId] = order;
-  renderQuestion();
-}
-// ── EMAIL CAPTURE LOGIC ───────────────────────────────────────────────────────────
-function showEmailCapture() {
-  document.getElementById('quiz').style.display = 'none';
-  document.getElementById('progressWrap').style.display = 'none';
-  document.getElementById('email-capture').style.display = 'block';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  // Pre-fill hidden fields with quiz result before user submits email
-  const preType = getType();
-  document.getElementById('ecSoulType').value = preType.name;
-
-  const form = document.getElementById('ecForm');
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const email = document.getElementById('ecEmail').value.trim();
-    const errorEl = document.getElementById('ecError');
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      errorEl.style.display = 'block';
-      return;
-    }
-    errorEl.style.display = 'none';
-    const btn = form.querySelector('.ec-btn');
-    btn.textContent = 'Opening portal...';
-    btn.disabled = true;
-    // Send email to Web3Forms
-    try {
-      const formData = new FormData(form);
-      await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: formData
-      });
-    } catch(err) {
-      // Silently continue even if submission fails
-    }
-    // Show result regardless
-    document.getElementById('email-capture').style.display = 'none';
-    showResult();
-  });
-}
-
-// ── RESULT ──────────────────────────────────────────────────────────────────────
-function showResult() {
-  if (typeof gtag === 'function') gtag('event', 'generate_lead', { page: '/quiz' });
-  document.getElementById('quiz').style.display = 'none';
-  document.getElementById('progressWrap').style.display = 'none';
-  document.getElementById('result').style.display = 'block';
-
-  const type = getType();
-
-
-  const html = `
-    <div class="result-eyebrow">Origin Consciousness System</div>
-    <div class="result-crystal"><canvas id="resCrystal" width="200" height="200"></canvas></div>
-    <div class="result-origin" style="color:${type.color}">${type.name}</div>
-    <div class="result-subtitle">Soul Origin Reading · ${new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'})}</div>
-
-    <div class="soul-resonance">${type.resonance}</div>
-
-    <div class="preview-box">
-      <h2>Your Soul Frequency</h2>
-      <div class="preview-section">
-        <div class="preview-label">Your Core Frequency</div>
-        <div class="preview-text">${type.core}</div>
-      </div>
-      <div class="preview-section">
-        <div class="preview-label">Your Creative Force</div>
-        <div class="preview-text">${type.creative}</div>
-      </div>
-      <div class="preview-section">
-        <div class="preview-label">Your Growth Edge</div>
-        <div class="preview-text">${type.growth}</div>
-      </div>
-    </div>
-
-    <div class="app-entry-box" id="appEntryBox">
-      <div class="app-entry-label">Your origin has been revealed</div>
-      <button class="app-entry-btn" id="enterAppBtn">Find Your Frequency Matches &nbsp;✦</button>
-      <div class="app-entry-note">Meet people who resonate with ${type.name}</div>
-    </div>
-
-    <button class="retake-btn" onclick="retake()" style="display:none">Begin again</button>
-  `;
-
-  document.getElementById('result').innerHTML = html;
-
-  // No Gumroad portal button in the app — users are already valuable inside Twin Frequency
-
-  // Attach app entry button handler
-  // Both flows lead to congratulations → feed
-  // Logged-in (onboarding): save origin → congratulations → feed
-  // New user (landing): register → onboarding → congratulations → feed
-  const enterAppBtn = document.getElementById('enterAppBtn');
-  if (enterAppBtn) {
-    enterAppBtn.addEventListener('click', function() {
-      if (isOnboarding) {
-        // Залогиненный — сохранить Origin, перейти на congratulations через onboarding
-        window.location.href = 'onboarding.html?origin=' + encodeURIComponent(type.name);
-      } else {
-        // Новый пользователь — на регистрацию с предзаполненным Origin
-        window.location.href = 'login.html?join=1&origin=' + encodeURIComponent(type.name);
-      }
-    });
-  }
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  setTimeout(() => drawCrystal(type.crystal), 100);
-}
-
-function retake() {
-  current = 0; answers = {}; tbQueue = [];
-  document.getElementById('result').style.display = 'none';
-  document.getElementById('progressWrap').style.display = 'none';
-  document.getElementById('intro').style.display = 'block';
-}
-
-// ── CRYSTAL ────────────────────────────────────────────────────────────────
-function drawCrystal(c){
-  const canvas=document.getElementById('resCrystal');if(!canvas||!c)return;
-  const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
-  ctx.clearRect(0,0,W,H);
-  const bg=ctx.createRadialGradient(cx,cy,0,cx,cy,90);
-  bg.addColorStop(0,c.bg);bg.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
-  c.tris.forEach(([x0,y0,x1,y1,x2,y2,c0,c1,st])=>{
-    ctx.save();ctx.globalCompositeOperation='screen';
-    const grad=ctx.createLinearGradient(x0,y0,x2,y2);
-    grad.addColorStop(0,c0);grad.addColorStop(1,c1);
-    ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
-    ctx.strokeStyle=st;ctx.lineWidth=0.8;ctx.stroke();ctx.restore();
-  });
-  const e=c.edge;
-  ctx.save();ctx.globalCompositeOperation='screen';
-  ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(e[2],e[3]);ctx.lineTo(e[4],e[5]);ctx.lineTo(e[6],e[7]);ctx.closePath();
-  ctx.strokeStyle=e[8];ctx.lineWidth=1.2;ctx.stroke();ctx.restore();
-  ctx.save();ctx.globalCompositeOperation='screen';
-  c.dots.forEach(([x,y,gr,glowCol,sz,fill])=>{
-    const glow=ctx.createRadialGradient(x,y,0,x,y,gr);
-    glow.addColorStop(0,glowCol);glow.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle=glow;ctx.beginPath();ctx.arc(x,y,gr,0,Math.PI*2);ctx.fill();
-    ctx.beginPath();ctx.arc(x,y,sz,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();
-  });
-  ctx.restore();
-  const sg=ctx.createRadialGradient(cx,cy,0,cx,cy,10);
-  sg.addColorStop(0,'rgba(255,255,255,0.85)');sg.addColorStop(0.4,c.core);sg.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.save();ctx.globalCompositeOperation='screen';ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,cy,10,0,Math.PI*2);ctx.fill();ctx.restore();
-}
-
-// u2500u2500u2500 ANALYTICS u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500u2500
-const _SB_URL = 'https://pewgupxikbswhaqxjrwk.supabase.co';
-const _SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBld2d1cHhpa2Jzd2hhcXhqcndrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUyNjY0MTEsImV4cCI6MjA5MDg0MjQxMX0.rQIz0R_4Oz6VqHgSvjx9YAtF8BojdcMU7RcqDiVP1NU';
-const _sessionId = Math.random().toString(36).slice(2) + Date.now().toString(36);
-
-function track(event, resultKey) {
-  try {
-    fetch(_SB_URL + '/rest/v1/quiz_analytics', {
-      method: 'POST',
-      headers: {
-        'apikey': _SB_KEY,
-        'Authorization': 'Bearer ' + _SB_KEY,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ event: event, result_key: resultKey || null, session_id: _sessionId, quiz_type: 'soul_origin_app' })
-    });
-  } catch(e) { /* silent fail */ }
-}
-
-// Track page visit on load
-track('quiz_open');
-
-// Patch showEmailCapture to track completion
-const _origShowEmailCapture = showEmailCapture;
-window.showEmailCapture = function() {
-  const t = getType();
-  track('quiz_complete', t ? t.name.toLowerCase().replace(/\\s+/g, '_') : 'unknown');
-  _origShowEmailCapture();
-};
-
+$('start').onclick=()=>{show('quiz');render(true);};
 </script>
-
 </body>
 </html>
