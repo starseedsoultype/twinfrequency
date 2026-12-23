@@ -839,9 +839,13 @@ Alexandra</textarea>
   }
 
   function buildEmailHtml(bodyText, btnText, btnUrl, subject) {
-    const HEADER_IMG = 'https://www.starseedsoultype.com/assets/email/header-gift-1111-v2.png'
-    const btnImg = 'https://www.starseedsoultype.com/assets/email/origin-scan-button.gif'
-    const btnStyle = "display:inline-block;background-color:#E8308F;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15px;text-decoration:none;border-radius:13px;"
+    const isCircle = (getCampaignId() || '').startsWith('stardust_circle')
+    const HEADER_IMG = isCircle
+      ? 'https://www.starseedsoultype.com/assets/email/header-circle.png'
+      : 'https://www.starseedsoultype.com/assets/email/header-gift-1111-v2.png'
+    const HEADER_ALT = isCircle ? 'We Are Stardust' : 'A gift from StarSeedSoul'
+    const btnImg = isCircle ? '' : 'https://www.starseedsoultype.com/assets/email/origin-scan-button.gif'
+    const btnStyle = `display:inline-block;background-color:${isCircle ? '#0E2A4D' : '#E8308F'};color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:15px;text-decoration:none;border-radius:13px;`
     const buttonBlock = (btnText && btnUrl)
       ? `<div style="text-align:center;margin:28px 0;">
 <a href="${escHtml(btnUrl)}" style="${btnStyle}${btnImg ? '' : 'padding:15px 32px;'}">${btnImg
@@ -855,7 +859,7 @@ Alexandra</textarea>
     const html = paragraphs.map(toP).join('') + buttonBlock + (signoff ? toP(signoff) : '')
     return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 </head><body style="margin:0;padding:0;background:#FFFFFF;">
-<div style="max-width:520px;margin:0 auto;"><img src="${HEADER_IMG}" width="520" alt="A gift from StarSeedSoul" style="display:block;width:100%;max-width:520px;height:auto;border:0;"></div>
+<div style="max-width:520px;margin:0 auto;"><img src="${HEADER_IMG}" width="520" alt="${HEADER_ALT}" style="display:block;width:100%;max-width:520px;height:auto;border:0;"></div>
 <div style="max-width:520px;margin:0 auto;padding:40px 24px;color:#000000;font-family:Lora,Georgia,serif;font-size:16px;line-height:1.6;">
 <div style="font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:30px;line-height:1.15;color:#000000;margin:0 0 8px;">${escHtml(subject || '')}</div>
 <div style="font-size:14px;color:#555555;margin:0 0 28px;">Alexandra</div>
