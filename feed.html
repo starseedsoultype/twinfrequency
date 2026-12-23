@@ -14,781 +14,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Twin Frequency — Feed</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<title>Explore · TwinF</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --gold: #c9a96e;
-    --gold-soft: #e8d5b0;
-    --deep: #0a0a0a;
-    --text: #e8e4df;
-    --muted: #6b6478;
-  }
-
-  html, body {
-    height: 100%;
-    background: #000;
-    color: var(--text);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-weight: 200;
-    overflow: hidden;
-    touch-action: none;
-  }
-
-  /* TOP NAV */
-  .top-nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 50;
-    height: 56px;
-    padding: 0 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(4,3,10,0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(201,169,110,0.08);
-  }
-
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 18px;
-    font-weight: 300;
-    letter-spacing: 0.15em;
-    color: var(--gold-soft);
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    line-height: 1;
-  }
-
-  .nav-logo em { font-style: italic; color: var(--gold); }
-
-  .nav-logo-sub {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 8px;
-    font-weight: 300;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--muted);
-    opacity: 0.7;
-  }
-
-  /* BOTTOM NAV */
-  .bottom-nav {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    z-index: 50;
-    height: 56px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background: #110F1E;
-    border-top: 1px solid rgba(201,168,76,0.2);
-    padding: 0 0 env(safe-area-inset-bottom, 0);
-  }
-
-  .nav-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    padding: 4px 16px;
-    color: #5A516E;
-    transition: color 0.2s;
-  }
-  .nav-tab.active { color: #C9A84C; }
-  .nav-tab:hover { color: #C9A84C; }
-
-  .nav-tab-label {
-    font-size: 8px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: inherit;
-  }
-
-  /* CARD STACK */
-  .card-stack {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .card {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-  }
-
-  .card.active {
-    opacity: 1;
-    pointer-events: all;
-  }
-
-  .card-photo {
-    position: absolute;
-    inset: 0;
-    background-size: contain;
-    background-color: #0a0a0a;
-    background-position: center 20%;
-    background-repeat: no-repeat;
-  }
-
-  .card-photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to bottom,
-      rgba(4,3,10,0.1) 0%,
-      transparent 30%,
-      transparent 45%,
-      rgba(4,3,10,0.7) 70%,
-      rgba(4,3,10,0.95) 100%
-    );
-  }
-
-  /* CARD INFO */
-  .card-info {
-    position: absolute;
-    bottom: 0; left: 0; right: 0;
-    padding: 24px 24px 120px;
-    z-index: 2;
-  }
-
-  .card-connection {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    background: rgba(201,169,110,0.12);
-    border: 1px solid rgba(201,169,110,0.3);
-    border-radius: 4px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .card-connection:hover { background: rgba(201,169,110,0.2); }
-
-  .connection-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .connection-name {
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .card-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 36px;
-    font-weight: 300;
-    color: var(--text);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .card-age {
-    font-size: 13px;
-    font-weight: 300;
-    color: rgba(232,224,213,0.6);
-    letter-spacing: 0.05em;
-  }
-
-  .card-meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 10px;
-  }
-
-  .card-origin {
-    font-size: 11px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold-soft);
-    opacity: 0.8;
-  }
-
-  .card-dot { color: var(--muted); font-size: 8px; }
-
-  .card-location {
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-  }
-
-  /* UNKNOWN ORIGIN BANNER */
-  .unknown-banner {
-    position: fixed;
-    top: 56px; left: 0; right: 0;
-    z-index: 45;
-    padding: 10px 20px;
-    background: rgba(4,3,10,0.85);
-    border-bottom: 1px solid rgba(201,169,110,0.15);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    backdrop-filter: blur(8px);
-    transform: translateY(-100%);
-    transition: transform 0.4s ease;
-  }
-  .unknown-banner.show { transform: translateY(0); }
-  .unknown-banner-text {
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    color: rgba(232,224,213,0.6);
-    line-height: 1.5;
-  }
-  .unknown-banner-text em { color: var(--gold); font-style: normal; }
-  .unknown-banner-btn {
-    flex-shrink: 0;
-    padding: 7px 14px;
-    background: transparent;
-    border: 1px solid rgba(201,169,110,0.35);
-    border-radius: 2px;
-    color: var(--gold);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-  .unknown-banner-btn:hover {
-    background: rgba(201,169,110,0.1);
-    border-color: rgba(201,169,110,0.6);
-  }
-  .unknown-banner-close {
-    flex-shrink: 0;
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-size: 16px;
-    cursor: pointer;
-    padding: 4px;
-    line-height: 1;
-  }
-
-  /* ACTION BUTTONS */
-  .actions {
-    position: fixed;
-    bottom: 56px; left: 0; right: 0;
-    z-index: 50;
-    padding: 20px 24px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    background: linear-gradient(to top, rgba(4,3,10,0.9), transparent);
-  }
-
-  .btn-action {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    width: 38px;
-    height: 46px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: #110F1E;
-  }
-
-  .btn-pass {
-    border: 1px solid rgba(154,112,112,0.25);
-    color: #9A7070;
-  }
-
-  .btn-pass:hover {
-    background: rgba(154,112,112,0.12);
-    border-color: rgba(154,112,112,0.5);
-    transform: scale(1.05);
-  }
-
-  .btn-info {
-    border: 1px solid rgba(201,168,76,0.35);
-    color: #C9A84C;
-  }
-
-  .btn-info:hover {
-    background: rgba(201,168,76,0.1);
-    border-color: rgba(201,168,76,0.6);
-    transform: scale(1.05);
-  }
-
-  .btn-like {
-    border: 1px solid rgba(201,168,76,0.35);
-    color: #C9A84C;
-  }
-
-  .btn-like:hover {
-    background: rgba(201,168,76,0.15);
-    border-color: rgba(201,168,76,0.6);
-    transform: scale(1.05);
-  }
-
-  .btn-label {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 7px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: inherit;
-    line-height: 1;
-  }
-
-  /* LIKE/PASS STAMP */
-  .stamp {
-    position: absolute;
-    top: 30%;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 48px;
-    font-weight: 300;
-    letter-spacing: 0.2em;
-    border: 2px solid;
-    padding: 8px 20px;
-    border-radius: 4px;
-    opacity: 0;
-    transform: rotate(-15deg);
-    transition: opacity 0.15s;
-    pointer-events: none;
-    z-index: 10;
-  }
-
-   .stamp-like {
-    right: 20px;
-    color: var(--gold);
-    border-color: var(--gold);
-    transform: rotate(15deg);
-  }
-  .stamp-pass {
-    left: 20px;
-    color: #e07070;
-    border-color: #e07070;
-    transform: rotate(-15deg);
-  }
-
-  .stamp.show { opacity: 0.9; }
-
-  /* ONBOARDING */
-  .onboard-overlay {
-    position: fixed; inset: 0; z-index: 200;
-    background: var(--deep);
-    display: none; flex-direction: column;
-    align-items: center; justify-content: center;
-    padding: 40px 28px; text-align: center;
-  }
-  .onboard-overlay.show { display: flex; }
-  .onboard-screen {
-    display: none; flex-direction: column;
-    align-items: center; gap: 16px;
-    width: 100%; max-width: 340px;
-    animation: fadeInUp 0.45s ease;
-  }
-  .onboard-screen.active { display: flex; }
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .onboard-symbol { font-size: 36px; color: var(--gold); margin-bottom: 8px; }
-  .onboard-eyebrow {
-    font-family: 'Inter', -apple-system, sans-serif; font-size: 10px;
-    letter-spacing: 0.28em; text-transform: uppercase;
-    color: var(--gold); opacity: 0.6;
-  }
-  .onboard-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 28px; font-weight: 300;
-    color: var(--gold-soft); line-height: 1.3; margin: 0;
-  }
-  .onboard-body {
-    font-size: 13px; color: var(--muted);
-    line-height: 1.75; max-width: 300px;
-  }
-  .onboard-btn {
-    margin-top: 8px; padding: 14px 28px;
-    border: 1px solid var(--gold); background: transparent;
-    color: var(--gold-soft); font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
-    cursor: pointer; text-decoration: none; display: inline-block;
-    transition: background 0.2s; width: 100%; max-width: 280px;
-    border-radius: 2px;
-  }
-  .onboard-btn:hover { background: rgba(201,169,110,0.1); }
-  .onboard-btn-ghost {
-    background: transparent; border: 1px solid rgba(255,255,255,0.1);
-    color: var(--muted); font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
-    cursor: pointer; padding: 12px 28px;
-    width: 100%; max-width: 280px; transition: border-color 0.2s;
-    border-radius: 2px;
-  }
-  .onboard-btn-ghost:hover { border-color: rgba(201,169,110,0.3); }
-  .onboard-dots { position: absolute; bottom: 36px; display: flex; gap: 8px; }
-  .onboard-dot {
-    width: 5px; height: 5px; border-radius: 50%;
-    background: rgba(201,169,110,0.25); transition: background 0.3s;
-  }
-  .onboard-dot.active { background: var(--gold); }
-
-  /* EMPTY STATE */
-  .empty-state {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    background: var(--deep);
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: center;
-    padding: 40px 20px 60px;
-    overflow-y: auto;
-  }
-
-  .empty-state.show { display: flex; }
-  body:has(.empty-state.show) .actions { display: none; }
-
-  .empty-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
-    font-weight: 300;
-    color: var(--gold-soft);
-    margin-bottom: 12px;
-  }
-
-  .empty-sub {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 32px;
-  }
-
-  .empty-connections-section {
-    margin-top: 36px;
-    width: 100%;
-    max-width: 420px;
-    border-top: 1px solid rgba(201,169,110,0.15);
-    padding-top: 28px;
-  }
-
-  .empty-connections-label {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-    opacity: 0.6;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-
-  .empty-connections-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    margin-bottom: 24px;
-  }
-
-  .conn-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 14px;
-    border: 1px solid rgba(201,169,110,0.15);
-    border-radius: 4px;
-    background: rgba(201,169,110,0.03);
-    cursor: pointer;
-    transition: background 0.2s;
-    text-align: left;
-  }
-
-  .conn-row:hover { background: rgba(201,169,110,0.07); }
-
-  .conn-dot-small {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 5px;
-  }
-
-  .conn-row-info { flex: 1; }
-
-  .conn-row-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--gold-soft);
-    margin-bottom: 2px;
-  }
-
-  .conn-row-desc {
-    font-size: 11px;
-    color: var(--muted);
-    line-height: 1.5;
-    letter-spacing: 0.02em;
-  }
-
-  .btn-circle {
-    padding: 14px 32px;
-    background: rgba(201,169,110,0.1);
-    border: 1px solid rgba(201,169,110,0.3);
-    border-radius: 2px;
-    color: var(--gold-soft);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.35em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .btn-circle:hover { background: rgba(201,169,110,0.2); }
-
-  /* LOADING */
-  .loading-screen {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: var(--deep);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.6s ease;
-  }
-  .loading-screen.hide { opacity: 0; pointer-events: none; }
-  .loading-pulse {
-    width: 36px; height: 36px;
-    border: 1px solid rgba(201,169,110,0.3);
-    border-top-color: var(--gold);
-    border-radius: 50%;
-    animation: spin 1.2s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ═══════════════════════════════════════════
-     MATCH OVERLAY — полный редизайн
-  ═══════════════════════════════════════════ */
-  .match-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    background: #0a0a0a;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 40px 32px;
-    overflow: hidden;
-  }
-
-  .match-overlay.show { display: flex; }
-
-  /* Фоновый canvas для анимации */
-  #match-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  /* Контент поверх canvas */
-  .match-content {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.8s ease 0.6s, transform 0.8s ease 0.6s;
-  }
-
-  .match-overlay.show .match-content {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .match-label {
-    font-size: 10px;
-    letter-spacing: 0.6em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-
-  .match-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(36px, 8vw, 56px);
-    font-weight: 300;
-    color: var(--gold-soft);
-    margin-bottom: 4px;
-    line-height: 1.1;
-  }
-
-  /* Тип связи — кликабельный */
-  .match-connection-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
-    border-radius: 4px;
-    border: 1px solid rgba(201,169,110,0.35);
-    background: rgba(201,169,110,0.08);
-    margin-bottom: 36px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  .match-connection-badge:hover { background: rgba(201,169,110,0.15); }
-
-  .match-connection-dot {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-  }
-
-  .match-connection-text {
-    font-size: 10px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-  }
-
-  .match-connection-desc {
-    font-size: 11px;
-    font-weight: 300;
-    letter-spacing: 0.05em;
-    color: rgba(232,224,213,0.5);
-    text-align: center;
-    max-width: 260px;
-    margin: 10px auto 0;
-    line-height: 1.7;
-    font-style: italic;
-  }
-
-  /* Два портрета + пламя между ними */
-  .match-portraits {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0;
-    margin-bottom: 36px;
-    position: relative;
-  }
-
-  .match-portrait {
-    width: 96px; height: 96px;
-    border-radius: 50%;
-    background-size: cover;
-    background-position: center;
-    background-color: #111111;
-    flex-shrink: 0;
-    position: relative;
-    transition: transform 1s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  .match-portrait-them {
-    transform: translateX(40px);
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .match-portrait-me {
-    transform: translateX(-40px);
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .match-overlay.show .match-portrait-them {
-    transform: translateX(8px);
-  }
-
-  .match-overlay.show .match-portrait-me {
-    transform: translateX(-8px);
-  }
-
-  /* Пламя между портретами */
-  .match-flame-wrap {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -62%);
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.8s ease 0.9s;
-  }
-
-  .match-overlay.show .match-flame-wrap {
-    opacity: 1;
-  }
-
-  #flame-canvas {
-    display: block;
-  }
-
-  /* Кнопки действий */
-  .match-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .btn-match {
-    padding: 14px 28px;
-    border-radius: 2px;
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s;
-  }
-
-  .btn-message {
-    background: rgba(201,169,110,0.15);
-    border: 1px solid rgba(201,169,110,0.4);
-    color: var(--gold-soft);
-  }
-
-  .btn-message:hover {
-    background: rgba(201,169,110,0.25);
-    border-color: rgba(201,169,110,0.7);
-  }
-
-  .btn-continue {
-    background: none;
-    border: 1px solid rgba(255,255,255,0.1);
-    color: var(--muted);
-  }
-
-  .btn-continue:hover {
-    border-color: rgba(255,255,255,0.2);
-    color: var(--text);
-  }
-</style>
+<link rel="stylesheet" href="tf.css?v=2">
 
 <!-- TwinFunnel Tracking (Google Analytics events) -->
 <script src="funnel-tracking.js"></script>
@@ -797,143 +26,91 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body>
+<body class="app">
 
-<div class="loading-screen" id="loader">
-  <div class="loading-pulse"></div>
-</div>
+<div class="loading-screen" id="loader"><div class="loading-pulse"></div></div>
 
-<!-- TOP NAV -->
-<nav class="top-nav">
-  <div class="nav-logo"><span>Twin<em>F</em></span><span class="nav-logo-sub">by StarSeedSoul</span></div>
-</nav>
-
+<header class="scan-head"><div class="wrap">
+  <a class="wordmark" href="feed.html"><b>TwinF</b> <span>by StarSeedSoul</span></a>
+</div></header>
 
 <!-- UNKNOWN ORIGIN BANNER -->
 <div class="unknown-banner" id="unknown-banner">
-  <div class="unknown-banner-text">Your Origin is <em>unknown</em> — discover it to unlock full compatibility</div>
-  <button class="unknown-banner-btn" onclick="window.location.href='quiz.html?redirect=onboarding'">Take the quiz</button>
-  <button class="unknown-banner-close" onclick="document.getElementById('unknown-banner').classList.remove('show')">×</button>
+  <div>Your Origin is unknown. Discover it to unlock full compatibility</div>
+  <a class="btn btn-lime" href="quiz.html?redirect=onboarding">Take the scan</a>
+  <button class="banner-close" aria-label="Close" onclick="document.getElementById('unknown-banner').classList.remove('show')">×</button>
 </div>
 
-<!-- CARD STACK -->
-<div class="card-stack" id="card-stack"></div>
+<main class="stage-wrap">
+  <div class="stage">
+    <div class="card-stack" id="card-stack"></div>
+    <div class="actions">
+      <button class="btn-action btn-pass" onclick="swipe('pass')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Pass</span></button>
+      <button class="btn-action btn-info" onclick="viewCurrentProfile()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Profile</span></button>
+      <button class="btn-action btn-like" onclick="swipe('like')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+    </svg><span>Like</span></button>
+    </div>
+  </div>
 
-<!-- ACTION BUTTONS -->
-<div class="actions">
-  <button class="btn-action btn-pass" onclick="swipe('pass')" title="Pass">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-    <span class="btn-label">PASS</span>
-  </button>
-  <button class="btn-action btn-info" onclick="viewCurrentProfile()" title="View profile">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="8" r="3" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-    </svg>
-    <span class="btn-label">PROFILE</span>
-  </button>
-  <button class="btn-action btn-like" onclick="swipe('like')" title="Like">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="rgba(201,168,76,0.1)"/>
-    </svg>
-    <span class="btn-label">LIKE</span>
-  </button>
-</div>
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="empty-state">
+    <h1 class="empty-title">You've seen everyone</h1>
+    <p class="empty-sub">Come back tomorrow, or explore your connection frequencies while you wait.</p>
+    <a class="btn btn-lime" href="chats.html?tab=circle">Go to my circle</a>
+    <h2 class="empty-label">10 Connection Frequencies</h2>
+    <div class="empty-connections-grid" id="empty-connections-grid"></div>
+    <a class="link-btn" href="library.html">Explore Full Library</a>
+  </div>
+</main>
 
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav">
-  <div class="nav-tab active">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.2" fill="none"/>
-    </svg>
-    <span class="nav-tab-label">EXPLORE</span>
-  </div>
-  <div class="nav-tab" onclick="window.location.href='chats.html'">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-    </svg>
-    <span class="nav-tab-label">CIRCLE</span>
-  </div>
-  <div class="nav-tab" onclick="window.location.href='library.html'">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-    </svg>
-    <span class="nav-tab-label">LIBRARY</span>
-  </div>
-  <div class="nav-tab" onclick="window.location.href='profile.html'">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1"/>
-      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-    </svg>
-    <span class="nav-tab-label">PROFILE</span>
-  </div>
+<nav class="bottom-nav" aria-label="App">
+  <a class="nav-tab active" href="feed.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" fill="none"/>
+    </svg><span>Explore</span></a>
+  <a class="nav-tab" href="chats.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Circle</span></a>
+  <a class="nav-tab" href="library.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Library</span></a>
+  <a class="nav-tab" href="profile.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Profile</span></a>
 </nav>
 
 <!-- ONBOARDING -->
-<div class="onboard-overlay" id="onboard-overlay">
+<div class="onboard-overlay dark" id="onboard-overlay">
   <div class="onboard-screen active" data-step="0">
-    <div class="onboard-symbol">✦</div>
     <p class="onboard-eyebrow">Twin Frequency · by StarSeedSoul</p>
-    <h2 class="onboard-title">Your soul arrived carrying<br>a specific frequency</h2>
-    <p class="onboard-body">Twin Frequency connects people based on their StarSeedSoul Origin — the pattern you carry since before you had words for it.</p>
-    <button class="onboard-btn" onclick="nextOnboard()">Continue</button>
+    <h2 class="h1">Your soul arrived carrying a specific frequency</h2>
+    <p class="lead">Twin Frequency connects people based on their StarSeedSoul Origin, the pattern you carry since before you had words for it.</p>
+    <button class="btn btn-lime big" onclick="nextOnboard()">Continue</button>
   </div>
   <div class="onboard-screen" data-step="1">
-    <div class="onboard-symbol">◈</div>
     <p class="onboard-eyebrow">10 Connection Frequencies</p>
-    <h2 class="onboard-title">Every match has a frequency</h2>
-    <p class="onboard-body">When you match with someone, the system reveals the resonance between your Origins — from Frequency Twins to Mirror Portals to Shadow Contracts. Each type tells you something real.</p>
-    <button class="onboard-btn" onclick="nextOnboard()">Continue</button>
+    <h2 class="h1">Every match has a frequency</h2>
+    <p class="lead">When you match with someone, the system reveals the resonance between your Origins: from Frequency Twins to Mirror Portals to Shadow Contracts. Each type tells you something real.</p>
+    <button class="btn btn-lime big" onclick="nextOnboard()">Continue</button>
   </div>
   <div class="onboard-screen" data-step="2">
-    <div class="onboard-symbol">⟡</div>
     <p class="onboard-eyebrow">Your Origin</p>
-    <h2 class="onboard-title">Do you know your<br>Soul Origin?</h2>
-    <p class="onboard-body">Your Origin is the basis of every connection here. You can find it now, enter it if you already know it, or explore the app first.</p>
-    <div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:300px;">
-      <a href="quiz.html?redirect=onboarding" class="onboard-btn" onclick="closeOnboard()">Take the quiz — find my Origin</a>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <select id="onboard-origin-select" style="width:100%;background:rgba(10,9,20,0.95);border:1px solid rgba(201,169,110,0.25);border-radius:2px;padding:13px 16px;color:var(--text3);font-family:'Jost',sans-serif;font-size:12px;font-weight:300;letter-spacing:0.05em;outline:none;-webkit-appearance:none;appearance:none;cursor:pointer;" onchange="this.style.color='var(--text)'">
-          <option value="" style="background:#111111">I already know my Origin...</option>
-          <optgroup label="── Group I ──" style="background:#111111">
-            <option value="Siriusian" style="background:#111111">Siriusian</option>
-            <option value="Pleiadian" style="background:#111111">Pleiadian</option>
-            <option value="Lemurian" style="background:#111111">Lemurian</option>
-            <option value="Cassiopeian" style="background:#111111">Cassiopeian</option>
-            <option value="Procyonian" style="background:#111111">Procyonian</option>
-            <option value="Lyran" style="background:#111111">Lyran</option>
-          </optgroup>
-          <optgroup label="── Group II ──" style="background:#111111">
-            <option value="Arcturian" style="background:#111111">Arcturian</option>
-            <option value="Orion" style="background:#111111">Orion</option>
-            <option value="Vegan" style="background:#111111">Vegan</option>
-            <option value="Zeta Reticulan" style="background:#111111">Zeta Reticulan</option>
-            <option value="Epsilon Eridan" style="background:#111111">Epsilon Eridan</option>
-            <option value="Atlantean" style="background:#111111">Atlantean</option>
-          </optgroup>
-          <optgroup label="── Group III ──" style="background:#111111">
-            <option value="Andromedan" style="background:#111111">Andromedan</option>
-            <option value="Polarisian" style="background:#111111">Polarisian</option>
-            <option value="Nibiruan" style="background:#111111">Nibiruan</option>
-            <option value="Egyptian" style="background:#111111">Egyptian</option>
-            <option value="Titanian" style="background:#111111">Titanian</option>
-            <option value="Blue Avian" style="background:#111111">Blue Avian</option>
-          </optgroup>
-          <optgroup label="── Group IV ──" style="background:#111111">
-            <option value="Tau Cetian" style="background:#111111">Tau Cetian</option>
-            <option value="Aldebaran" style="background:#111111">Aldebaran</option>
-            <option value="Centaurian" style="background:#111111">Centaurian</option>
-            <option value="Herculean" style="background:#111111">Herculean</option>
-            <option value="Anunnaki" style="background:#111111">Anunnaki</option>
-            <option value="Hyperborean" style="background:#111111">Hyperborean</option>
-          </optgroup>
-        </select>
-        <button class="onboard-btn" onclick="saveOriginFromOnboard()" style="padding:12px">Save my Origin</button>
+    <h2 class="h1">Do you know your Soul Origin?</h2>
+    <p class="lead">Your Origin is the basis of every connection here. You can find it now, enter it if you already know it, or explore the app first.</p>
+    <div class="onboard-choice">
+      <a href="quiz.html?redirect=onboarding" class="btn btn-lime wide" onclick="closeOnboard()">Take the scan</a>
+      <div class="onboard-known">
+        <select class="field" id="onboard-origin-select" aria-label="I already know my Origin"><option value="">I already know my Origin...</option><option value="Aldebaran">Aldebaran</option><option value="Andromedan">Andromedan</option><option value="Anunnaki">Anunnaki</option><option value="Arcturian">Arcturian</option><option value="Atlantean">Atlantean</option><option value="Blue Avian">Blue Avian</option><option value="Cassiopeian">Cassiopeian</option><option value="Centaurian">Centaurian</option><option value="Egyptian">Egyptian</option><option value="Epsilon Eridan">Epsilon Eridan</option><option value="Herculean">Herculean</option><option value="Hyperborean">Hyperborean</option><option value="Lemurian">Lemurian</option><option value="Lyran">Lyran</option><option value="Nibiruan">Nibiruan</option><option value="Orion">Orion</option><option value="Pleiadian">Pleiadian</option><option value="Polarisian">Polarisian</option><option value="Procyonian">Procyonian</option><option value="Siriusian">Siriusian</option><option value="Tau Cetian">Tau Cetian</option><option value="Titanian">Titanian</option><option value="Vegan">Vegan</option><option value="Zeta Reticulan">Zeta Reticulan</option></select>
+        <button class="btn btn-line" onclick="saveOriginFromOnboard()">Save</button>
       </div>
-      <button class="onboard-btn-ghost" onclick="closeOnboard()">Skip for now</button>
+      <button class="onboard-skip" onclick="closeOnboard()">Skip for now</button>
     </div>
   </div>
   <div class="onboard-dots">
@@ -943,59 +120,26 @@
   </div>
 </div>
 
-<!-- EMPTY STATE -->
-<div class="empty-state" id="empty-state">
-  <p style="font-size:32px;margin-bottom:20px">✦</p>
-  <h2 class="empty-title">You've seen everyone</h2>
-  <p class="empty-sub">Come back tomorrow — or explore<br>your connection frequencies while you wait.</p>
-  <button class="btn-circle" onclick="window.location.href='chats.html?tab=circle'">Go to my circle</button>
-
-  <div class="empty-connections-section">
-    <p class="empty-connections-label">✦ &nbsp; 10 Connection Frequencies</p>
-    <div class="empty-connections-grid" id="empty-connections-grid"></div>
-    <button class="btn-circle" onclick="window.location.href='library.html'" style="font-size:10px;padding:12px 24px;">
-      Explore Full Library
-    </button>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════
-     MATCH OVERLAY
-═══════════════════════════════════════════ -->
-<div class="match-overlay" id="match-overlay">
-
-  <!-- Фоновая анимация (частицы/туманность) -->
+<!-- MATCH OVERLAY -->
+<div class="match-overlay dark" id="match-overlay">
   <canvas id="match-canvas"></canvas>
-
   <div class="match-content">
-
-    <p class="match-label">A new frequency aligned</p>
-    <h2 class="match-name" id="match-name">—</h2>
-
-    <!-- Тип связи — кликабельный, ведёт в библиотеку -->
-    <div class="match-connection-badge" id="match-connection-badge" onclick="openLibraryFromMatch()">
-      <div class="match-connection-dot" id="match-connection-dot"></div>
-      <span class="match-connection-text" id="match-connection-text">—</span>
-    </div>
+    <p class="onboard-eyebrow">A new frequency aligned</p>
+    <h2 class="h1" id="match-name"></h2>
+    <button class="match-connection-badge" id="match-connection-badge" onclick="openLibraryFromMatch()">
+      <span class="conn-dot" id="match-connection-dot"></span>
+      <span id="match-connection-text"></span>
+    </button>
     <p class="match-connection-desc" id="match-connection-desc"></p>
-
-    <!-- Два портрета с пламенем между ними -->
     <div class="match-portraits">
       <div class="match-portrait match-portrait-them" id="match-photo-them"></div>
-
-      <!-- Canvas для пламени между портретами -->
-      <div class="match-flame-wrap">
-        <canvas id="flame-canvas" width="120" height="200"></canvas>
-      </div>
-
+      <div class="match-flame-wrap"><canvas id="flame-canvas" width="120" height="200"></canvas></div>
       <div class="match-portrait match-portrait-me" id="match-photo-me"></div>
     </div>
-
     <div class="match-actions">
-      <button class="btn-match btn-message" onclick="closeMatch(true)">Send a message</button>
-      <button class="btn-match btn-continue" onclick="closeMatch(false)">Keep exploring</button>
+      <button class="btn btn-lime" onclick="closeMatch(true)">Send a message</button>
+      <button class="btn btn-line" onclick="closeMatch(false)">Keep exploring</button>
     </div>
-
   </div>
 </div>
 
@@ -1014,19 +158,32 @@
     window.Telegram.WebApp.expand()
   }
 
-  const DEFAULT_PROFILE_IMAGE = '/images/twinf-placeholder.jpg'
+  // Photo, or the portrait of the person's Origin while there is no photo
+  const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23CFE6F7'/%3E%3Ccircle cx='50' cy='40' r='17' fill='%231F5FAE'/%3E%3Cpath d='M16 100c0-22 15-36 34-36s34 14 34 36z' fill='%231F5FAE'/%3E%3C/svg%3E"
+  const ORIGINS = ['Siriusian', 'Pleiadian', 'Lemurian', 'Cassiopeian', 'Procyonian', 'Lyran', 'Arcturian', 'Orion', 'Vegan', 'Zeta Reticulan', 'Epsilon Eridan', 'Atlantean', 'Andromedan', 'Polarisian', 'Nibiruan', 'Egyptian', 'Titanian', 'Blue Avian', 'Tau Cetian', 'Aldebaran', 'Centaurian', 'Herculean', 'Anunnaki', 'Hyperborean']
+  function originPicture(p) {
+    if (!p || !ORIGINS.includes(p.origin)) return NO_PHOTO
+    const man = ['male', 'man'].includes(String(p.gender || '').toLowerCase())
+    return 'origins/' + p.origin.toLowerCase().replace(/ /g, '-') + (man ? '-m' : '-f') + '.jpg'
+  }
+  function photoOf(p) {
+    return p && p.photo_url && p.photo_url.trim() ? p.photo_url : originPicture(p)
+  }
+  function photoCss(p) {
+    return 'url("' + photoOf(p).replace(/["\\\n]/g, encodeURIComponent) + '")'
+  }
 
   const CONNECTION_DESCRIPTIONS = {
-    'Frequency Twins':    'Same frequency, same origin — a mirror that shows you yourself',
-    'Eternal Reflection': 'Same constellation, different star — recognition without effort',
-    'Twin Stars':         'Adjacent frequencies — warmth, pull, natural resonance',
-    'Cosmic Flow':        'Complementary currents — each makes the other more themselves',
+    'Frequency Twins':    'Same frequency, same origin: a mirror that shows you yourself',
+    'Eternal Reflection': 'Same constellation, different star: recognition without effort',
+    'Twin Stars':         'Adjacent frequencies: warmth, pull, natural resonance',
+    'Cosmic Flow':        'Complementary currents: each makes the other more themselves',
     'Star Alchemy':       'Different energies that transform on contact',
-    'Mirror Portals':     'What you most avoid, they embody — and vice versa',
+    'Mirror Portals':     'What you most avoid, they embody, and vice versa',
     'Celestial Mentor':   'One carries what the other is becoming',
     'Karmic Bonds':       'Something between you was never completed',
-    'Shadow Contracts':   'Intensity and friction — growth through resistance',
-    'Black Holes':        'Maximum distance between frequencies — rare, unforgettable',
+    'Shadow Contracts':   'Intensity and friction: growth through resistance',
+    'Black Holes':        'Maximum distance between frequencies: rare, unforgettable',
   }
 
   // ═══════════════════════════════════════════════════════════
@@ -1034,177 +191,166 @@
   // ═══════════════════════════════════════════════════════════
   const MATCH_THEMES = {
     'Frequency Twins': {
-      // Золотой — мощный, ровный, высокий
-      badgeColor: '#c9a96e',
+      badgeColor: '#AFFC41',
       flame: {
-        colors: ['#ffe066', '#c9a96e', '#fff0b0', '#f0c040'],
+        colors: ['#AFFC41', '#92E37B', '#E7FEC6', '#CBFD84'],
         style: 'steady',       // ровный высокий
         intensity: 1.0,
         height: 1.0,
         speed: 0.8
       },
       bg: {
-        colors: ['rgba(201,169,110,0.28)', 'rgba(255,220,80,0.16)'],
+        colors: ['rgba(175,252,65,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 80,
         style: 'radiate'       // расходятся от центра
       }
     },
     'Twin Stars': {
-      // Золотисто-розовый — два огня тянутся друг к другу
-      badgeColor: '#d4a0c0',
+      badgeColor: '#7FE0C8',
       flame: {
-        colors: ['#d4a0c0', '#c9a96e', '#f0c0d8', '#ffe0b0'],
+        colors: ['#7FE0C8', '#73D1D3', '#D9F6EE', '#ACEBDB'],
         style: 'reaching',     // два огня тянутся навстречу
         intensity: 0.85,
         height: 0.9,
         speed: 0.7
       },
       bg: {
-        colors: ['rgba(212,160,192,0.28)', 'rgba(201,169,110,0.18)'],
+        colors: ['rgba(127,224,200,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 70,
         style: 'drift'
       }
     },
     'Cosmic Flow': {
-      // Розово-сиреневый — плавный, текучий, как туманность
-      badgeColor: '#c0a0d4',
+      badgeColor: '#5DB4E8',
       flame: {
-        colors: ['#c0a0d4', '#d4a0c0', '#a080c0', '#e0c0f0'],
+        colors: ['#5DB4E8', '#5DB4E8', '#CEE8F8', '#96CEF0'],
         style: 'flowing',      // текучий, волнистый
         intensity: 0.75,
         height: 0.85,
         speed: 0.5
       },
       bg: {
-        colors: ['rgba(192,160,212,0.28)', 'rgba(212,160,192,0.18)'],
+        colors: ['rgba(93,180,232,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 90,
         style: 'nebula'        // туманность
       }
     },
     'Mirror Portals': {
-      // Сиреневый — мерцающий, зеркальный
-      badgeColor: '#a080c8',
+      badgeColor: '#9AA5F5',
       flame: {
-        colors: ['#a080c8', '#c0a0e0', '#8060b0', '#d0b0f0'],
+        colors: ['#9AA5F5', '#85AAF0', '#E1E4FC', '#BDC4F8'],
         style: 'shimmer',      // мерцающий
         intensity: 0.7,
         height: 0.8,
         speed: 0.6
       },
       bg: {
-        colors: ['rgba(160,128,200,0.30)', 'rgba(128,96,176,0.18)'],
+        colors: ['rgba(154,165,245,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 60,
         style: 'mirror'        // симметричные частицы
       }
     },
     'Celestial Mentor': {
-      // Лавандово-белый — спокойный, ровный, мудрый
-      badgeColor: '#c0b8e8',
+      badgeColor: '#FFD166',
       flame: {
-        colors: ['#c0b8e8', '#e8e4f8', '#a8a0d8', '#f0eeff'],
+        colors: ['#FFD166', '#C6C794', '#FFF1D1', '#FFE19C'],
         style: 'calm',         // спокойный, почти неподвижный
         intensity: 0.6,
         height: 0.75,
         speed: 0.35
       },
       bg: {
-        colors: ['rgba(192,184,232,0.24)', 'rgba(240,238,255,0.14)'],
+        colors: ['rgba(255,209,102,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 50,
         style: 'gentle'
       }
     },
     'Karmic Bonds': {
-      // Фиолетово-синий — неустойчивый, пульсирующий
-      badgeColor: '#7060c0',
+      badgeColor: '#FF9F7A',
       flame: {
-        colors: ['#7060c0', '#5080d0', '#9070d0', '#4060b0'],
+        colors: ['#FF9F7A', '#C6A6A0', '#FFE2D7', '#FFC1A9'],
         style: 'pulse',        // пульсирующий
         intensity: 0.8,
         height: 0.85,
         speed: 1.1
       },
       bg: {
-        colors: ['rgba(112,96,192,0.30)', 'rgba(80,128,208,0.18)'],
+        colors: ['rgba(255,159,122,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 65,
         style: 'pulse'
       }
     },
     'Shadow Contracts': {
-      // Тёмно-фиолетовый — тусклый, неравномерный
-      badgeColor: '#604880',
+      badgeColor: '#7C8FB5',
       flame: {
-        colors: ['#604880', '#503870', '#705890', '#402860'],
+        colors: ['#7C8FB5', '#719CC7', '#D8DDE9', '#AAB6CF'],
         style: 'dim',          // тусклый, неравномерный
         intensity: 0.55,
         height: 0.7,
         speed: 0.9
       },
       bg: {
-        colors: ['rgba(96,72,128,0.26)', 'rgba(64,40,96,0.16)'],
+        colors: ['rgba(124,143,181,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 40,
         style: 'sparse'
       }
     },
     'Black Holes': {
-      // Глубокий индиго — почти угасающий, засасывающий
-      badgeColor: '#304070',
+      badgeColor: '#4A6FA8',
       flame: {
-        colors: ['#304070', '#203060', '#405080', '#102040'],
+        colors: ['#4A6FA8', '#5187BE', '#C9D4E5', '#89A1C6'],
         style: 'implode',      // засасывающий, к центру
         intensity: 0.45,
         height: 0.6,
         speed: 0.7
       },
       bg: {
-        colors: ['rgba(48,64,112,0.30)', 'rgba(16,32,64,0.22)'],
+        colors: ['rgba(74,111,168,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 35,
         style: 'vortex'        // вихрь к центру
       }
     },
     'Star Alchemy': {
-      // Холодный синий — два огня сталкиваются, не сливаются
-      badgeColor: '#4080c0',
+      badgeColor: '#3D8BE0',
       flame: {
-        colors: ['#4080c0', '#60a0e0', '#2060a0', '#80c0ff'],
+        colors: ['#3D8BE0', '#4899E3', '#C5DCF6', '#81B4EB'],
         style: 'collide',      // сталкиваются
         intensity: 0.9,
         height: 0.9,
         speed: 1.2
       },
       bg: {
-        colors: ['rgba(64,128,192,0.30)', 'rgba(96,160,224,0.18)'],
+        colors: ['rgba(61,139,224,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 75,
         style: 'clash'         // частицы разлетаются
       }
     },
     'Eternal Reflection': {
-      // Серебристо-белый — идеально симметричный, статичный
-      badgeColor: '#d0d0e8',
+      badgeColor: '#9DD3F5',
       flame: {
-        colors: ['#d0d0e8', '#e8e8f8', '#b8b8d8', '#f0f0ff'],
+        colors: ['#9DD3F5', '#87C8F0', '#E2F2FC', '#BFE2F8'],
         style: 'mirror_static', // симметричный, почти статичный
         intensity: 0.65,
         height: 0.8,
         speed: 0.2
       },
       bg: {
-        colors: ['rgba(208,208,232,0.24)', 'rgba(232,232,248,0.14)'],
+        colors: ['rgba(157,211,245,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 55,
         style: 'symmetric'     // идеально симметричные
       }
     },
     'Unknown': {
-      // Туманный серо-фиолетовый — неопределённость, тайна
-      badgeColor: '#7a7090',
+      badgeColor: '#A9B8C9',
       flame: {
-        colors: ['#7a7090', '#9a90b0', '#5a5070', '#b0a8c8'],
+        colors: ['#A9B8C9', '#8EB7D4', '#E5EAEF', '#C7D1DC'],
         style: 'flowing',
         intensity: 0.5,
         height: 0.7,
         speed: 0.4
       },
       bg: {
-        colors: ['rgba(122,112,144,0.22)', 'rgba(90,80,112,0.14)'],
+        colors: ['rgba(169,184,201,0.28)', 'rgba(157,211,245,0.16)'],
         particleCount: 45,
         style: 'nebula'
       }
@@ -1341,44 +487,35 @@ function getConnectionType(origin1, origin2) {
   }
 
   // ─── Cards ────────────────────────────────────────────────
+  const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
+
+  function buildCard(profile, index) {
+    const card = document.createElement('div')
+    card.className = 'card'
+    card.dataset.index = index
+    const type = profile.connection_type || getConnectionType(myProfile?.origin, profile.origin)
+    const known = type !== 'Unknown'
+    const color = (MATCH_THEMES[type] || MATCH_THEMES['Cosmic Flow']).badgeColor
+    card.innerHTML = `
+      <div class="card-photo"></div>
+      <div class="stamp stamp-like">Like</div>
+      <div class="stamp stamp-pass">Pass</div>
+      <div class="card-info">
+        <button class="conn-badge" ${known ? '' : 'disabled'}><span class="conn-dot" style="background:${color}"></span>${esc(known ? type : 'Unknown connection')}</button>
+        <h2 class="card-name">${esc(profile.name)} <span>${esc(profile.age)}</span></h2>
+        <p class="card-meta">${[profile.origin, profile.location_name || profile.location].filter(Boolean).map(esc).join(' · ')}</p>
+        <p class="card-desc">${esc(CONNECTION_DESCRIPTIONS[type])}</p>
+      </div>`
+    card.querySelector('.card-photo').style.backgroundImage = photoCss(profile)
+    if (known) card.querySelector('.conn-badge').onclick = () => openLibrary(type)
+    return card
+  }
+
   function renderCards() {
     const stack = document.getElementById('card-stack')
     stack.innerHTML = ''
-
-    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;') }
-
-    profiles.forEach((profile, i) => {
-      const card = document.createElement('div')
-      card.className = 'card' + (i === 0 ? ' active' : '')
-      card.dataset.index = i
-
-      const connectionType = profile.connection_type || getConnectionType(myProfile?.origin, profile.origin)
-      const theme = MATCH_THEMES[connectionType] || MATCH_THEMES['Cosmic Flow']
-      const dotColor = theme.badgeColor
-      const isUnknown = connectionType === 'Unknown'
-      const displayType = isUnknown ? '? Unknown' : connectionType
-      const dotStyle = isUnknown ? 'border: 1px dashed ' + dotColor + '; background: transparent;' : 'background: ' + dotColor
-
-      card.innerHTML = `
-        <div class="card-photo" style="background-image: url('${esc(profile.photo_url && profile.photo_url.trim() ? profile.photo_url : DEFAULT_PROFILE_IMAGE)}')"></div>
-        <div class="stamp stamp-like">✦ Like</div>
-        <div class="stamp stamp-pass">Pass</div>
-        <div class="card-info">
-          <div class="card-connection" onclick="${isUnknown ? 'void(0)' : "openLibrary('" + connectionType + "')" }" style="border-color: ${dotColor}${isUnknown ? '55' : '33'}; background: ${dotColor}${isUnknown ? '10' : '18'}; ${isUnknown ? 'cursor:default;' : ''}">
-            <div class="connection-dot" style="${dotStyle}"></div>
-            <span class="connection-name" style="color: ${dotColor}; ${isUnknown ? 'font-style:italic;letter-spacing:0.15em;' : ''}">${esc(displayType)}</span>
-          </div>
-          <h2 class="card-name">${esc(profile.name)}<span class="card-age" style="font-family:'Jost';font-size:20px;font-weight:200;margin-left:12px">${esc(profile.age)}</span></h2>
-          <div class="card-meta">
-            <span class="card-origin">${esc(profile.origin)}</span>
-            <span class="card-dot">●</span>
-            <span class="card-location">${esc(profile.location)}</span>
-          </div>
-        </div>
-      `
-      stack.appendChild(card)
-    })
-
+    profiles.forEach((profile, i) => stack.appendChild(buildCard(profile, i)))
+    showCard(0)
     setupSwipe()
   }
 
@@ -1512,37 +649,7 @@ function getConnectionType(origin1, origin2) {
           feedPage = nextPage
           // Add new cards to stack
           const stack = document.getElementById('card-stack')
-          newProfiles.forEach((profile, i) => {
-            const card = document.createElement('div')
-            card.className = 'card'
-            card.dataset.index = prevLen + i
-            const connectionType = profile.connection_type || getConnectionType(myProfile?.origin, profile.origin)
-            const theme = MATCH_THEMES[connectionType] || MATCH_THEMES['Cosmic Flow']
-            const dotColor = theme.badgeColor
-            const isUnknown = connectionType === 'Unknown'
-            const displayType = isUnknown ? '? Unknown' : connectionType
-            const dotStyle = isUnknown ? 'border: 1px dashed ' + dotColor + '; background: transparent;' : 'background: ' + dotColor
-            const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
-            card.innerHTML = `
-              <div class="card-photo" style="background-image: url('${esc(profile.photo_url && profile.photo_url.trim() ? profile.photo_url : DEFAULT_PROFILE_IMAGE)}')"></div>
-              <div class="stamp stamp-like">✶ Like</div>
-              <div class="stamp stamp-pass">Pass</div>
-              <div class="card-info">
-                <div class="card-connection" onclick="${isUnknown ? 'void(0)' : "openLibrary('" + connectionType + "')" }" style="border-color: ${dotColor}${isUnknown ? '55' : '33'}; background: ${dotColor}${isUnknown ? '10' : '18'}; ${isUnknown ? 'cursor:default;' : ''}">
-                  <div class="connection-dot" style="${dotStyle}"></div>
-                  <span class="connection-name" style="color: ${dotColor}; ${isUnknown ? 'font-style:italic;letter-spacing:0.15em;' : ''}">${esc(displayType)}</span>
-                </div>
-                <h2 class="card-name">${esc(profile.name)}<span class="card-age" style="font-family:'Jost';font-size:20px;font-weight:200;margin-left:12px">${esc(profile.age)}</span></h2>
-                <div class="card-meta">
-                  <span class="card-origin">${esc(profile.origin)}</span>
-                  <span class="card-dot">●</span>
-                  <span class="card-location">${esc(profile.location)}</span>
-                </div>
-              </div>
-            `
-            stack.appendChild(card)
-          })
-          setupSwipe()
+          newProfiles.forEach((profile, i) => stack.appendChild(buildCard(profile, prevLen + i)))
           showCard(currentIndex)
         } else {
           feedHasMore = false
@@ -1577,15 +684,11 @@ function getConnectionType(origin1, origin2) {
     // Обновить бейдж типа связи
     document.getElementById('match-connection-dot').style.background = theme.badgeColor
     document.getElementById('match-connection-text').textContent = connectionType
-    document.getElementById('match-connection-text').style.color = theme.badgeColor
-    document.getElementById('match-connection-badge').style.borderColor = theme.badgeColor + '55'
     document.getElementById('match-connection-desc').textContent = CONNECTION_DESCRIPTIONS[connectionType] || ''
 
     // Фото
-    document.getElementById('match-photo-them').style.backgroundImage = `url('${profile.photo_url && profile.photo_url.trim() ? profile.photo_url : DEFAULT_PROFILE_IMAGE}')`
-    document.getElementById('match-photo-them').style.borderColor = theme.badgeColor + '60'
-    document.getElementById('match-photo-me').style.backgroundImage = `url('${myProfile?.photo_url && myProfile.photo_url.trim() ? myProfile.photo_url : DEFAULT_PROFILE_IMAGE}')`
-    document.getElementById('match-photo-me').style.borderColor = theme.badgeColor + '60'
+    document.getElementById('match-photo-them').style.backgroundImage = photoCss(profile)
+    document.getElementById('match-photo-me').style.backgroundImage = photoCss(myProfile)
 
     // Показать оверлей
     document.getElementById('match-overlay').classList.add('show')
@@ -1624,15 +727,10 @@ function getConnectionType(origin1, origin2) {
     if (!grid || grid.childElementCount > 0) return
     Object.entries(MATCH_THEMES).forEach(([name, theme]) => {
       if (name === 'Unknown') return
-      const row = document.createElement('div')
+      const row = document.createElement('a')
       row.className = 'conn-row'
-      row.onclick = () => openLibrary(name)
-      row.innerHTML = `
-        <div class="conn-dot-small" style="background:${theme.badgeColor}"></div>
-        <div class="conn-row-info">
-          <div class="conn-row-name">${name}</div>
-          <div class="conn-row-desc">${CONNECTION_DESCRIPTIONS[name] || ''}</div>
-        </div>`
+      row.href = 'library.html?connection=' + encodeURIComponent(name)
+      row.innerHTML = `<span class="conn-dot" style="background:${theme.badgeColor}"></span><span><b>${name}</b>${CONNECTION_DESCRIPTIONS[name] || ''}</span>`
       grid.appendChild(row)
     })
   }
@@ -1677,7 +775,7 @@ function getConnectionType(origin1, origin2) {
       const grd = ctx.createRadialGradient(W() / 2, H() / 2, 0, W() / 2, H() / 2, W() * 0.65)
       grd.addColorStop(0, nebulaInner)
       grd.addColorStop(0.45, nebulaMid)
-      grd.addColorStop(1, 'rgba(4,3,10,0)')
+      grd.addColorStop(1, 'rgba(14,42,77,0)')
       ctx.fillStyle = grd
       ctx.fillRect(0, 0, W(), H())
 

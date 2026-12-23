@@ -14,249 +14,10 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Twin Frequency — Profile</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<title>Profile · TwinF</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --gold: #c9a96e;
-    --gold-soft: #e8d5b0;
-    --deep: #0a0a0a;
-    --mid: #111111;
-    --surface: #111111;
-    --text: #e8e4df;
-    --muted: #6b6478;
-    --border: rgba(201,169,110,0.12);
-  }
-
-  html, body {
-    height: 100%;
-    background: var(--deep);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-weight: 200;
-    overflow: hidden;
-  }
-
-  /* ── DESKTOP WRAPPER ── */
-  @media (min-width: 600px) {
-    body { display: flex; justify-content: center; background: #010108; }
-    .page-wrap {
-      position: relative;
-      width: 480px;
-      height: 100vh;
-      overflow: hidden;
-      background: var(--deep);
-      flex-shrink: 0;
-    }
-    .hero {
-      position: absolute !important;
-      top: 0 !important; left: 0 !important; right: 0 !important;
-      width: 100% !important;
-      height: 300px !important; max-height: 300px !important;
-      transform: none !important; border-radius: 0 !important;
-    }
-    .scroll-content { position: absolute !important; inset: 0 !important;
-      left: 0 !important; right: 0 !important; width: 100% !important;
-      transform: none !important;
-    }
-    .spacer { height: 280px !important; }
-    .actions { position: absolute !important; bottom: 0 !important;
-      left: 0 !important; right: 0 !important; width: 100% !important;
-      transform: none !important;
-    }
-    .back-btn { position: absolute !important; top: 16px !important;
-      left: 16px !important; transform: none !important;
-    }
-    .loader { position: absolute !important; }
-    .nebula { display: none; }
-  }
-
-  /* ── LOADING ── */
-  .loader {
-    position: fixed; inset: 0; z-index: 999;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--deep);
-    transition: opacity 0.4s;
-  }
-  .loader.hide { opacity: 0; pointer-events: none; }
-  .loader-pulse {
-    width: 40px; height: 40px; border-radius: 50%;
-    border: 1px solid rgba(201,169,110,0.3);
-    border-top-color: var(--gold);
-    animation: spin 1s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ── BACK BUTTON ── */
-  .back-btn {
-    position: fixed; top: 16px; left: 12px; z-index: 100;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: #1A1530;
-    border: 1px solid rgba(201,168,76,0.35);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.2s;
-    opacity: 1;
-  }
-  .back-btn:hover { background: rgba(201,168,76,0.12); }
-
-  /* ── HERO PHOTO ── */
-  .hero {
-    position: fixed; top: 0; left: 0; right: 0;
-    height: 55vh;
-    max-height: 420px;
-    background-size: cover; background-position: center center;
-    z-index: 0;
-  }
-  .hero::after {
-    content: '';
-    position: absolute; inset: 0;
-    background: linear-gradient(to bottom, rgba(4,3,10,0.1) 0%, rgba(4,3,10,0.7) 70%, var(--deep) 100%);
-  }
-
-  /* ── SCROLL CONTENT ── */
-  .scroll-content {
-    position: fixed; inset: 0;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .spacer { height: 42vh; }
-
-  .profile-card {
-    position: relative; z-index: 10;
-    background: var(--deep);
-    border-radius: 4px 4px 0 0;
-    padding: 28px 24px 160px;
-    min-height: 60vh;
-  }
-
-  /* ── CONNECTION BADGE ── */
-  .conn-badge {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 14px; border-radius: 4px;
-    margin-bottom: 16px;
-    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
-    border: 1px solid rgba(201,169,110,0.3);
-    background: rgba(201,169,110,0.1);
-    color: var(--gold);
-  }
-  .conn-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
-
-  /* ── NAME / AGE ── */
-  .profile-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px; font-weight: 300; line-height: 1;
-    margin-bottom: 6px;
-  }
-  .profile-age {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 20px; font-weight: 200;
-    color: rgba(232,224,213,0.5);
-    margin-left: 12px;
-  }
-
-  /* ── META ── */
-  .profile-meta {
-    display: flex; align-items: center; gap: 12px;
-    margin-top: 8px; margin-bottom: 24px;
-  }
-  .meta-origin {
-    font-size: 11px; letter-spacing: 0.25em;
-    text-transform: uppercase; color: var(--gold-soft); opacity: 0.8;
-  }
-  .meta-dot { color: var(--muted); font-size: 8px; }
-  .meta-location { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
-
-  /* ── DIVIDER ── */
-  .divider {
-    height: 1px; background: var(--border);
-    margin: 20px 0;
-  }
-
-  /* ── SECTION LABEL ── */
-  .section-label {
-    font-size: 9px; letter-spacing: 0.3em;
-    text-transform: uppercase; color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  /* ── BIO ── */
-  .bio-text {
-    font-size: 14px; line-height: 1.7;
-    color: rgba(232,224,213,0.75);
-    letter-spacing: 0.02em;
-  }
-
-  /* ── ORIGIN CARD ── */
-  .origin-card {
-    background: rgba(201,169,110,0.05);
-    border: 1px solid rgba(201,169,110,0.12);
-    border-radius: 4px;
-    padding: 16px 18px;
-    margin-top: 8px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .origin-card:hover { background: rgba(201,169,110,0.1); }
-  .origin-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px; font-weight: 300;
-    color: var(--gold-soft);
-    margin-bottom: 4px;
-  }
-  .origin-desc {
-    font-size: 11px; color: var(--muted);
-    letter-spacing: 0.05em; line-height: 1.6;
-  }
-
-  /* ── NEBULA ── */
-  .nebula {
-    position: fixed; border-radius: 50%;
-    filter: blur(80px); pointer-events: none; z-index: 0; opacity: 0.04;
-  }
-  .nebula-1 { width: 300px; height: 300px; background: radial-gradient(circle, #c9a96e, transparent); top: -100px; right: -100px; }
-  .nebula-2 { width: 250px; height: 250px; background: radial-gradient(circle, #7060a8, transparent); bottom: 100px; left: -80px; }
-
-  /* ── ACTIONS ── */
-  .actions {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    padding: 16px 24px 40px;
-    background: linear-gradient(to top, rgba(4,3,10,0.98) 60%, transparent);
-    display: flex; gap: 12px;
-  }
-  .btn-pass {
-    flex: 1; padding: 15px;
-    background: transparent;
-    border: 1px solid rgba(224,112,112,0.3);
-    border-radius: 2px;
-    color: #e07070;
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .btn-pass:hover { background: rgba(224,112,112,0.08); border-color: rgba(224,112,112,0.6); }
-  .btn-like {
-    flex: 2; padding: 15px;
-    background: rgba(201,169,110,0.08);
-    border: 1px solid rgba(201,169,110,0.35);
-    border-radius: 2px;
-    color: var(--gold);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
-    cursor: pointer; transition: all 0.2s;
-  }
-  .btn-like:hover { background: rgba(201,169,110,0.18); border-color: rgba(201,169,110,0.7); }
-
-  /* ── TOAST ── */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateX(-50%) translateY(10px); }
-    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
-  }
-</style>
+<link rel="stylesheet" href="tf.css?v=2">
 
 <!-- TwinFunnel Tracking (Google Analytics events) -->
 <script src="funnel-tracking.js"></script>
@@ -265,64 +26,36 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body>
-<div class="page-wrap" id="page-wrap">
+<body class="app">
 
-<div class="loader" id="loader"><div class="loader-pulse"></div></div>
+<div class="loading-screen" id="loader"><div class="loading-pulse"></div></div>
 
-<div class="nebula nebula-1"></div>
-<div class="nebula nebula-2"></div>
+<header class="scan-head"><div class="wrap">
+  <a class="wordmark" href="feed.html"><b>TwinF</b> <span>by StarSeedSoul</span></a><button class="back" onclick="history.back()">‹ Back</button>
+</div></header>
 
-<!-- Back button -->
-<button class="back-btn" onclick="history.back()">
-  <span style="font-size:15px;color:#C9A84C;line-height:1;">&#8592;</span>
-</button>
-
-<!-- Hero photo -->
-<div class="hero" id="hero-photo"></div>
-
-<!-- Scrollable content -->
-<div class="scroll-content">
-  <div class="spacer"></div>
-  <div class="profile-card">
-
-    <!-- Connection type badge -->
-    <div class="conn-badge" id="conn-badge" style="display:none">
-      <div class="conn-dot" id="conn-dot"></div>
-      <span id="conn-name"></span>
+<main class="stage-wrap">
+  <article class="stage person">
+    <div class="card-photo" id="hero-photo"></div>
+    <div class="card-info">
+      <div class="conn-badge" id="conn-badge" style="display:none"><span class="conn-dot" id="conn-dot"></span><span id="conn-name"></span></div>
+      <h1 class="card-name" id="profile-name"></h1>
+      <p class="card-meta"><span id="meta-origin"></span><span id="meta-dot" style="display:none"> · </span><span id="meta-location"></span></p>
+      <button class="origin-card" id="origin-section" onclick="openOriginLibrary()">
+        <img id="origin-pic" alt="">
+        <span><small>Stellar Origin</small><b id="origin-name"></b><span id="origin-desc"></span></span>
+      </button>
     </div>
-
-    <!-- Name & age -->
-    <div class="profile-name" id="profile-name">—<span class="profile-age" id="profile-age"></span></div>
-
-    <!-- Meta -->
-    <div class="profile-meta">
-      <span class="meta-origin" id="meta-origin"></span>
-      <span class="meta-dot" id="meta-dot" style="display:none">●</span>
-      <span class="meta-location" id="meta-location"></span>
+    <div class="actions">
+      <button class="btn-action btn-pass" id="btn-pass" onclick="doSwipe('pass')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Pass</span></button>
+      <button class="btn-action btn-like" id="btn-like" onclick="doSwipe('like')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+    </svg><span>Like</span></button>
     </div>
-
-    <div class="divider"></div>
-
-    <!-- Origin section -->
-    <div id="origin-section">
-      <div class="section-label">Stellar Origin</div>
-      <div class="origin-card" onclick="openOriginLibrary()">
-        <div class="origin-name" id="origin-name">—</div>
-        <div class="origin-desc" id="origin-desc">—</div>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<!-- Action buttons -->
-<div class="actions">
-  <button class="btn-pass" id="btn-pass" onclick="doSwipe('pass')">Pass</button>
-  <button class="btn-like" id="btn-like" onclick="doSwipe('like')">✦ Like</button>
-</div>
-
-</div><!-- /page-wrap -->
+  </article>
+</main>
 
 <script>
   const SUPABASE_URL = 'https://pewgupxikbswhaqxjrwk.supabase.co'
@@ -337,21 +70,34 @@
     window.Telegram.WebApp.expand()
   }
 
-  const DEFAULT_PROFILE_IMAGE = '/images/twinf-placeholder.jpg'
+  // Photo, or the portrait of the person's Origin while there is no photo
+  const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23CFE6F7'/%3E%3Ccircle cx='50' cy='40' r='17' fill='%231F5FAE'/%3E%3Cpath d='M16 100c0-22 15-36 34-36s34 14 34 36z' fill='%231F5FAE'/%3E%3C/svg%3E"
+  const ORIGINS = ['Siriusian', 'Pleiadian', 'Lemurian', 'Cassiopeian', 'Procyonian', 'Lyran', 'Arcturian', 'Orion', 'Vegan', 'Zeta Reticulan', 'Epsilon Eridan', 'Atlantean', 'Andromedan', 'Polarisian', 'Nibiruan', 'Egyptian', 'Titanian', 'Blue Avian', 'Tau Cetian', 'Aldebaran', 'Centaurian', 'Herculean', 'Anunnaki', 'Hyperborean']
+  function originPicture(p) {
+    if (!p || !ORIGINS.includes(p.origin)) return NO_PHOTO
+    const man = ['male', 'man'].includes(String(p.gender || '').toLowerCase())
+    return 'origins/' + p.origin.toLowerCase().replace(/ /g, '-') + (man ? '-m' : '-f') + '.jpg'
+  }
+  function photoOf(p) {
+    return p && p.photo_url && p.photo_url.trim() ? p.photo_url : originPicture(p)
+  }
+  function photoCss(p) {
+    return 'url("' + photoOf(p).replace(/["\\\n]/g, encodeURIComponent) + '")'
+  }
 
 
   const MATCH_THEMES = {
-    'Frequency Twins':  { badgeColor: '#c9a96e' },
-    'Eternal Reflection':{ badgeColor: '#d4a0b0' },
-    'Twin Stars':       { badgeColor: '#d4a0b0' },
-    'Cosmic Flow':      { badgeColor: '#b090c8' },
-    'Star Alchemy':     { badgeColor: '#90b8c8' },
-    'Mirror Portals':   { badgeColor: '#a080c0' },
-    'Celestial Mentor': { badgeColor: '#80a0d0' },
-    'Karmic Bonds':     { badgeColor: '#c8a060' },
-    'Shadow Contracts': { badgeColor: '#9080a0' },
-    'Black Holes':      { badgeColor: '#706080' },
-    'Unknown':          { badgeColor: '#6b6478' },
+    'Frequency Twins':  { badgeColor: '#AFFC41' },
+    'Eternal Reflection':{ badgeColor: '#9DD3F5' },
+    'Twin Stars':       { badgeColor: '#7FE0C8' },
+    'Cosmic Flow':      { badgeColor: '#5DB4E8' },
+    'Star Alchemy':     { badgeColor: '#3D8BE0' },
+    'Mirror Portals':   { badgeColor: '#9AA5F5' },
+    'Celestial Mentor': { badgeColor: '#FFD166' },
+    'Karmic Bonds':     { badgeColor: '#FF9F7A' },
+    'Shadow Contracts': { badgeColor: '#7C8FB5' },
+    'Black Holes':      { badgeColor: '#4A6FA8' },
+    'Unknown':          { badgeColor: '#A9B8C9' },
   }
 
   const ORIGIN_DESCRIPTIONS = {
@@ -384,7 +130,7 @@
 
   function openOriginLibrary() {
     const origin = document.getElementById('origin-name').textContent.trim()
-    if (origin && origin !== '—') {
+    if (origin && origin !== 'Unknown') {
       window.location.href = 'library.html?origin=' + encodeURIComponent(origin)
     }
   }
@@ -454,12 +200,12 @@ function getConnectionType(origin1, origin2) {
 
   function render() {
     // Hero photo
-    document.getElementById('hero-photo').style.backgroundImage = `url('${profile.photo_url && profile.photo_url.trim() ? profile.photo_url : DEFAULT_PROFILE_IMAGE}')`
+    document.getElementById('hero-photo').style.backgroundImage = photoCss(profile)
 
     // Name & age
     const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')
     document.getElementById('profile-name').innerHTML =
-      `${esc(profile.name)}<span class="profile-age">${esc(profile.age)}</span>`
+      `${esc(profile.name)} <span>${esc(profile.age)}</span>`
 
     // Origin & location
     const origin = profile.origin || ''
@@ -476,14 +222,13 @@ function getConnectionType(origin1, origin2) {
       const theme = MATCH_THEMES[connType] || MATCH_THEMES['Cosmic Flow']
       document.getElementById('conn-dot').style.background = theme.badgeColor
       document.getElementById('conn-name').textContent = connType
-      document.getElementById('conn-name').style.color = theme.badgeColor
       document.getElementById('conn-badge').style.display = 'inline-flex'
-      document.getElementById('conn-badge').style.borderColor = theme.badgeColor + '33'
-      document.getElementById('conn-badge').style.background = theme.badgeColor + '18'
     }
 
     // Origin description
-    document.getElementById('origin-name').textContent = origin || '—'
+    document.getElementById('origin-pic').src = originPicture(profile)
+    document.getElementById('origin-pic').hidden = photoOf(profile) === originPicture(profile) // already the big picture
+    document.getElementById('origin-name').textContent = origin || 'Unknown'
     document.getElementById('origin-desc').textContent =
       ORIGIN_DESCRIPTIONS[origin] || 'A unique stellar traveller on their cosmic journey.'
 
@@ -497,25 +242,29 @@ function getConnectionType(origin1, origin2) {
     btn.disabled = true
     btn.style.opacity = '0.5'
 
-    if (action === 'like' && !profile.is_test) {
-      // Insert like
-      await sb.from('likes').upsert({
-        from_user: myUser.id,
-        to_user: profile.id,
-        created_at: new Date().toISOString()
-      }, { onConflict: 'from_user,to_user' })
+    let error = null
+    if (!profile.is_test) {
+      const created_at = new Date().toISOString()
+      // A pass hides the person for 7 days, same as in the feed
+      ;({ error } = action === 'like'
+        ? await sb.from('likes').upsert({ from_user: myUser.id, to_user: profile.id, created_at }, { onConflict: 'from_user,to_user', ignoreDuplicates: true })
+        : await sb.from('swipes').upsert({ actor_id: myUser.id, target_id: profile.id, action: 'pass', created_at }, { onConflict: 'actor_id,target_id' }))
+    }
+    if (error) {
+      console.error('Swipe error:', error)
+      btn.disabled = false
+      btn.style.opacity = ''
+      showToast('Not saved. Please try again')
+      return
     }
 
-    showToast(action === 'like' ? '✦ Liked' : 'Passed')
-    setTimeout(() => history.back(), 700)
+    showToast(action === 'like' ? 'Liked' : 'Passed')
+    setTimeout(() => window.location.replace('feed.html'), 700) // a fresh feed, without this person
   }
 
   function showToast(text) {
     const t = document.createElement('div')
-    t.style.cssText = `position:fixed;bottom:120px;left:50%;transform:translateX(-50%);
-      background:rgba(13,11,24,0.95);border:1px solid var(--border);border-radius:4px;
-      padding:10px 20px;font-size:11px;letter-spacing:0.15em;color:var(--gold);
-      z-index:500;animation:fadeUp 0.3s ease;pointer-events:none;`
+    t.className = 'toast'
     t.textContent = text
     document.body.appendChild(t)
     setTimeout(() => t.remove(), 2000)
