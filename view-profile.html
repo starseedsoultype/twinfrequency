@@ -209,7 +209,7 @@ function getConnectionType(origin1, origin2) {
 
     // Origin & location
     const origin = profile.origin || ''
-    const location = profile.location_name || profile.location || ''
+    const location = (profile.show_location === false ? '' : profile.location_name || profile.location) || ''
     document.getElementById('meta-origin').textContent = origin
     if (location) {
       document.getElementById('meta-location').textContent = location

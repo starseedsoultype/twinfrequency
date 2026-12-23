@@ -13,527 +13,11 @@
 <script src="/tiktok.js"></script>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Twin Frequency — Circle</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Circle · TwinF</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-  :root {
-    --deep: #0a0a0a;
-    --surface: #111111;
-    --card: #161616;
-    --border: rgba(201,169,110,0.12);
-    --gold: #c9a96e;
-    --gold-soft: rgba(201,169,110,0.75);
-    --text: #e8e4df;
-    --muted: rgba(232,224,213,0.4);
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-  html, body {
-    height: 100%;
-    background: var(--deep);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-weight: 300;
-    overflow: hidden;
-  }
-
-  /* ── LOADING ── */
-  .loading-screen {
-    position: fixed; inset: 0; z-index: 200;
-    background: var(--deep);
-    display: flex; align-items: center; justify-content: center;
-    transition: opacity 0.5s;
-  }
-  .loading-screen.hide { opacity: 0; pointer-events: none; }
-  .loading-pulse {
-    width: 32px; height: 32px;
-    border: 1px solid rgba(201,169,110,0.3);
-    border-top-color: var(--gold);
-    border-radius: 50%;
-    animation: spin 1.2s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ── VIEWS ── */
-  .view { position: fixed; inset: 0; display: flex; flex-direction: column; transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
-  .view.hidden { transform: translateX(100%); pointer-events: none; }
-
-  /* ── TOP NAV ── */
-  .top-nav {
-    flex-shrink: 0;
-    height: 60px;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--border);
-    background: rgba(4,3,10,0.95);
-    backdrop-filter: blur(12px);
-    z-index: 10;
-  }
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 18px; font-weight: 300; letter-spacing: 0.08em;
-    color: var(--text);
-    cursor: pointer;
-    text-decoration: none;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    line-height: 1;
-  }
-  .nav-logo em { color: var(--gold); font-style: italic; }
-  .nav-logo-sub {
-    font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 8px;
-    font-weight: 300;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: var(--muted);
-    opacity: 0.7;
-  }
-  /* ── BOTTOM NAV ── */
-  .bottom-nav {
-    flex-shrink: 0;
-    height: 56px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    background: #110F1E;
-    border-top: 1px solid rgba(201,168,76,0.2);
-    padding: 0 0 env(safe-area-inset-bottom, 0);
-  }
-
-  .nav-tab {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-    padding: 4px 16px;
-    color: #5A516E;
-    transition: color 0.2s;
-  }
-  .nav-tab.active { color: #C9A84C; }
-  .nav-tab:hover { color: #C9A84C; }
-
-  .nav-tab-label {
-    font-size: 8px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: inherit;
-  }
-
-  /* ── TABS ── */
-  .tabs {
-    flex-shrink: 0;
-    display: flex;
-    border-bottom: 1px solid var(--border);
-    background: rgba(4,3,10,0.9);
-  }
-  .tab {
-    flex: 1; padding: 14px 8px;
-    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
-    color: var(--muted); text-align: center; cursor: pointer;
-    border-bottom: 1px solid transparent;
-    transition: all 0.2s; margin-bottom: -1px;
-  }
-  .tab.active { color: var(--gold); border-bottom-color: var(--gold); }
-
-  /* ── SCROLL AREA ── */
-  .scroll-area {
-    flex: 1; overflow-y: auto; overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-  .scroll-area::-webkit-scrollbar { display: none; }
-
-  /* ── SECTION HEADER ── */
-  .section-header {
-    padding: 20px 20px 10px;
-    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  /* ── GROUP CHAT ITEM ── */
-  .circle-item {
-    display: flex; align-items: center; gap: 14px;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer; transition: background 0.2s;
-  }
-  .circle-item:hover { background: rgba(201,169,110,0.04); }
-  .circle-avatar {
-    flex-shrink: 0;
-    width: 48px; height: 48px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 18px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    position: relative;
-  }
-  .circle-avatar .online-dot {
-    position: absolute; bottom: 2px; right: 2px;
-    width: 10px; height: 10px; border-radius: 50%;
-    background: #4caf82; border: 2px solid var(--deep);
-  }
-  .circle-info { flex: 1; min-width: 0; }
-  .circle-name {
-    font-size: 13px; font-weight: 300; letter-spacing: 0.05em;
-    color: var(--text); margin-bottom: 3px;
-  }
-  .circle-preview {
-    font-size: 11px; color: var(--muted); letter-spacing: 0.03em;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .circle-meta { flex-shrink: 0; text-align: right; }
-  .circle-time { font-size: 10px; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 4px; }
-  .circle-badge {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 18px; height: 18px; padding: 0 5px;
-    background: var(--gold); border-radius: 4px;
-    font-size: 10px; color: var(--deep); font-weight: 400;
-  }
-
-  /* ── MATCH CHAT ITEM ── */
-  .match-item {
-    display: flex; align-items: center; gap: 14px;
-    padding: 14px 20px;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer; transition: background 0.2s;
-  }
-  .match-item:hover { background: rgba(201,169,110,0.04); }
-  .match-avatar {
-    flex-shrink: 0;
-    width: 48px; height: 48px; border-radius: 50%;
-    background: var(--card) center/cover no-repeat;
-    border: 1px solid var(--border);
-    position: relative;
-  }
-  .match-avatar .type-ring {
-    position: absolute; inset: -3px; border-radius: 50%;
-    border: 1.5px solid transparent;
-  }
-  .match-info { flex: 1; min-width: 0; }
-  .match-name {
-    font-size: 13px; font-weight: 300; letter-spacing: 0.05em;
-    color: var(--text); margin-bottom: 2px;
-  }
-  .match-connection {
-    display: inline-flex; align-items: center; gap: 5px;
-    margin-bottom: 3px;
-  }
-  .match-connection-dot { width: 5px; height: 5px; border-radius: 50%; }
-  .match-connection-name {
-    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-  }
-  .match-preview {
-    font-size: 11px; color: var(--muted); letter-spacing: 0.03em;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .match-meta { flex-shrink: 0; text-align: right; }
-  .match-time { font-size: 10px; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 4px; }
-  .match-unread {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 18px; height: 18px; padding: 0 5px;
-    background: var(--gold); border-radius: 4px;
-    font-size: 10px; color: var(--deep); font-weight: 400;
-  }
-
-  /* ── EMPTY STATE ── */
-  .empty-state {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 60px 40px; text-align: center; gap: 16px;
-  }
-  .empty-icon { font-size: 36px; opacity: 0.4; }
-  .empty-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px; font-weight: 300; color: var(--text);
-  }
-  .empty-sub { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; line-height: 1.7; }
-  .empty-btn {
-    margin-top: 8px; padding: 12px 28px;
-    background: transparent; border: 1px solid rgba(201,169,110,0.35);
-    border-radius: 2px; color: var(--gold);
-    font-family: 'Inter', -apple-system, sans-serif; font-size: 10px;
-    letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer;
-    transition: all 0.2s;
-  }
-  .empty-btn:hover { background: rgba(201,169,110,0.08); border-color: rgba(201,169,110,0.6); }
-
-  /* ════════════════════════════════════════
-     CHAT VIEW
-  ════════════════════════════════════════ */
-  #chat-view .top-nav { justify-content: flex-start; gap: 12px; }
-  .chat-back {
-    background: none; border: none; color: var(--gold-soft);
-    cursor: pointer; padding: 4px; display: flex; align-items: center;
-    transition: color 0.2s;
-  }
-  .chat-back:hover { color: var(--gold); }
-  .chat-nav-info { flex: 1; min-width: 0; }
-  .chat-nav-name {
-    font-size: 14px; letter-spacing: 0.05em; color: var(--text);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .chat-nav-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.15em; }
-  .chat-menu-btn {
-    background: none; border: none; color: var(--gold-soft);
-    cursor: pointer; padding: 4px; transition: color 0.2s;
-  }
-  .chat-menu-btn:hover { color: var(--gold); }
-
-  /* ── CONNECTION HEADER (личный чат) ── */
-  .connection-header {
-    flex-shrink: 0;
-    padding: 14px 20px;
-    background: rgba(13,11,24,0.95);
-    border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; gap: 12px;
-    cursor: pointer; transition: background 0.2s;
-  }
-  .connection-header:hover { background: rgba(201,169,110,0.04); }
-  .conn-origins {
-    flex: 1; min-width: 0;
-    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .conn-origins em { color: var(--gold-soft); font-style: normal; }
-  .conn-type-badge {
-    flex-shrink: 0;
-    display: flex; align-items: center; gap: 5px;
-    padding: 5px 10px;
-    border: 1px solid var(--border); border-radius: 4px;
-  }
-  .conn-type-dot { width: 5px; height: 5px; border-radius: 50%; }
-  .conn-type-name { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; }
-  .conn-library-arrow { font-size: 10px; color: var(--muted); }
-
-  /* ── MESSAGES ── */
-  .messages-area {
-    flex: 1; overflow-y: auto; overflow-x: hidden;
-    padding: 16px 16px 8px;
-    display: flex; flex-direction: column; gap: 10px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .messages-area::-webkit-scrollbar { display: none; }
-
-  /* Системное сообщение */
-  .msg-system {
-    text-align: center; padding: 8px 20px;
-    font-size: 10px; letter-spacing: 0.15em; color: var(--muted);
-    font-style: italic;
-  }
-  .chat-conn-hint {
-    margin: 24px auto 8px;
-    max-width: 280px; text-align: center;
-    padding: 16px 20px;
-    border: 1px solid rgba(201,169,110,0.12);
-    border-radius: 4px;
-    background: rgba(201,169,110,0.03);
-  }
-  .chat-conn-hint-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 16px; font-weight: 300;
-    color: var(--gold-soft); margin-bottom: 6px;
-  }
-  .chat-conn-hint-desc {
-    font-size: 11px; color: var(--muted);
-    line-height: 1.6; letter-spacing: 0.03em; font-style: italic;
-  }
-
-  /* Сообщение */
-  .msg-row { display: flex; gap: 8px; align-items: flex-end; }
-  .msg-row.mine { flex-direction: row-reverse; }
-  .msg-avatar {
-    flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
-    background: var(--card) center/cover no-repeat;
-    border: 1px solid var(--border);
-  }
-  .msg-bubble {
-    max-width: 72%; padding: 10px 14px;
-    border-radius: 16px 16px 16px 4px;
-    font-size: 13px; line-height: 1.55; letter-spacing: 0.02em;
-    background: var(--card); border: 1px solid var(--border);
-    color: var(--text);
-    word-break: break-word;
-    white-space: pre-wrap;
-  }
-  .msg-link { color: inherit; text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
-  .msg-row.mine .msg-bubble {
-    border-radius: 16px 16px 4px 16px;
-    background: rgba(201,169,110,0.1);
-    border-color: rgba(201,169,110,0.2);
-  }
-  .msg-time {
-    font-size: 9px; color: var(--muted); letter-spacing: 0.05em;
-    padding: 0 4px 2px; align-self: flex-end;
-  }
-  .ai-tag {
-    display: inline-block; margin-left: 6px; padding: 1px 6px;
-    font-size: 8px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--gold); border: 1px solid rgba(201,169,110,0.35); border-radius: 4px;
-    vertical-align: middle;
-  }
-  .oli-action {
-    display: block; width: 100%; margin-top: 12px; padding: 10px 14px;
-    background: transparent; border: 1px solid rgba(201,169,110,0.45); border-radius: 10px;
-    color: var(--gold); font: inherit; font-size: 12px; letter-spacing: 0.04em; cursor: pointer;
-  }
-  .oli-action:disabled { opacity: 0.4; cursor: default; }
-  .scan-hint { margin-top: 12px; font-size: 11px; color: rgba(232,224,213,0.5); }
-  .scan-choices { display: grid; gap: 8px; margin-top: 4px; }
-  .scan-choice { margin-top: 0; text-align: left; white-space: normal; line-height: 1.45; position: relative; text-transform: none; letter-spacing: 0.01em; }
-  .scan-choice.picked { background: rgba(201,169,110,0.16); border-color: var(--gold); padding-right: 38px; opacity: 1; }
-  .feel-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .feel-choices .oli-action { width: auto; margin: 0; padding: 8px 14px; text-transform: none; }
-  .feel-choices .oli-action.picked { background: rgba(201,169,110,0.16); border-color: var(--gold); opacity: 1; }
-  .scan-choice.picked::after { content: attr(data-mark); position: absolute; right: 12px; top: 9px; font-size: 13px; color: var(--gold); }
-  .msg-ai-label {
-    display: block; margin-bottom: 4px;
-    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
-  }
-
-  /* Дата-разделитель */
-  .msg-date {
-    text-align: center; font-size: 9px; letter-spacing: 0.2em;
-    text-transform: uppercase; color: var(--muted);
-    padding: 8px 0;
-  }
-
-  /* ── INPUT AREA ── */
-  .input-area {
-    flex-shrink: 0;
-    padding: 12px 16px 28px;
-    background: rgba(4,3,10,0.95);
-    border-top: 1px solid var(--border);
-    display: flex; align-items: flex-end; gap: 10px;
-  }
-  .msg-input-wrap {
-    flex: 1;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 4px; padding: 10px 16px;
-    display: flex; align-items: center;
-    transition: border-color 0.2s;
-  }
-  .msg-input-wrap:focus-within { border-color: rgba(201,169,110,0.35); }
-  .msg-input {
-    flex: 1; background: none; border: none; outline: none;
-    color: var(--text); font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 13px; font-weight: 300; letter-spacing: 0.03em;
-    resize: none; max-height: 100px; line-height: 1.4;
-  }
-  .msg-input::placeholder { color: var(--muted); }
-  .send-btn {
-    flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%;
-    background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.3);
-    color: var(--gold); cursor: pointer; display: flex; align-items: center; justify-content: center;
-    transition: all 0.2s;
-  }
-  .send-btn:hover { background: rgba(201,169,110,0.25); border-color: rgba(201,169,110,0.6); }
-  .send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-
-  /* ── CONTEXT MENU ── */
-  .context-menu {
-    position: fixed; z-index: 300;
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 4px; overflow: hidden;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-    min-width: 180px;
-    transform-origin: top right;
-    animation: menuIn 0.15s ease;
-  }
-  @keyframes menuIn { from { opacity:0; transform: scale(0.92); } to { opacity:1; transform: scale(1); } }
-  .context-menu-item {
-    padding: 13px 18px; font-size: 12px; letter-spacing: 0.1em;
-    color: var(--text); cursor: pointer; transition: background 0.15s;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .context-menu-item:hover { background: rgba(201,169,110,0.06); }
-  .context-menu-item.danger { color: #e07070; }
-  .context-menu-item.danger:hover { background: rgba(224,112,112,0.06); }
-  .context-menu-divider { height: 1px; background: var(--border); }
-
-  /* ── MODAL ── */
-  .modal-overlay {
-    position: fixed; inset: 0; z-index: 400;
-    background: rgba(4,3,10,0.85); backdrop-filter: blur(8px);
-    display: flex; align-items: flex-end; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.25s;
-  }
-  .modal-overlay.show { opacity: 1; pointer-events: all; }
-  .modal-sheet {
-    width: 100%; max-width: 480px;
-    background: var(--surface); border-radius: 4px 4px 0 0;
-    border: 1px solid var(--border); border-bottom: none;
-    padding: 24px 24px 40px;
-    transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
-  }
-  .modal-overlay.show .modal-sheet { transform: translateY(0); }
-  .modal-handle {
-    width: 36px; height: 3px; border-radius: 2px;
-    background: rgba(201,169,110,0.2); margin: 0 auto 20px;
-  }
-  .modal-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px; font-weight: 300; color: var(--text);
-    margin-bottom: 8px;
-  }
-  .modal-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 20px; }
-  .modal-btn {
-    width: 100%; padding: 14px;
-    background: transparent; border: 1px solid rgba(201,169,110,0.3);
-    border-radius: 2px; color: var(--gold);
-    font-family: 'Inter', -apple-system, sans-serif; font-size: 10px;
-    letter-spacing: 0.3em; text-transform: uppercase; cursor: pointer;
-    transition: all 0.2s; margin-bottom: 10px;
-  }
-  .modal-btn:hover { background: rgba(201,169,110,0.08); border-color: rgba(201,169,110,0.6); }
-  .modal-btn.danger { color: #e07070; border-color: rgba(224,112,112,0.3); }
-  .modal-btn.danger:hover { background: rgba(224,112,112,0.06); border-color: rgba(224,112,112,0.6); }
-  .modal-cancel {
-    width: 100%; padding: 12px; background: none; border: none;
-    color: var(--muted); font-family: 'Inter', -apple-system, sans-serif;
-    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
-    cursor: pointer; transition: color 0.2s;
-  }
-  .modal-cancel:hover { color: var(--text); }
-
-  /* ── GROUP CHAT HEADER ── */
-  .group-header {
-    flex-shrink: 0;
-    padding: 16px 20px;
-    background: rgba(13,11,24,0.95);
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-  }
-  .group-header-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 16px; font-weight: 300; color: var(--text);
-    margin-bottom: 4px;
-  }
-  .group-header-sub { font-size: 10px; color: var(--muted); letter-spacing: 0.2em; }
-  .group-origins-chips {
-    display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
-    margin-top: 10px;
-  }
-  .origin-chip {
-    padding: 3px 10px; border: 1px solid var(--border); border-radius: 4px;
-    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
-  }
-
-  /* ── NEBULA BG ── */
-  .nebula {
-    position: fixed; border-radius: 50%; filter: blur(80px);
-    pointer-events: none; z-index: 0; opacity: 0.04;
-  }
-  .nebula-1 { width: 300px; height: 300px; background: radial-gradient(circle, #c9a96e, transparent); top: -100px; right: -100px; }
-  .nebula-2 { width: 250px; height: 250px; background: radial-gradient(circle, #7060a8, transparent); bottom: 100px; left: -80px; }
-</style>
+<link rel="stylesheet" href="tf.css?v=3">
 
 <!-- TwinFunnel Tracking (Google Analytics events) -->
 <script src="funnel-tracking.js"></script>
@@ -542,136 +26,68 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body>
+<body class="app">
 
-<div class="loading-screen" id="loader">
-  <div class="loading-pulse"></div>
-</div>
+<div class="loading-screen" id="loader"><div class="loading-pulse"></div></div>
+<header class="scan-head"><div class="wrap">
+  <a class="wordmark" href="feed.html"><b>TwinF</b> <span>by StarSeedSoul</span></a>
+</div></header>
 
-<div class="nebula nebula-1"></div>
-<div class="nebula nebula-2"></div>
-
-<!-- ════════════════════════════════════════
-     LIST VIEW
-════════════════════════════════════════ -->
-<div class="view" id="list-view">
-  <nav class="top-nav">
-    <a class="nav-logo" href="feed.html"><span>Twin<em>F</em></span><span class="nav-logo-sub">by StarSeedSoul</span></a>
-  </nav>
-
-  <div class="tabs">
-    <div class="tab active" id="tab-matches" onclick="switchTab('matches')">Matches</div>
-    <div class="tab" id="tab-circle" onclick="switchTab('circle')">Circle</div>
-  </div>
-
-  <div class="scroll-area" id="list-scroll">
-    <!-- Matches tab -->
-    <div id="panel-matches">
-      <div id="matches-list"></div>
+<main class="chats">
+  <section class="pane" id="list-view" aria-label="Conversations">
+    <div class="tab-row" role="tablist">
+      <button class="tab active" id="tab-matches" role="tab" aria-selected="true" onclick="switchTab('matches')">Matches</button>
+      <button class="tab" id="tab-circle" role="tab" aria-selected="false" onclick="switchTab('circle')">Circle</button>
     </div>
-    <!-- Circle tab -->
-    <div id="panel-circle" style="display:none">
-      <div id="circle-list"></div>
+    <div class="pane-scroll" id="list-scroll">
+      <div id="panel-matches"><div id="matches-list"></div></div>
+      <div id="panel-circle" style="display:none"><div id="circle-list"></div></div>
     </div>
-  </div>
+  </section>
 
-  <!-- BOTTOM NAV -->
-  <nav class="bottom-nav">
-    <div class="nav-tab" onclick="window.location.href='feed.html'">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.2" fill="none"/>
-      </svg>
-      <span class="nav-tab-label">EXPLORE</span>
+  <section class="pane hidden" id="chat-view" aria-label="Chat">
+    <div class="chat-head">
+      <button class="icon-btn chat-back" onclick="closeChat()" aria-label="Back to the list"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <span id="chat-nav-pic"></span>
+      <div class="chat-who"><b id="chat-nav-name"></b><span id="chat-nav-sub"></span></div>
+      <button class="conn-badge" id="connection-header" onclick="openConnectionLibrary()"><span class="conn-dot" id="conn-type-dot"></span><span id="conn-type-name"></span></button>
+      <button class="icon-btn" id="chat-menu-btn" onclick="openChatMenu(event)" aria-label="More"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
     </div>
-    <div class="nav-tab active">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-      <span class="nav-tab-label">CIRCLE</span>
+    <div class="messages-area" id="messages-area" aria-live="polite"></div>
+    <div class="input-area">
+      <textarea class="field msg-input" id="msg-input" placeholder="Write across the frequency..." aria-label="Message" rows="1" maxlength="2000" oninput="autoResize(this)" onkeydown="handleMsgKey(event)"></textarea>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()" aria-label="Send"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-    <div class="nav-tab" onclick="window.location.href='library.html'">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-      <span class="nav-tab-label">LIBRARY</span>
-    </div>
-    <div class="nav-tab" onclick="window.location.href='profile.html'">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1"/>
-        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-      <span class="nav-tab-label">PROFILE</span>
-    </div>
-  </nav>
-</div>
+  </section>
 
-<!-- ════════════════════════════════════════
-     CHAT VIEW
-════════════════════════════════════════ -->
-<div class="view hidden" id="chat-view">
-  <nav class="top-nav">
-    <button class="chat-back" onclick="closeChat()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <path d="M19 12H5M12 5l-7 7 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-    <div class="chat-nav-info">
-      <div class="chat-nav-name" id="chat-nav-name">—</div>
-      <div class="chat-nav-sub" id="chat-nav-sub">—</div>
-    </div>
-    <button class="chat-menu-btn" onclick="openChatMenu(event)" id="chat-menu-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-        <circle cx="12" cy="5" r="1.2" fill="currentColor"/>
-        <circle cx="12" cy="12" r="1.2" fill="currentColor"/>
-        <circle cx="12" cy="19" r="1.2" fill="currentColor"/>
-      </svg>
-    </button>
-  </nav>
+  <section class="pane" id="chat-none"><p>Choose a conversation</p></section>
+</main>
 
-  <!-- Connection header (личный чат) -->
-  <div class="connection-header" id="connection-header" style="display:none" onclick="openConnectionLibrary()">
-    <div class="conn-origins" id="conn-origins">—</div>
-    <div class="conn-type-badge" id="conn-type-badge">
-      <div class="conn-type-dot" id="conn-type-dot"></div>
-      <span class="conn-type-name" id="conn-type-name">—</span>
-      <span class="conn-library-arrow">›</span>
-    </div>
-  </div>
+<nav class="bottom-nav" aria-label="App">
+  <a class="nav-tab" href="feed.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" fill="none"/>
+    </svg><span>Explore</span></a>
+  <a class="nav-tab active" href="chats.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Circle</span></a>
+  <a class="nav-tab" href="library.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Library</span></a>
+  <a class="nav-tab" href="profile.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Profile</span></a>
+</nav>
 
-  <!-- Group header (групповой чат) -->
-  <div class="group-header" id="group-header" style="display:none">
-    <div class="group-header-name" id="group-header-name">—</div>
-    <div class="group-header-sub" id="group-header-sub">—</div>
-    <div class="group-origins-chips" id="group-origins-chips"></div>
-  </div>
-
-  <div class="messages-area" id="messages-area"></div>
-
-  <div class="input-area">
-    <div class="msg-input-wrap">
-      <textarea class="msg-input" id="msg-input" placeholder="Write across the frequency..." rows="1" maxlength="2000"
-        oninput="autoResize(this)" onkeydown="handleMsgKey(event)"></textarea>
-    </div>
-    <button class="send-btn" id="send-btn" onclick="sendMessage()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-        <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </button>
-  </div>
-</div>
-
-<!-- ── CONTEXT MENU ── -->
 <div class="context-menu" id="context-menu" style="display:none"></div>
 
-<!-- ── MODAL ── -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div class="modal-title" id="modal-title">—</div>
-    <div class="modal-sub" id="modal-sub">—</div>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 class="modal-title" id="modal-title"></h2>
+    <p class="modal-sub" id="modal-sub"></p>
     <div id="modal-actions"></div>
-    <button class="modal-cancel" onclick="closeModal()">Cancel</button>
+    <button class="btn-skip" onclick="closeModal()">Cancel</button>
   </div>
 </div>
 
@@ -690,34 +106,48 @@
     window.Telegram.WebApp.expand()
   }
 
-  const DEFAULT_PROFILE_IMAGE = '/images/twinf-placeholder.jpg'
+  // Photo, or the portrait of the person's Origin while there is no photo
+  const NO_PHOTO = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23CFE6F7'/%3E%3Ccircle cx='50' cy='40' r='17' fill='%231F5FAE'/%3E%3Cpath d='M16 100c0-22 15-36 34-36s34 14 34 36z' fill='%231F5FAE'/%3E%3C/svg%3E"
+  const ORIGINS = ['Siriusian', 'Pleiadian', 'Lemurian', 'Cassiopeian', 'Procyonian', 'Lyran', 'Arcturian', 'Orion', 'Vegan', 'Zeta Reticulan', 'Epsilon Eridan', 'Atlantean', 'Andromedan', 'Polarisian', 'Nibiruan', 'Egyptian', 'Titanian', 'Blue Avian', 'Tau Cetian', 'Aldebaran', 'Centaurian', 'Herculean', 'Anunnaki', 'Hyperborean']
+  function originPicture(p) {
+    if (!p || !ORIGINS.includes(p.origin)) return NO_PHOTO
+    const man = ['male', 'man'].includes(String(p.gender || '').toLowerCase())
+    return 'origins/' + p.origin.toLowerCase().replace(/ /g, '-') + (man ? '-m' : '-f') + '.jpg'
+  }
+  function photoOf(p) {
+    return p && p.photo_url && p.photo_url.trim() ? p.photo_url : originPicture(p)
+  }
+  function photoCss(p) {
+    return 'url("' + photoOf(p).replace(/["\\\n]/g, encodeURIComponent) + '")'
+  }
+
 
   const CONNECTION_DESCRIPTIONS = {
-    'Frequency Twins':    'Same frequency, same origin — a mirror that shows you yourself',
-    'Eternal Reflection': 'Same constellation, different star — recognition without effort',
-    'Twin Stars':         'Adjacent frequencies — warmth, pull, natural resonance',
-    'Cosmic Flow':        'Complementary currents — each makes the other more themselves',
+    'Frequency Twins':    'Same frequency, same origin: a mirror that shows you yourself',
+    'Eternal Reflection': 'Same constellation, different star: recognition without effort',
+    'Twin Stars':         'Adjacent frequencies: warmth, pull, natural resonance',
+    'Cosmic Flow':        'Complementary currents: each makes the other more themselves',
     'Star Alchemy':       'Different energies that transform on contact',
-    'Mirror Portals':     'What you most avoid, they embody — and vice versa',
+    'Mirror Portals':     'What you most avoid, they embody, and vice versa',
     'Celestial Mentor':   'One carries what the other is becoming',
     'Karmic Bonds':       'Something between you was never completed',
-    'Shadow Contracts':   'Intensity and friction — growth through resistance',
-    'Black Holes':        'Maximum distance between frequencies — rare, unforgettable',
+    'Shadow Contracts':   'Intensity and friction: growth through resistance',
+    'Black Holes':        'Maximum distance between frequencies: rare, unforgettable',
   }
 
   // ─── Connection type colors ───────────────────────────────
   const CONNECTION_COLORS = {
-    'Frequency Twins': '#c9a96e',
-    'Twin Stars':      '#d4a0b0',
-    'Cosmic Flow':     '#b090c8',
-    'Mirror Portals':  '#a080c0',
-    'Celestial Mentor':'#c0b8e0',
-    'Karmic Bonds':    '#7080c8',
-    'Shadow Contracts':'#6050a0',
-    'Black Holes':     '#4050a0',
-    'Star Alchemy':    '#5080c8',
-    'Eternal Reflection':'#d0d0e8',
-    'Unknown':         '#7a7090'
+    'Frequency Twins': '#AFFC41',
+    'Twin Stars': '#7FE0C8',
+    'Cosmic Flow': '#5DB4E8',
+    'Mirror Portals': '#9AA5F5',
+    'Celestial Mentor': '#FFD166',
+    'Karmic Bonds': '#FF9F7A',
+    'Shadow Contracts': '#7C8FB5',
+    'Black Holes': '#4A6FA8',
+    'Star Alchemy': '#3D8BE0',
+    'Eternal Reflection': '#9DD3F5',
+    'Unknown': '#A9B8C9',
   }
 
   // ─── Origin Groups ────────────────────────────────────────
@@ -739,8 +169,6 @@
     3: ['Andromedan','Polarisian','Nibiruan','Egyptian','Titanian','Blue Avian'],
     4: ['Tau Cetian','Aldebaran','Centaurian','Herculean','Anunnaki','Hyperborean']
   }
-
-  const GROUP_EMOJIS = { 1: '✦', 2: '◈', 3: '⬡', 4: '◉', 0: '?' }
 
   const GROUP_DESCRIPTIONS = {
     1: 'A warm circle for those who feel everything deeply. Connection is the frequency you were born to speak.',
@@ -832,8 +260,10 @@ function getConnectionType(origin1, origin2) {
   // ─── Tabs ─────────────────────────────────────────────────
   function switchTab(tab) {
     currentTab = tab
-    document.getElementById('tab-matches').classList.toggle('active', tab === 'matches')
-    document.getElementById('tab-circle').classList.toggle('active', tab === 'circle')
+    for (const t of ['matches', 'circle']) {
+      document.getElementById('tab-' + t).classList.toggle('active', tab === t)
+      document.getElementById('tab-' + t).setAttribute('aria-selected', tab === t)
+    }
     document.getElementById('panel-matches').style.display = tab === 'matches' ? '' : 'none'
     document.getElementById('panel-circle').style.display = tab === 'circle' ? '' : 'none'
   }
@@ -851,11 +281,10 @@ function getConnectionType(origin1, origin2) {
 
     if (!matches || matches.length === 0) {
       container.innerHTML = `
-        <div class="empty-state">
-          <div class="empty-icon">✦</div>
-          <div class="empty-title">No matches yet</div>
-          <div class="empty-sub">When two frequencies align,<br>your conversations will appear here.</div>
-          <button class="empty-btn" onclick="window.location.href='feed.html'">Explore frequencies</button>
+        <div class="list-empty">
+          <h2>No matches yet</h2>
+          <p>When two frequencies align, your conversations will appear here.</p>
+          <a class="btn btn-lime" href="feed.html">Explore frequencies</a>
         </div>`
       return
     }
@@ -883,27 +312,21 @@ function getConnectionType(origin1, origin2) {
 
       const preview = lastMsg
         ? (lastMsg.sender_id === myUser.id ? 'You: ' : '') + lastMsg.content
-        : 'A new frequency has aligned ✦'
+        : 'A new frequency has aligned'
       const timeStr = lastMsg ? formatTime(lastMsg.created_at) : formatTime(match.created_at)
 
-      const item = document.createElement('div')
-      item.className = 'match-item'
+      const item = document.createElement('button')
+      item.className = 'chat-item'
+      item.dataset.matchId = match.id
       item.onclick = () => openMatchChat(match, other, connType, color)
       item.innerHTML = `
-        <div class="match-avatar" style="background-image:url('${escapeHtml(other.photo_url && other.photo_url.trim() ? other.photo_url : DEFAULT_PROFILE_IMAGE)}')">
-          <div class="type-ring" style="border-color:${color}60"></div>
-        </div>
-        <div class="match-info">
-          <div class="match-name">${escapeHtml(other.name || 'Unknown')}${other.is_bot ? '<span class="ai-tag">AI guide</span>' : ''}</div>
-          <div class="match-connection">
-            <div class="match-connection-dot" style="background:${color}"></div>
-            <span class="match-connection-name" style="color:${color}">${escapeHtml(connType)}</span>
-          </div>
-          <div class="match-preview">${escapeHtml(preview)}</div>
-        </div>
-        <div class="match-meta">
-          <div class="match-time">${timeStr}</div>
-        </div>`
+        <span class="avatar"></span>
+        <span class="chat-item-text">
+          <span class="chat-item-top"><b>${escapeHtml(other.name || 'Unknown')}${other.is_bot ? ' <i class="ai-tag">AI guide</i>' : ''}</b><time>${timeStr}</time></span>
+          <span class="chat-item-conn"><span class="conn-dot" style="background:${color}"></span>${escapeHtml(connType)}</span>
+          <span class="chat-item-last">${escapeHtml(preview)}</span>
+        </span>`
+      item.querySelector('.avatar').style.backgroundImage = photoCss(other)
       container.appendChild(item)
     }
   }
@@ -919,18 +342,17 @@ function getConnectionType(origin1, origin2) {
     // Мой групповой чат первым
     const myGroupName = groupId ? GROUP_NAMES[groupId] : 'Not Yet Determined'
     const myGroupOrigins = groupId ? GROUP_ORIGINS[groupId] : []
-    const myEmoji = GROUP_EMOJIS[groupId] || '?'
-
-    const header1 = document.createElement('div')
+    
+    const header1 = document.createElement('h2')
     header1.className = 'section-header'
     header1.textContent = 'Your Circle'
     container.appendChild(header1)
 
-    const myItem = createCircleItem(myGroupName, myGroupOrigins, myEmoji, true, groupId)
+    const myItem = createCircleItem(myGroupName, myGroupOrigins, groupId)
     container.appendChild(myItem)
 
     // Остальные круги
-    const header2 = document.createElement('div')
+    const header2 = document.createElement('h2')
     header2.className = 'section-header'
     header2.textContent = 'Other Circles'
     container.appendChild(header2)
@@ -938,96 +360,82 @@ function getConnectionType(origin1, origin2) {
     const allGroups = [1, 2, 3, 4]
     for (const gid of allGroups) {
       if (gid === groupId) continue
-      const item = createCircleItem(GROUP_NAMES[gid], GROUP_ORIGINS[gid], GROUP_EMOJIS[gid], false, gid)
+      const item = createCircleItem(GROUP_NAMES[gid], GROUP_ORIGINS[gid], gid)
       container.appendChild(item)
     }
 
     // Not Yet Determined (если не Unknown)
     if (groupId !== 0) {
-      const nydItem = createCircleItem('Not Yet Determined', [], '?', false, 0)
+      const nydItem = createCircleItem('Not Yet Determined', [], 0)
       container.appendChild(nydItem)
     }
   }
 
-  function createCircleItem(name, origins, emoji, isActive, groupId) {
-    const item = document.createElement('div')
-    item.className = 'circle-item'
-    item.onclick = () => openGroupChat(name, origins, emoji, groupId)
+  // Four portraits of the circle's Origins in one round picture
+  function circleAvatar(origins) {
+    return origins.length
+      ? `<span class="avatar four">${origins.slice(0, 4).map((o, i) => `<img src="${originPicture({ origin: o, gender: i % 2 ? 'male' : 'female' })}" alt="">`).join('')}</span>`
+      : `<span class="avatar" style="background-image:url(&quot;${NO_PHOTO}&quot;)"></span>`
+  }
 
-    const previewText = GROUP_DESCRIPTIONS[groupId] || `${origins.length || '?'} soul types`
-
+  function createCircleItem(name, origins, groupId) {
+    const item = document.createElement('button')
+    item.className = 'chat-item'
+    item.dataset.groupId = groupId
+    item.onclick = () => openGroupChat(name, origins, groupId)
     item.innerHTML = `
-      <div class="circle-avatar" style="border-color:${isActive ? 'rgba(201,169,110,0.4)' : 'var(--border)'}">
-        <span style="color:${isActive ? 'var(--gold)' : 'var(--muted)'}">${emoji}</span>
-        ${isActive ? '<div class="online-dot"></div>' : ''}
-      </div>
-      <div class="circle-info">
-        <div class="circle-name">${name}</div>
-        <div class="circle-preview">${previewText}</div>
-      </div>
-      <div class="circle-meta">
-        <div class="circle-time">now</div>
-        ${isActive ? '<div class="circle-badge">✦</div>' : ''}
-      </div>`
+      ${circleAvatar(origins)}
+      <span class="chat-item-text">
+        <span class="chat-item-top"><b>${name}</b></span>
+        <span class="chat-item-last two">${GROUP_DESCRIPTIONS[groupId]}</span>
+      </span>`
     return item
+  }
+
+  // Shows the chat pane (beside the list on a wide screen, instead of it on a phone)
+  function showChatPane(selector) {
+    document.querySelectorAll('.chat-item.open').forEach(i => i.classList.remove('open'))
+    document.querySelector(selector)?.classList.add('open')
+    document.getElementById('messages-area').innerHTML = ''
+    document.getElementById('msg-input').value = ''
+    autoResize(document.getElementById('msg-input'))
+    document.getElementById('list-view').classList.add('hidden')
+    document.getElementById('chat-view').classList.remove('hidden')
   }
 
   // ─── Open Match Chat ──────────────────────────────────────
   async function openMatchChat(match, other, connType, color) {
     currentChat = { type: 'match', matchId: match.id, other, connType, color }
 
-    // Nav
     document.getElementById('chat-nav-name').textContent = other.name || 'Unknown'
     document.getElementById('chat-nav-sub').textContent = other.is_bot ? 'AI guide · not a person' : (other.origin || '')
+    document.getElementById('chat-nav-pic').innerHTML = '<span class="avatar"></span>'
+    document.querySelector('#chat-nav-pic .avatar').style.backgroundImage = photoCss(other)
 
-    // Connection header
-    const connHeader = document.getElementById('connection-header')
-    const myOrigin = myProfile?.origin || 'Unknown'
-    const otherOrigin = other.origin || 'Unknown'
-    document.getElementById('conn-origins').innerHTML =
-      `<em>${myOrigin}</em> &nbsp;✦&nbsp; <em>${otherOrigin}</em>`
     document.getElementById('conn-type-dot').style.background = color
     document.getElementById('conn-type-name').textContent = connType
-    document.getElementById('conn-type-name').style.color = color
-    connHeader.style.display = 'flex'
-    document.getElementById('group-header').style.display = 'none'
-
-    // Show chat view
-    document.getElementById('list-view').classList.add('hidden')
-    document.getElementById('chat-view').classList.remove('hidden')
+    document.getElementById('connection-header').style.display = ''
+    document.getElementById('connection-header').disabled = connType === 'Unknown'
     document.getElementById('chat-menu-btn').style.display = ''
+    showChatPane(`[data-match-id="${match.id}"]`)
 
     // Load messages
     await loadMessages(match.id)
 
     // Subscribe to realtime
-    subscribeToMessages(match.id)
+    if (currentChat?.matchId === match.id) subscribeToMessages(match.id)
   }
 
   // ─── Open Group Chat ──────────────────────────────────────
-  function openGroupChat(name, origins, emoji, groupId) {
+  function openGroupChat(name, origins, groupId) {
     currentChat = { type: 'group', groupId, name, origins }
 
-    // Nav
     document.getElementById('chat-nav-name').textContent = name
-    document.getElementById('chat-nav-sub').textContent = `${origins.length || '?'} soul types`
-
-    // Group header
+    document.getElementById('chat-nav-sub').textContent = origins.length ? `${origins.length} soul types` : 'Open to everyone'
+    document.getElementById('chat-nav-pic').innerHTML = circleAvatar(origins)
     document.getElementById('connection-header').style.display = 'none'
-    const gh = document.getElementById('group-header')
-    document.getElementById('group-header-name').textContent = name
-    document.getElementById('group-header-sub').textContent =
-      GROUP_DESCRIPTIONS[groupId] || 'Your origin circle'
-    const chips = document.getElementById('group-origins-chips')
-    chips.innerHTML = origins.map(o => `<div class="origin-chip">${o}</div>`).join('')
-    gh.style.display = ''
-
-    // Hide menu for group (no unmatch)
-    document.getElementById('chat-menu-btn').style.display = 'none'
-
-    // Show chat view
-    document.getElementById('list-view').classList.add('hidden')
-    document.getElementById('chat-view').classList.remove('hidden')
+    document.getElementById('chat-menu-btn').style.display = 'none' // no unmatch in a circle
+    showChatPane(`[data-group-id="${groupId}"]`)
 
     // Load group messages
     loadGroupMessages(groupId)
@@ -1041,6 +449,7 @@ function getConnectionType(origin1, origin2) {
       realtimeSub = null
     }
     currentChat = null
+    document.querySelectorAll('.chat-item.open').forEach(i => i.classList.remove('open'))
     document.getElementById('chat-view').classList.add('hidden')
     document.getElementById('list-view').classList.remove('hidden')
     document.getElementById('messages-area').innerHTML = ''
@@ -1051,27 +460,36 @@ function getConnectionType(origin1, origin2) {
   async function loadMessages(matchId) {
     const { data: msgs } = await sb
       .from('messages')
-      .select('*, sender:profiles!messages_sender_id_fkey(name, photo_url, is_bot)')
+      .select('*, sender:profiles!messages_sender_id_fkey(name, photo_url, is_bot, origin, gender)')
       .eq('match_id', matchId)
       .order('created_at', { ascending: true })
 
-    renderMessages(msgs || [], false)
+    if (currentChat?.matchId === matchId) renderMessages(msgs || [], false)
   }
 
   async function loadGroupMessages(groupId) {
     const { data: msgs } = await sb
       .from('group_messages')
-      .select('*, sender:profiles!group_messages_sender_id_fkey(name, photo_url, is_bot)')
+      .select('*, sender:profiles!group_messages_sender_id_fkey(name, photo_url, is_bot, origin, gender)')
       .eq('circle_id', groupId)
-      .order('created_at', { ascending: true })
+      .order('created_at', { ascending: false })
       .limit(50)
+    msgs?.reverse()
 
-    renderMessages(msgs || [], true)
+    if (currentChat?.type === 'group' && currentChat.groupId === groupId) renderMessages(msgs || [], true)
   }
 
   function renderMessages(msgs, isGroup) {
     const area = document.getElementById('messages-area')
     area.innerHTML = ''
+
+    if (isGroup) {
+      const intro = document.createElement('div')
+      intro.className = 'circle-intro'
+      intro.innerHTML = `<p>${GROUP_DESCRIPTIONS[currentChat.groupId]}</p>
+        <div class="circle-origins">${currentChat.origins.map(o => `<span><img src="${originPicture({ origin: o })}" alt="">${o}</span>`).join('')}</div>`
+      area.appendChild(intro)
+    }
 
     if (msgs.length === 0) {
       const systemMsg = document.createElement('div')
@@ -1084,7 +502,7 @@ function getConnectionType(origin1, origin2) {
       if (!isGroup) {
         const connType = document.getElementById('conn-type-name')?.textContent?.trim()
         const desc = CONNECTION_DESCRIPTIONS[connType]
-        if (connType && connType !== '—' && desc) {
+        if (connType && desc) {
           const hint = document.createElement('div')
           hint.className = 'chat-conn-hint'
           hint.innerHTML = `
@@ -1119,17 +537,17 @@ function getConnectionType(origin1, origin2) {
     row.className = 'msg-row' + (isMine ? ' mine' : '')
     row.dataset.msgId = msg.id
 
-    const avatarUrl = msg.sender?.photo_url && msg.sender.photo_url.trim() ? msg.sender.photo_url : DEFAULT_PROFILE_IMAGE
-    const aiLabel = !isMine && msg.sender?.is_bot ? `<span class="msg-ai-label">${escapeHtml(msg.sender.name || 'Oli')} · AI guide</span>` : ''
+    const aiLabel = !isMine && msg.sender?.is_bot ? `<span class="msg-ai-label">${escapeHtml(msg.sender.name || 'Oli')} · AI guide</span>`
+      : !isMine && currentChat?.type === 'group' ? `<span class="msg-name">${escapeHtml(msg.sender?.name || 'Unknown')}${msg.sender?.origin ? ' · ' + escapeHtml(msg.sender.origin) : ''}</span>` : ''
     // Oli's links become tappable; people's messages stay plain text.
     const bubble = aiLabel + (!isMine && msg.sender?.is_bot ? linkify(escapeHtml(msg.content || '')) : escapeHtml(msg.content || ''))
-    const time = formatTime(msg.created_at)
+    const time = new Date(msg.created_at).toTimeString().slice(0, 5)
 
     row.innerHTML = `
-      ${!isMine ? `<div class="msg-avatar" style="background-image:url('${escapeHtml(avatarUrl)}')"></div>` : ''}
+      ${isMine ? '' : '<span class="avatar small-avatar"></span>'}
       <div class="msg-bubble">${bubble}</div>
-      <div class="msg-time">${time}</div>
-      ${isMine ? `<div class="msg-avatar" style="background-image:url('${escapeHtml(myProfile?.photo_url && myProfile.photo_url.trim() ? myProfile.photo_url : DEFAULT_PROFILE_IMAGE)}')"></div>` : ''}`
+      <time class="msg-time">${time}</time>`
+    if (!isMine) row.querySelector('.avatar').style.backgroundImage = photoCss(msg.sender)
 
     // Oli's reading offer comes with a button; pressing it is the same as answering "yes".
     if (!isMine && msg.meta?.action === 'pdf_offer' && currentChat?.type === 'match') {
@@ -1151,12 +569,11 @@ function getConnectionType(origin1, origin2) {
     // Oli's links arrive as buttons (meta.links), never as raw URLs in her words.
     if (!isMine && Array.isArray(msg.meta?.links)) {
       const wrap = document.createElement('div')
-      wrap.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;margin-top:12px'
+      wrap.className = 'oli-links'
       for (const l of msg.meta.links) {
         if (!/^https:\/\//.test(l?.url || '')) continue
         const a = document.createElement('a')
         a.className = 'oli-action'
-        a.style.textDecoration = 'none'
         a.href = l.url
         a.target = '_blank'
         a.rel = 'noopener'
@@ -1265,18 +682,13 @@ function getConnectionType(origin1, origin2) {
     input.value = ''
     autoResize(input)
 
-    if (currentChat.type === 'match') {
-      await sb.from('messages').insert({
-        match_id: currentChat.matchId,
-        sender_id: myUser.id,
-        content
-      })
-    } else {
-      await sb.from('group_messages').insert({
-        circle_id: currentChat.groupId,
-        sender_id: myUser.id,
-        content
-      })
+    const { error } = currentChat.type === 'match'
+      ? await sb.from('messages').insert({ match_id: currentChat.matchId, sender_id: myUser.id, content })
+      : await sb.from('group_messages').insert({ circle_id: currentChat.groupId, sender_id: myUser.id, content })
+    if (error) {
+      console.error('Send error:', error)
+      if (!input.value) { input.value = content; autoResize(input) }
+      showToast('Not sent. Please try again')
     }
   }
 
@@ -1298,11 +710,14 @@ function getConnectionType(origin1, origin2) {
       }, async (payload) => {
         const msg = payload.new
         // Загружаем данные отправителя
-        const { data: sender } = await sb.from('profiles').select('name, photo_url, is_bot').eq('id', msg.sender_id).single()
+        const { data: sender } = await sb.from('profiles').select('name, photo_url, is_bot, origin, gender').eq('id', msg.sender_id).single()
         msg.sender = sender
         const area = document.getElementById('messages-area')
+        if (currentChat?.matchId !== matchId) return
         area.appendChild(createMsgEl(msg))
         area.scrollTop = area.scrollHeight
+        const last = document.querySelector(`[data-match-id="${matchId}"] .chat-item-last`)
+        if (last) last.textContent = (msg.sender_id === myUser.id ? 'You: ' : '') + msg.content
       })
       .subscribe()
   }
@@ -1316,9 +731,10 @@ function getConnectionType(origin1, origin2) {
         filter: `circle_id=eq.${groupId}`
       }, async (payload) => {
         const msg = payload.new
-        const { data: sender } = await sb.from('profiles').select('name, photo_url, is_bot').eq('id', msg.sender_id).single()
+        const { data: sender } = await sb.from('profiles').select('name, photo_url, is_bot, origin, gender').eq('id', msg.sender_id).single()
         msg.sender = sender
         const area = document.getElementById('messages-area')
+        if (currentChat?.groupId !== groupId) return
         area.appendChild(createMsgEl(msg))
         area.scrollTop = area.scrollHeight
       })
@@ -1333,19 +749,9 @@ function getConnectionType(origin1, origin2) {
     const rect = btn.getBoundingClientRect()
 
     menu.innerHTML = `
-      <div class="context-menu-item" onclick="reportUser()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 9v4M12 17h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        Report
-      </div>
-      <div class="context-menu-item" onclick="blockUser()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M4.93 4.93l14.14 14.14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        Block
-      </div>
-      <div class="context-menu-divider"></div>
-      <div class="context-menu-item danger" onclick="unmatchUser()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        Unmatch
-      </div>`
+      <button class="menu-item" onclick="reportUser()">Report</button>
+      <button class="menu-item" onclick="blockUser()">Block</button>
+      <button class="menu-item danger" onclick="unmatchUser()">Unmatch</button>`
 
     menu.style.display = 'block'
     menu.style.top = (rect.bottom + 8) + 'px'
@@ -1382,21 +788,14 @@ function getConnectionType(origin1, origin2) {
 
     // Reason chips
     const chipWrap = document.createElement('div')
-    chipWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;'
+    chipWrap.className = 'chips'
     reasons.forEach(r => {
       const chip = document.createElement('button')
       chip.textContent = r.label
-      chip.style.cssText = 'padding:7px 14px;border-radius:4px;font-family:Jost,sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;border:1px solid rgba(201,169,110,0.25);background:rgba(201,169,110,0.04);color:var(--muted);transition:all 0.2s;'
+      chip.className = 'chip'
       chip.onclick = () => {
         selectedReason = r.value
-        chipWrap.querySelectorAll('button').forEach(b => {
-          b.style.background = 'rgba(201,169,110,0.04)'
-          b.style.borderColor = 'rgba(201,169,110,0.25)'
-          b.style.color = 'var(--muted)'
-        })
-        chip.style.background = 'rgba(201,169,110,0.12)'
-        chip.style.borderColor = 'rgba(201,169,110,0.5)'
-        chip.style.color = 'var(--gold)'
+        chipWrap.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === chip))
       }
       chipWrap.appendChild(chip)
     })
@@ -1404,7 +803,7 @@ function getConnectionType(origin1, origin2) {
 
     // Submit button
     const submitBtn = document.createElement('button')
-    submitBtn.className = 'modal-btn'
+    submitBtn.className = 'btn btn-lime wide'
     submitBtn.textContent = 'Send Report'
     submitBtn.onclick = async () => {
       if (!selectedReason) { showToast('Please select a reason'); return }
@@ -1416,7 +815,7 @@ function getConnectionType(origin1, origin2) {
       })
       if (error) { console.error('Report error:', error); showToast('Error sending report'); return }
       document.getElementById('modal-overlay').classList.remove('show')
-      showToast('Report sent — thank you')
+      showToast('Report sent. Thank you')
     }
     actionsEl.appendChild(submitBtn)
 
@@ -1462,8 +861,9 @@ function getConnectionType(origin1, origin2) {
       'This will remove the match and delete all messages for both of you. This cannot be undone.',
       [{ text: 'Unmatch', action: async () => {
         if (currentChat?.matchId) {
-          await sb.from('messages').delete().eq('match_id', currentChat.matchId)
-          await sb.from('matches').delete().eq('id', currentChat.matchId)
+          // The messages of both people go together with the match
+          const { error } = await sb.from('matches').delete().eq('id', currentChat.matchId)
+          if (error) { console.error('Unmatch error:', error); showToast('Not removed. Please try again'); return }
         }
         closeModal()
         closeChat()
@@ -1487,7 +887,7 @@ function getConnectionType(origin1, origin2) {
     actionsEl.innerHTML = ''
     for (const a of actions) {
       const btn = document.createElement('button')
-      btn.className = 'modal-btn' + (a.danger ? ' danger' : '')
+      btn.className = 'btn wide ' + (a.danger ? 'btn-danger' : 'btn-lime')
       btn.textContent = a.text
       btn.onclick = a.action
       actionsEl.appendChild(btn)
@@ -1503,10 +903,8 @@ function getConnectionType(origin1, origin2) {
   // ─── Toast ────────────────────────────────────────────────
   function showToast(text) {
     const t = document.createElement('div')
-    t.style.cssText = `position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
-      background:var(--card);border:1px solid var(--border);border-radius:4px;
-      padding:10px 20px;font-size:11px;letter-spacing:0.15em;color:var(--gold);
-      z-index:500;animation:fadeUp 0.3s ease;pointer-events:none;`
+    document.querySelectorAll('.toast').forEach(old => old.remove())
+    t.className = 'toast'
     t.textContent = text
     document.body.appendChild(t)
     setTimeout(() => t.remove(), 2500)
@@ -1515,7 +913,7 @@ function getConnectionType(origin1, origin2) {
   // ─── Helpers ──────────────────────────────────────────────
   function autoResize(el) {
     el.style.height = 'auto'
-    el.style.height = Math.min(el.scrollHeight, 100) + 'px'
+    el.style.height = Math.min(el.scrollHeight + 4, 120) + 'px'
   }
 
   // Works on already escaped text: wraps https links, leaving trailing punctuation outside.
