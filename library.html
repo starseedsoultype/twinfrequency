@@ -17,7 +17,7 @@
 <title>Library · TwinF</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link rel="stylesheet" href="tf.css?v=4">
+<link rel="stylesheet" href="tf.css?v=6">
 
 <!-- TwinFunnel Tracking (Google Analytics events) -->
 <script src="funnel-tracking.js"></script>
@@ -477,7 +477,7 @@ const card = (title, text) => `<section class="res-card"><h2>${title}</h2><p>${t
 function originPage(id) {
   const d = ORIGINS[id]
   return `<div class="dark res-hero"><div class="wrap">
-    <div><p class="res-eyebrow">${id === myOrigin ? 'Your Origin' : 'Origin'}</p><h1 class="h1">${d.name}</h1><p class="lead">${d.tagline}</p></div>
+    <div><p class="res-eyebrow">${id === myOrigin ? 'Your Origin' : 'Origin'}</p><h1 class="h1">${d.name}</h1><p class="lead">${d.tagline}</p><a class="btn btn-lime lib-crystal" href="crystal.html?origin=${id}">See the crystal</a></div>
     <div class="pair"><img src="origins/${id}-f.jpg" alt=""><img src="origins/${id}-m.jpg" alt=""></div>
   </div></div>
   <div class="res-body">

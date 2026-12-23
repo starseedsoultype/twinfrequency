@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <!-- Google Analytics 4 (no cookies) -->
@@ -14,88 +13,10 @@
 <script src="/tiktok.js"></script>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Explore the StarSeedSoul Origin Crystal — a visual map of your soul frequency across all 24 Origins.">
-<title>Soul Crystal — StarSeedSoul</title>
-<style>
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  background:#04020a;
-  display:flex; flex-direction:column; align-items:center;
-  min-height:100vh; font-family:'Georgia',serif; padding:48px 20px 60px;
-  color:#f0eaff;
-}
-.header { text-align:center; margin-bottom:20px; }
-.eyebrow {
-  font-size:11px; letter-spacing:5px; text-transform:uppercase;
-  color:#7755aa; margin-bottom:16px; max-width:520px; width:100%;
-}
-.type-name { font-size:38px; font-weight:normal; color:#ffffff; letter-spacing:2px; margin-bottom:4px; }
-.type-sub { font-size:13px; letter-spacing:3px; text-transform:uppercase; color:#aa88cc; }
-
-.selector {
-display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
-margin-bottom:32px; max-width:600px; width:100%;
-}
-.type-btn {
-padding:6px 12px; border:1px solid #2a1540; background:transparent;
-color:#9977bb; cursor:pointer; font-family:Georgia,serif;
-font-size:11px; letter-spacing:0.5px; transition:all 0.2s; border-radius:2px;
-}
-.type-btn:hover { border-color:#7744aa; color:#ddbbff; }
-.type-btn.active { border-color:#aa66ee; background:#160830; color:#ffffff; }
-
-.stage { position:relative; width:480px; height:480px; max-width:100%; }
-canvas { width:100%; height:100%; }
-.caption { text-align:center; margin:20px 0 20px; max-width:520px; width:100%; }
-
-.desc-unlock-btn {
-display:block; margin-top:20px; padding:14px 24px; text-align:center;
-background:linear-gradient(135deg,#4a2a88,#6a3aaa);
-color:#fff; font-family:Georgia,serif; font-size:13px;
-letter-spacing:3px; text-transform:uppercase; text-decoration:none;
-border-radius:3px; transition:all 0.2s;
-}
-.desc-unlock-btn:hover { background:linear-gradient(135deg,#5a3a98,#7a4abb); }
-
-.description-wrap {
-max-width:520px; width:100%;
-border:1px solid #1e1030; background:#07040e;
-border-radius:4px; padding:32px 28px; margin-bottom:40px;
-}
-.desc-section { margin-bottom:28px; padding-bottom:28px; border-bottom:1px solid #1e1030; }
-.desc-section:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
-.desc-text { font-size:17px; color:#e8e0f8; line-height:1.9; }
-.desc-text.blurred {
-filter:blur(5px); user-select:none; -webkit-user-select:none;
-pointer-events:none; color:#c0b8d8;
-}
-
-.btn-row { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; max-width:520px; width:100%; }
-.btn-gold {
-flex:1; min-width:180px; padding:16px 20px; text-align:center;
-background:transparent; border:1px solid #aa8822; color:#d4a843;
-font-family:Georgia,serif; font-size:13px; letter-spacing:2px; text-transform:uppercase;
-text-decoration:none; border-radius:3px; transition:all 0.2s;
-}
-.btn-gold:hover { background:rgba(212,168,67,0.08); border-color:#d4a843; }
-.btn-purple {
-flex:1; min-width:180px; padding:16px 20px; text-align:center;
-background:linear-gradient(135deg,#4a2a88,#6a3aaa);
-border:none; color:#fff; font-family:Georgia,serif;
-font-size:13px; letter-spacing:2px; text-transform:uppercase;
-text-decoration:none; border-radius:3px; transition:all 0.2s;
-}
-.btn-purple:hover { background:linear-gradient(135deg,#5a3a98,#7a4abb); }
-
-@media(max-width:520px) {
-.stage { width:340px; height:340px; }
-.type-name { font-size:30px; }
-.desc-text { font-size:17px; }
-.description-wrap { padding:26px 20px; }
-}
-</style>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="description" content="Explore the StarSeedSoul Origin Crystal, a visual map of your soul frequency across all 24 Origins.">
+<title>Soul Crystal · TwinF</title>
+<link rel="stylesheet" href="tf.css?v=6">
 
 <!-- TwinFunnel Tracking (Google Analytics events) -->
 <script src="funnel-tracking.js"></script>
@@ -104,84 +25,59 @@ text-decoration:none; border-radius:3px; transition:all 0.2s;
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body>
+<body class="app">
 
-<div class="header">
-  <div class="eyebrow">StarSeedSoul · Origin System</div>
-</div>
+<header class="scan-head"><div class="wrap">
+  <a class="wordmark" href="feed.html"><b>TwinF</b> <span>by StarSeedSoul</span></a>
+  <button class="back" id="back-btn" onclick="goBack()">‹ Back</button>
+</div></header>
 
-<div class="selector" id="typeSelector"></div>
-
-<div class="stage">
-  <canvas id="crystalCanvas" width="480" height="480"></canvas>
-</div>
-
-<div class="caption">
-  <div class="type-name" id="typeName">Andromedan</div>
-  <div class="type-sub">Soul Origin Crystal</div>
-</div>
-
-<div class="eyebrow" id="readingEyebrow">Soul Reading · Andromedan</div>
-
-<div class="description-wrap">
-  <div class="desc-section">
-    <div class="desc-text" id="desc1text"></div>
+<main class="lib">
+  <section class="dark crys-top"><div class="crys-in">
+    <canvas id="crystalCanvas" width="960" height="960" aria-hidden="true"></canvas>
+    <div class="crys-text">
+      <div class="crys-faces"><img id="faceF" alt="" width="104" height="104"><img id="faceM" alt="" width="104" height="104"></div>
+      <h1 class="h1" id="typeName" aria-live="polite">Andromedan</h1>
+      <p class="lead">Soul Origin Crystal</p>
+      <div class="crys-pick">
+        <button class="crys-step" onclick="show(current-1)" aria-label="Previous Origin">‹</button>
+        <select class="field" id="type" aria-label="Choose an Origin" onchange="show(+this.value)"></select>
+        <button class="crys-step" onclick="show(current+1)" aria-label="Next Origin">›</button>
+      </div>
+      <p class="bond-err" id="crys-err" role="alert" hidden>The crystal did not load. Please try again</p>
+    </div>
+  </div></section>
+  <div class="crys-body" id="reading" hidden>
+    <h2>Soul Reading</h2>
+    <section class="crys-card first"><p id="desc1"></p></section>
+    <section class="crys-card"><p id="desc2"></p></section>
+    <section class="crys-card crys-lock"><div class="bond-lock"><p id="desc3" aria-hidden="true"></p><p id="desc4" aria-hidden="true"></p><a class="btn btn-lime" id="unlock" href="#">Unlock full reading</a></div></section>
+    <div class="crys-end"><a class="btn btn-line" href="quiz.html">Find your Origin</a><a id="more" href="library.html"></a></div>
   </div>
-  <div class="desc-section">
-    <div class="desc-text" id="desc2text"></div>
-  </div>
-  <div class="desc-section">
-    <div class="desc-text blurred" id="desc3text"></div>
-  </div>
-  <div class="desc-section">
-    <div class="desc-text blurred" id="desc4text"></div>
-    <a href="quiz.html" id="unlockBtn" class="desc-unlock-btn">✦ &nbsp; Unlock Full Reading &nbsp; ✦</a>
-  </div>
-</div>
+</main>
 
-<div class="btn-row">
-  <a href="index.html" class="btn-gold">← StarSeedSoul System</a>
-  <a href="quiz.html" class="btn-purple">Find Your Origin</a>
-</div>
+<nav class="bottom-nav" aria-label="App">
+  <a class="nav-tab" href="feed.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" fill="none"/>
+    </svg><span>Explore</span></a>
+  <a class="nav-tab" href="chats.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Circle</span></a>
+  <a class="nav-tab active" href="library.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Library</span></a>
+  <a class="nav-tab" href="profile.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Profile</span></a>
+</nav>
 
 <script>
-const TYPES = [
-  {name:"Siriusian"},
-  {name:"Pleiadian"},
-  {name:"Lemurian"},
-  {name:"Cassiopeian"},
-  {name:"Procyonian"},
-  {name:"Lyran"},
-  {name:"Arcturian"},
-  {name:"Orion"},
-  {name:"Vegan"},
-  {name:"Zeta Reticulan"},
-  {name:"Epsilon Eridan"},
-  {name:"Atlantean"},
-  {name:"Andromedan"},
-  {name:"Polarisian"},
-  {name:"Nibiruan"},
-  {name:"Egyptian"},
-  {name:"Titanian"},
-  {name:"Blue Avian"},
-  {name:"Tau Cetian"},
-  {name:"Aldebaran"},
-  {name:"Centaurian"},
-  {name:"Herculean"},
-  {name:"Anunnaki"},
-  {name:"Hyperborean"},
-];
+const $ = id => document.getElementById(id)
+const slug = name => name.toLowerCase().replace(/ /g, '-')
 
-const FC = {
-  up:{r:255,g:185,b:0,   hex:"#ffb900",element:"Fire"},
-  down:{r:220,g:40, b:40,  hex:"#dc2828",element:"Earth"},
-  right:{r:40, g:190,b:80,  hex:"#28be50",element:"Water"},
-  left:{r:60, g:130,b:255, hex:"#3c82ff",element:"Air"},
-};
-
-const AXIS={up:-Math.PI/2, down:Math.PI/2, right:0, left:Math.PI};
-const RADII=[0,155,108,66,32];
-const WEIGHTS=[0,0.60,0.25,0.12,0.03];
+const TYPES = [{ name: "Siriusian" }, { name: "Pleiadian" }, { name: "Lemurian" }, { name: "Cassiopeian" }, { name: "Procyonian" }, { name: "Lyran" }, { name: "Arcturian" }, { name: "Orion" }, { name: "Vegan" }, { name: "Zeta Reticulan" }, { name: "Epsilon Eridan" }, { name: "Atlantean" }, { name: "Andromedan" }, { name: "Polarisian" }, { name: "Nibiruan" }, { name: "Egyptian" }, { name: "Titanian" }, { name: "Blue Avian" }, { name: "Tau Cetian" }, { name: "Aldebaran" }, { name: "Centaurian" }, { name: "Herculean" }, { name: "Anunnaki" }, { name: "Hyperborean" }]
 
 const GUMROAD_LINKS = {
   "Siriusian":       "https://starseedsoul.gumroad.com/l/soul-20",
@@ -210,7 +106,16 @@ const GUMROAD_LINKS = {
   "Hyperborean":     "https://starseedsoul.gumroad.com/l/soul-12",
 };
 
-let current=12;
+const FC = {
+  up:{r:255,g:185,b:0,   hex:"#ffb900",element:"Fire"},
+  down:{r:220,g:40, b:40,  hex:"#dc2828",element:"Earth"},
+  right:{r:40, g:190,b:80,  hex:"#28be50",element:"Water"},
+  left:{r:60, g:130,b:255, hex:"#3c82ff",element:"Air"},
+};
+
+const AXIS={up:-Math.PI/2, down:Math.PI/2, right:0, left:Math.PI};
+const RADII=[0,155,108,66,32];
+const WEIGHTS=[0,0.60,0.25,0.12,0.03];
 
 // The shape and the texts come from the server; the page only draws them.
 const VIEW_URL='https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/origin-view';
@@ -226,14 +131,11 @@ function blend(ch){
   return{r:Math.round(r),g:Math.round(g),b:Math.round(b)};
 }
 
-let drawSeq=0;
-async function draw(idx){
-  const seq=++drawSeq;
-  const view=await loadView(TYPES[idx].name).catch(()=>null);
-  if(!view||seq!==drawSeq)return;
+function draw(view){
   const canvas=document.getElementById('crystalCanvas');
   const ctx=canvas.getContext('2d');
-  const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2;
+  const S=2,W=canvas.width/S,H=canvas.height/S,cx=W/2,cy=H/2;
+  ctx.setTransform(S,0,0,S,0,0);   // drawn at 2x, so it stays sharp
   ctx.clearRect(0,0,W,H);
 
   const ch={};
@@ -245,6 +147,10 @@ async function draw(idx){
   for(const[f,c]of Object.entries(ch)){
     tips[f]={x:cx+Math.cos(AXIS[f])*RADII[c],y:cy+Math.sin(AXIS[f])*RADII[c]};
   }
+
+  // each crystal sits in the middle of the canvas, all at the same scale
+  const Z=1.12,mx=(tips.left.x+tips.right.x)/2,my=(tips.up.y+tips.down.y)/2;
+  ctx.setTransform(S*Z,0,0,S*Z,S*(cx-mx*Z),S*(cy-my*Z));
 
   // bg glow
   const bg=ctx.createRadialGradient(cx,cy,0,cx,cy,200);
@@ -313,16 +219,17 @@ async function draw(idx){
   // labels — element names, italic, same size for all
   for(const[f,c]of Object.entries(ch)){
     const t=tips[f],fc=FC[f],angle=AXIS[f];
-    const off=[0,40,30,24,18][c];
+    const side=f==='left'||f==='right';
+    const off=(side?[0,22,18,15,12]:[0,34,28,24,20])[c];
     const lx=t.x+Math.cos(angle)*off;
     const ly=t.y+Math.sin(angle)*off;
     ctx.save();
-    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.textAlign=side?(f==='left'?'right':'left'):'center';ctx.textBaseline='middle';
     ctx.shadowColor='rgba(0,0,0,0.95)';
     ctx.shadowBlur=10;
-    ctx.font='italic 22px Georgia';
+    ctx.font='22px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
     ctx.fillStyle='#ffffff';
-    ctx.globalAlpha=[0,1,.85,.68,.48][c];
+    ctx.globalAlpha=[0,1,.92,.84,.76][c];
     ctx.fillText(fc.element,lx,ly);
     ctx.restore();
   }
@@ -333,44 +240,52 @@ async function draw(idx){
   star.addColorStop(.4,`rgba(${bl.r+80},${bl.g+80},${bl.b+80},.5)`);
   star.addColorStop(1,'rgba(4,2,10,0)');
   ctx.fillStyle=star;ctx.beginPath();ctx.arc(cx,cy,15,0,Math.PI*2);ctx.fill();
-
-  // update header
-  const typeName = TYPES[idx].name;
-  document.getElementById('typeName').textContent = typeName;
-  document.getElementById('readingEyebrow').textContent = `Soul Reading · ${typeName}`;
-  document.title = `${typeName} Soul Crystal — StarSeedSoul`;
-
-  // update unlock button link
-  const unlockBtn = document.getElementById('unlockBtn');
-  const gumroadUrl = GUMROAD_LINKS[typeName];
-  if (gumroadUrl && gumroadUrl.includes('REPLACE')) {
-    unlockBtn.href = 'quiz.html';
-  } else {
-    unlockBtn.href = gumroadUrl;
-  }
-
-  // update descriptions
-  [0,1,2,3].forEach(i=>{
-    document.getElementById(`desc${i+1}text`).textContent=view.texts[i];
-  });
 }
 
-// build selector
-const sel=document.getElementById('typeSelector');
-TYPES.forEach((t,i)=>{
-  const btn=document.createElement('button');
-  btn.className='type-btn'+(i===current?' active':'');
-  btn.textContent=t.name;
-  btn.onclick=()=>{
-    document.querySelectorAll('.type-btn').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    current=i;draw(i);
-  };
-  sel.appendChild(btn);
-});
+// ── Page ────────────────────────────────────────────────────
+const clean = text => String(text || '').replace(/\s*[—–]\s*/g, ', ')
+const views = {}      // readings already opened in this visit
+let current = 12      // Andromedan to begin with
+let seq = 0
 
-draw(current);
+async function show(idx) {
+  current = (idx + TYPES.length) % TYPES.length
+  const mine = ++seq
+  const name = TYPES[current].name
+  $('type').value = current
+  $('typeName').textContent = name
+  $('faceF').src = `origins/${slug(name)}-f.jpg`
+  $('faceM').src = `origins/${slug(name)}-m.jpg`
+  document.title = `${name} Soul Crystal · TwinF`
+  window.history.replaceState(null, '', '?origin=' + slug(name))
+  $('crys-err').hidden = true
+  $('crystalCanvas').classList.add('wait')
+
+  const view = views[name] || await loadView(name).catch(() => null)
+  if (view) views[name] = view
+  if (mine !== seq) return                       // another Origin was chosen meanwhile
+  $('crystalCanvas').classList.remove('wait')
+  $('reading').hidden = !view
+  $('crys-err').hidden = !!view
+  if (!view) {
+    $('crystalCanvas').getContext('2d').clearRect(0, 0, 1e4, 1e4)
+    return
+  }
+  draw(view)
+  view.texts.forEach((text, i) => { $('desc' + (i + 1)).textContent = clean(text) })
+  $('unlock').href = GUMROAD_LINKS[name]
+  $('more').href = 'library.html?origin=' + slug(name)
+  $('more').textContent = 'More about ' + name
+}
+
+function goBack() {
+  if (document.referrer.startsWith(location.origin + '/') && window.history.length > 1) window.history.back()
+  else location.href = 'library.html'
+}
+
+TYPES.forEach((t, i) => $('type').add(new Option(t.name, i)))
+const asked = TYPES.findIndex(t => slug(t.name) === new URLSearchParams(location.search).get('origin'))
+show(asked < 0 ? current : asked)
 </script>
-
 </body>
 </html>
