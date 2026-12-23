@@ -506,3 +506,53 @@ a.lib-story{grid-column:1/-1;display:flex;align-items:center;justify-content:spa
   a.lib-story{display:block;padding:20px 18px}
   .lib-story i{display:block;margin-top:10px}
 }
+
+/* Soul bond calculator (23.12.2026) */
+.bond-pick{padding:clamp(18px,3.4vh,36px) 24px;text-align:center}
+.bond-pick .h1{font-size:clamp(32px,min(3.6vw,7vh),46px)}
+.bond-pick .lead{margin:6px auto clamp(14px,3vh,26px);font-size:19px}
+.bond-row{display:flex;justify-content:center;align-items:center;gap:clamp(20px,4vw,48px)}
+.bond-side{width:260px}
+.bond-side img{width:clamp(110px,24vh,170px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid #fff;margin:0 auto 14px}
+.bond-side label{display:block;font-size:16px;color:var(--ice);margin-bottom:6px}
+.bond-side .field{margin:0}
+.bond-go{margin-top:clamp(16px,3.4vh,28px);height:58px;min-width:280px}
+.bond-err{color:#FFD7D7;font-size:17px;margin-top:12px}
+.bond-body{width:100%;max-width:1120px;margin:0 auto;padding:20px 24px 28px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:16px}
+.bond-body[hidden],.bond-err[hidden]{display:none}
+.bond-shape{border-radius:14px;padding:18px 24px 22px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.bond-shape canvas{display:block;width:100%;max-width:320px;height:auto;margin:-8px auto -14px}
+.bond-tension{display:flex;justify-content:space-between;font-size:17px;margin:14px 0 8px}
+.bond-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.bond-bar i{display:block;height:100%;width:0;border-radius:99px;transition:width .8s ease}
+.bond-read{background:#fff;border-radius:14px;border-top:6px solid var(--lime);padding:22px 26px 26px}
+.bond-names{font-size:17px;color:var(--muted)}
+.bond-read h2{display:flex;align-items:center;gap:12px;font-size:clamp(30px,3.4vw,42px);font-weight:400;line-height:1.2;color:var(--blue);outline:none}
+.bond-read h2 .conn-dot{width:18px;height:18px}
+.bond-tag{font-size:19px;font-weight:500;line-height:1.4;margin:6px 0 12px}
+.bond-read p{font-size:18px;line-height:1.5}
+.bond-lock{position:relative;margin-top:12px}
+.bond-lock p{filter:blur(6px);user-select:none;-webkit-user-select:none;pointer-events:none;min-height:110px}
+.bond-lock .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.bond-cells{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bond-cell{background:#fff;border-radius:14px;padding:18px 20px}
+.bond-cell h3{font-size:21px;font-weight:500;line-height:1.3;color:var(--blue)}
+.bond-cell b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;margin:2px 0 8px}
+.bond-cell b .conn-dot{width:12px;height:12px}
+.bond-cell p{font-size:16px;line-height:1.45}
+.bond-more{grid-column:1/-1;text-align:center;font-weight:500;padding:8px}
+@media (max-width:760px){
+  .bond-pick{padding:18px 12px 22px}
+  .bond-row{gap:12px;align-items:flex-start}
+  .bond-side{flex:1;width:auto;min-width:0}
+  .bond-side img{width:104px}
+  .bond-side .field{font-size:16px;padding:0 30px 0 12px;background-position:right 10px center}
+  .bond-go{width:100%}
+  .bond-body{grid-template-columns:minmax(0,1fr);padding:12px 12px 20px;gap:12px}
+  .bond-read{order:-1;padding:18px}
+  .bond-shape{padding:16px 18px 20px}
+  .bond-shape canvas{max-width:280px}
+  .bond-cells{grid-template-columns:1fr 1fr;gap:10px}
+  .bond-cell{padding:14px}
+  .bond-lock .btn{padding:16px 20px}
+}

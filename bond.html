@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <!-- Google Analytics 4 (no cookies) -->
@@ -14,154 +13,10 @@
 <script src="/tiktok.js"></script>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="description" content="Discover the frequency between two StarSeedSoul Origins. Explore your bond pattern and understand the dynamic behind your connection.">
-<title>Soul Bond Calculator — StarSeedSoul</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-  background: #07050f;
-  color: #e0d8f0;
-  font-family: 'Georgia', serif;
-  min-height: 100vh;
-  padding: 30px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* ── HEADER ── */
-.eyebrow { font-size: 10px; letter-spacing: 5px; color: #7766aa; text-transform: uppercase; text-align: center; margin-bottom: 6px; }
-h1 { font-size: 24px; color: #f0eaff; letter-spacing: 2px; text-align: center; font-weight: normal; margin-bottom: 4px; }
-.subtitle { font-size: 10px; letter-spacing: 3px; color: #9988bb; text-transform: uppercase; text-align: center; margin-bottom: 32px; }
-
-/* ── SELECTORS ── */
-.selectors {
-display: flex; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; justify-content: center;
-}
-.selector-block { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.selector-label { font-size: 10px; letter-spacing: 3px; color: #aa99cc; text-transform: uppercase; font-weight: bold; }
-select {
-background: #130d22; border: 1px solid #553377; color: #eeddff;
-font-family: Georgia, serif; font-size: 13px; padding: 10px 16px;
-cursor: pointer; outline: none; border-radius: 2px; min-width: 180px;
-appearance: none; text-align: center;
-}
-select:focus { border-color: #9966cc; }
-.vs { font-size: 22px; color: #775599; align-self: flex-end; padding-bottom: 12px; }
-
-.calc-btn {
-padding: 12px 40px; border: 1px solid #8855cc; background: #1a0a2a;
-color: #eeddff; font-family: Georgia, serif; font-size: 12px; letter-spacing: 3px;
-text-transform: uppercase; cursor: pointer; transition: all 0.2s; border-radius: 2px;
-margin-bottom: 40px;
-}
-.calc-btn:hover { background: #2a1040; border-color: #bb88ff; }
-
-/* ── RESULT AREA ── */
-#result { width: 100%; max-width: 860px; display: none; flex-direction: column; align-items: center; }
-
-/* Bond type banner */
-.bond-banner {
-width: 100%; text-align: center; padding: 20px;
-border-top: 1px solid #331144; border-bottom: 1px solid #331144;
-margin-bottom: 32px;
-}
-.bond-symbol { font-size: 36px; margin-bottom: 8px; }
-.bond-name { font-size: 22px; letter-spacing: 3px; margin-bottom: 6px; font-weight: bold; }
-.bond-tension { font-size: 11px; color: #bb99dd; letter-spacing: 3px; text-transform: uppercase; }
-
-/* ── MERGED CRYSTAL ── */
-.merged-wrap {
-display: flex; flex-direction: column; align-items: center;
-gap: 12px; margin-bottom: 32px; width: 100%;
-}
-.merged-labels {
-display: flex; justify-content: space-between; width: 100%; max-width: 420px;
-padding: 0 8px;
-}
-.merged-label { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-.crystal-name { font-size: 11px; letter-spacing: 2px; color: #ddccff; text-transform: uppercase; font-weight: bold; }
-.crystal-tagline { font-size: 9px; color: #9988aa; text-align: center; max-width: 140px; line-height: 1.5; }
-
-/* ── FUNCTION GRID ── */
-.func-grid {
-width: 100%; display: grid; grid-template-columns: repeat(2, 1fr);
-gap: 10px; margin-bottom: 32px;
-}
-@media (min-width: 600px) {
-.func-grid { grid-template-columns: repeat(4, 1fr); }
-}
-.func-cell {
-background: #0e0820; border: 1px solid #221133; padding: 14px 10px;
-border-radius: 3px; text-align: center;
-}
-.func-cell .func-sym { font-size: 16px; margin-bottom: 4px; }
-.func-cell .func-name { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; color: #ccbbee; }
-.func-cell .pair-quality { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; font-weight: bold; }
-.func-cell .pair-desc { font-size: 8px; color: #9988aa; line-height: 1.5; }
-
-/* quality colors — all high contrast */
-.q-ideal     { color: #44ff88 !important; border-color: #114422 !important; background: #040e08 !important; }
-.q-harmonic  { color: #44ccff !important; border-color: #082233 !important; background: #030c14 !important; }
-.q-tandem    { color: #cc88ff !important; border-color: #331155 !important; background: #090414 !important; }
-.q-mirror    { color: #cccccc !important; border-color: #222222 !important; background: #0a0a0a !important; }
-.q-mismatch  { color: #ffbb44 !important; border-color: #442200 !important; background: #100800 !important; }
-.q-trap      { color: #ff8844 !important; border-color: #441100 !important; background: #100400 !important; }
-.q-conflict  { color: #ff4444 !important; border-color: #550000 !important; background: #120000 !important; }
-
-/* ── BOND DESCRIPTION ── */
-.bond-desc {
-width: 100%; background: #0e0820; border: 1px solid #221133;
-padding: 24px; border-radius: 3px; margin-bottom: 32px;
-}
-.bond-desc h3 { font-size: 10px; letter-spacing: 3px; color: #aa99cc; text-transform: uppercase; margin-bottom: 14px; }
-.bond-desc p { font-size: 13px; color: #ccbbdd; line-height: 1.8; margin-bottom: 12px; }
-.bond-desc p.blurred {
-filter: blur(5px); user-select: none; -webkit-user-select: none;
-pointer-events: none; color: #c0b8d8;
-}
-.bond-unlock {
-display: block; margin-top: 16px; padding: 13px 24px; text-align: center;
-background: linear-gradient(135deg,#4a2a88,#6a3aaa);
-color: #fff; font-family: Georgia,serif; font-size: 12px;
-letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
-border-radius: 3px; transition: all 0.2s;
-}
-.bond-unlock:hover { background: linear-gradient(135deg,#5a3a98,#7a4abb); }
-
-/* ── TENSION BAR ── */
-.tension-wrap { width: 100%; margin-bottom: 32px; }
-.tension-label { font-size: 10px; letter-spacing: 3px; color: #aa99cc; text-transform: uppercase; margin-bottom: 8px; text-align: center; }
-.tension-bar-bg { width: 100%; height: 6px; background: #130d22; border-radius: 3px; overflow: hidden; border: 1px solid #221133; }
-.tension-bar-fill { height: 100%; border-radius: 3px; transition: width 0.8s ease; }
-.tension-pct { font-size: 11px; color: #aa99cc; text-align: center; margin-top: 6px; }
-
-/* ── FOOTER ── */
-.result-footer { font-size: 9px; color: #443355; letter-spacing: 3px; text-transform: uppercase; margin-top: 8px; }
-
-/* ── NAV BUTTONS ── */
-.nav-row { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; width:100%; max-width:520px; margin-top:32px; }
-.btn-gold {
-flex:1; min-width:180px; padding:14px 20px; text-align:center;
-background:transparent; border:1px solid #aa8822; color:#d4a843;
-font-family:Georgia,serif; font-size:12px; letter-spacing:2px; text-transform:uppercase;
-text-decoration:none; border-radius:3px; transition:all 0.2s;
-}
-.btn-gold:hover { background:rgba(212,168,67,0.08); border-color:#d4a843; }
-
-@media(max-width:520px) {
-h1 { font-size:22px; }
-.bond-desc p { font-size:15px; }
-.func-cell .pair-desc { font-size:11px; }
-.func-cell .pair-quality { font-size:11px; }
-.func-cell .func-name { font-size:12px; }
-select { font-size:14px; min-width:150px; }
-.crystal-tagline { font-size:12px; }
-.crystal-name { font-size:12px; }
-}
-</style>
-
+<title>Soul Bond Calculator · TwinF</title>
+<link rel="stylesheet" href="tf.css?v=5">
 
 <!-- TwinFunnel Tracking (Google Analytics events) -->
 <script src="funnel-tracking.js"></script>
@@ -170,99 +25,80 @@ select { font-size:14px; min-width:150px; }
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
-<body>
+<body class="app">
 
-<div class="eyebrow">StarSeedSoul · Origin System</div>
-<h1>Soul Bond Calculator</h1>
-<div class="subtitle">Select two soul origins · Reveal the bond</div>
+<header class="scan-head"><div class="wrap">
+  <a class="wordmark" href="feed.html"><b>TwinF</b> <span>by StarSeedSoul</span></a>
+  <button class="back" id="back-btn" onclick="goBack()">‹ Back</button>
+</div></header>
 
-<div class="selectors">
-  <div class="selector-block">
-    <div class="selector-label">First Soul</div>
-    <select id="type1"></select>
-  </div>
-  <div class="vs">✦</div>
-  <div class="selector-block">
-    <div class="selector-label">Second Soul</div>
-    <select id="type2"></select>
-  </div>
-</div>
-
-<button class="calc-btn" onclick="calculate()">Reveal Bond</button>
-
-<div id="result">
-  <div class="bond-banner">
-    <div class="bond-symbol" id="bondSymbol"></div>
-    <div class="bond-name" id="bondName"></div>
-    <div class="bond-tension" id="bondTension"></div>
-  </div>
-
-  <div class="tension-wrap">
-    <div class="tension-label">Bond Tension</div>
-    <div class="tension-bar-bg">
-      <div class="tension-bar-fill" id="tensionFill"></div>
+<main class="lib">
+  <section class="dark bond-pick">
+    <h1 class="h1">Soul Bond Calculator</h1>
+    <p class="lead">Select two soul origins. Reveal the bond.</p>
+    <div class="bond-row">
+      <div class="bond-side"><img id="face1" alt="" width="170" height="170"><label for="type1">First soul</label><select class="field" id="type1" onchange="choose(1)"></select></div>
+      <div class="bond-side"><img id="face2" alt="" width="170" height="170"><label for="type2">Second soul</label><select class="field" id="type2" onchange="choose(2)"></select></div>
     </div>
-    <div class="tension-pct" id="tensionPct"></div>
+    <button class="btn btn-lime bond-go" id="go" onclick="calculate()">Reveal bond</button>
+    <p class="bond-err" id="bond-err" role="alert" hidden>The bond did not load. Please try again</p>
+  </section>
+  <div class="bond-body" id="result" hidden>
+    <section class="dark bond-shape">
+      <canvas id="mergedCrystal" width="760" height="760" aria-hidden="true"></canvas>
+      <div class="bond-tension"><span>Bond tension</span><span id="tensionPct"></span></div>
+      <div class="bond-bar"><i id="tensionFill"></i></div>
+    </section>
+    <section class="bond-read">
+      <p class="bond-names" id="bondNames"></p>
+      <h2><span class="conn-dot" id="bondDot"></span><span id="bondName" tabindex="-1"></span></h2>
+      <p class="bond-tag" id="bondTag"></p>
+      <p id="bondWhy"></p>
+      <div class="bond-lock"><p id="bondHow" aria-hidden="true"></p><a class="btn btn-lime" id="bondUnlock" href="#">Unlock full reading</a></div>
+    </section>
+    <div class="bond-cells" id="cells"></div>
+    <a class="bond-more" id="bondMore" href="library.html"></a>
   </div>
+</main>
 
-  <div class="merged-wrap">
-    <canvas id="mergedCrystal" width="420" height="240"></canvas>
-    <div class="merged-labels">
-      <div class="merged-label">
-        <div class="crystal-name" id="cname1"></div>
-        <div class="crystal-tagline" id="ctagline1"></div>
-      </div>
-      <div class="merged-label">
-        <div class="crystal-name" id="cname2"></div>
-        <div class="crystal-tagline" id="ctagline2"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="func-grid" id="funcGrid"></div>
-
-  <div class="bond-desc">
-    <h3>Your Bond Reading</h3>
-    <p id="bondWhy"></p>
-    <p id="bondHow" class="blurred"></p>
-    <a id="bondUnlock" href="https://starseedsoul.gumroad.com/?section=EQ01D5whAcB-aZ97zp8rmg==#EQ01D5whAcB-aZ97zp8rmg==" class="bond-unlock">✦ &nbsp; Unlock Full Reading &nbsp; ✦</a>
-  </div>
-
-  <div class="result-footer">StarSeedSoul · Soul Bond Matrix</div>
-
-  <div class="nav-row">
-    <a href="index.html" class="btn-gold">← StarSeedSoul System</a>
-  </div>
-</div>
+<nav class="bottom-nav" aria-label="App">
+  <a class="nav-tab" href="feed.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" stroke-width="1.7" fill="none"/>
+    </svg><span>Explore</span></a>
+  <a class="nav-tab" href="chats.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Circle</span></a>
+  <a class="nav-tab active" href="library.html" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Library</span></a>
+  <a class="nav-tab" href="profile.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg><span>Profile</span></a>
+</nav>
 
 <script>
-// ── DATA ─────────────────────────────────────────────────────────────────────
-const TYPES = [
-  { name:"Siriusian" },
-  { name:"Pleiadian" },
-  { name:"Lemurian" },
-  { name:"Cassiopeian" },
-  { name:"Procyonian" },
-  { name:"Lyran" },
-  { name:"Arcturian" },
-  { name:"Orion" },
-  { name:"Vegan" },
-  { name:"Zeta Reticulan" },
-  { name:"Epsilon Eridan" },
-  { name:"Atlantean" },
-  { name:"Andromedan" },
-  { name:"Polarisian" },
-  { name:"Nibiruan" },
-  { name:"Egyptian" },
-  { name:"Titanian" },
-  { name:"Blue Avian" },
-  { name:"Tau Cetian" },
-  { name:"Aldebaran" },
-  { name:"Centaurian" },
-  { name:"Herculean" },
-  { name:"Anunnaki" },
-  { name:"Hyperborean" },
-];
+const $ = id => document.getElementById(id)
+const slug = name => name.toLowerCase().replace(/ /g, '-')
+
+const TYPES = [{ name: "Siriusian" }, { name: "Pleiadian" }, { name: "Lemurian" }, { name: "Cassiopeian" }, { name: "Procyonian" }, { name: "Lyran" }, { name: "Arcturian" }, { name: "Orion" }, { name: "Vegan" }, { name: "Zeta Reticulan" }, { name: "Epsilon Eridan" }, { name: "Atlantean" }, { name: "Andromedan" }, { name: "Polarisian" }, { name: "Nibiruan" }, { name: "Egyptian" }, { name: "Titanian" }, { name: "Blue Avian" }, { name: "Tau Cetian" }, { name: "Aldebaran" }, { name: "Centaurian" }, { name: "Herculean" }, { name: "Anunnaki" }, { name: "Hyperborean" }]
+
+// The same names, colours and lines as in the library
+const CONNECTIONS = {
+  'Frequency Twins': { color: '#AFFC41', tagline: 'Two people who complete each other in both directions.' },
+  'Twin Stars': { color: '#7FE0C8', tagline: 'Two people who share a core and feed each other\'s tender places.' },
+  'Cosmic Flow': { color: '#5DB4E8', tagline: 'A calm give and take between two people.' },
+  'Mirror Portals': { color: '#9AA5F5', tagline: 'Two people who see themselves in each other, with a slight shift.' },
+  'Celestial Mentor': { color: '#FFD166', tagline: 'One sets the direction, the other carries it forward.' },
+  'Karmic Bonds': { color: '#FF9F7A', tagline: 'A bright spark between two people who both hold the verdict.' },
+  'Shadow Contracts': { color: '#7C8FB5', tagline: 'A soft beginning between two people who both wait for the other to lead.' },
+  'Black Holes': { color: '#4A6FA8', tagline: 'A strong pull between two people who hold opposite verdicts.' },
+  'Star Alchemy': { color: '#3D8BE0', tagline: 'Two different rhythms that need constant translation.' },
+  'Eternal Reflection': { color: '#9DD3F5', tagline: 'Two people of the same Origin.' },
+}
+
+const QUALITY = { ideal: '#AFFC41', harmonic: '#7FE0C8', tandem: '#5DB4E8', mirror: '#9DD3F5', drift: '#A9B8C9', mismatch: '#A9B8C9', trap: '#FFD166', conflict: '#FF9F7A' }
 
 const AXIS_COLORS = {
   up:{ r:255,g:200,b:20,  hex:"#ffc814" },
@@ -279,7 +115,7 @@ const CH_WEIGHT = [0,0.60,0.25,0.12,0.03];
 // The reading of a pair and both crystal shapes come from the server; the page only shows them.
 const VIEW_URL = 'https://pewgupxikbswhaqxjrwk.supabase.co/functions/v1/origin-view';
 async function loadBond(a, b) {
-  const r = await fetch(VIEW_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ bond:[a, b], set:'tf' }) });
+  const r = await fetch(VIEW_URL, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ bond:[a, b], set:'ss' }) });
   if (!r.ok) throw new Error('bond failed');
   return r.json();
 }
@@ -296,15 +132,14 @@ function blendColors(axes) {
 
 // ── DRAW MERGED CRYSTALS ──────────────────────────────────────────────────────
 
-function drawMergedCrystals(t1, t2, bondName) {
+function drawMergedCrystals(t1, t2) {
   const canvas = document.getElementById('mergedCrystal');
   const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
+  const S = 4, W = canvas.width / S, H = canvas.height / S;   // drawn at 4x, so it stays sharp
+  ctx.setTransform(S,0,0,S,0,0);
   const cx = W/2, cy = H/2;
 
   ctx.clearRect(0,0,W,H);
-  ctx.fillStyle = '#07050f';
-  ctx.fillRect(0,0,W,H);
 
   const blend1 = blendColors(t1.axes);
   const blend2 = blendColors(t2.axes);
@@ -425,388 +260,386 @@ function drawCrystalOnContextRotated(ctx, type, cx, cy, scale, globalAlpha, rota
   ctx.restore();
 }
 
-// ── CALCULATE ─────────────────────────────────────────────────────────────────
-let calcSeq = 0;
+// ── Choice ──────────────────────────────────────────────────
+function showFace(n) {
+  $('face' + n).src = `origins/${slug(TYPES[$('type' + n).value].name)}-${n === 1 ? 'f' : 'm'}.jpg`
+}
+
+function choose(n) {
+  showFace(n)
+  calcSeq++                     // an answer still on its way belongs to the old pair
+  $('go').disabled = false
+  $('result').hidden = true
+  $('bond-err').hidden = true
+}
+
+// ── Result ──────────────────────────────────────────────────
+const clean = text => String(text || '').replace(/\s*[—–]\s*/g, ', ')
+let calcSeq = 0
+
 async function calculate() {
-  const i1 = parseInt(document.getElementById('type1').value);
-  const i2 = parseInt(document.getElementById('type2').value);
-  const t1 = TYPES[i1], t2 = TYPES[i2];
-  const seq = ++calcSeq;
-  const v = await loadBond(t1.name, t2.name).catch(() => null);
-  if (!v || seq !== calcSeq) return;
+  const pair = [+$('type1').value, +$('type2').value]
+  const [t1, t2] = pair.map(i => TYPES[i])
+  const seq = ++calcSeq
+  $('go').disabled = true
+  $('bond-err').hidden = true
+  const v = await loadBond(t1.name, t2.name).catch(() => null)
+  if (seq !== calcSeq) return
+  $('go').disabled = false
+  if (!v) { $('result').hidden = true; $('bond-err').hidden = false; return }
 
-  // Bond banner
-  document.getElementById('bondSymbol').textContent = v.sym;
-  document.getElementById('bondName').textContent = v.verdict;
-  document.getElementById('bondName').style.color = v.color;
-  document.getElementById('bondTension').textContent = `Tension: ${v.tension}%`;
+  const conn = CONNECTIONS[v.verdict] || { color: '#5DB4E8', tagline: '' }
+  $('bondNames').textContent = `${t1.name} and ${t2.name}`
+  $('bondDot').style.background = conn.color
+  $('bondName').textContent = v.verdict
+  $('bondTag').textContent = conn.tagline
+  $('bondWhy').textContent = clean(v.why)
+  $('bondHow').textContent = clean(v.how)
 
-  // Tension bar
-  const fill = document.getElementById('tensionFill');
-  const pct = v.tension;
-  const barColor = pct <= 25 ? '#44cc88' : pct <= 50 ? '#ccaa44' : pct <= 75 ? '#ff8844' : '#ff4444';
-  fill.style.width = pct + '%';
-  fill.style.background = `linear-gradient(90deg, ${barColor}88, ${barColor})`;
-  document.getElementById('tensionPct').textContent = `${pct}% tension`;
+  $('tensionPct').textContent = v.tension + '%'
+  $('tensionFill').style.background = v.tension <= 25 ? '#7FE0C8' : v.tension <= 50 ? '#AFFC41' : v.tension <= 75 ? '#FFD166' : '#FF9F7A'
+  drawMergedCrystals({ axes: v.axes[0] }, { axes: v.axes[1] })
 
-  // Merged crystal
-  drawMergedCrystals({ axes: v.axes[0] }, { axes: v.axes[1] }, v.verdict);
-  document.getElementById('cname1').textContent = t1.name;
-  document.getElementById('cname2').textContent = t2.name;
-  document.getElementById('ctagline1').textContent = 'Soul Origin';
-  document.getElementById('ctagline2').textContent = 'Soul Origin';
-
-  // Element grid
-  const grid = document.getElementById('funcGrid');
-  grid.innerHTML = '';
+  $('cells').innerHTML = ''
   for (const c of v.cells) {
-    const fc = AXIS_COLORS[c.axis];
-    const cell = document.createElement('div');
-    cell.className = `func-cell ${c.css}`;
-    cell.style.borderColor = `rgba(${fc.r},${fc.g},${fc.b},0.2)`;
-    cell.innerHTML = `
-      <div class="func-sym">${c.sym}</div>
-      <div class="func-name" style="color:${fc.hex}">${c.element}</div>
-      <div class="pair-quality ${c.css}">${c.label}</div>
-      <div class="pair-desc">${c.desc}</div>
-    `;
-    grid.appendChild(cell);
+    const cell = document.createElement('div')
+    cell.className = 'bond-cell'
+    cell.innerHTML = '<h3></h3><b><span class="conn-dot"></span><span></span></b><p></p>'
+    cell.querySelector('h3').textContent = c.element
+    cell.querySelector('.conn-dot').style.background = QUALITY[c.css.replace('q-', '')] || '#A9B8C9'
+    cell.querySelector('b span+span').textContent = c.label.replace(/[^A-Za-z ]/g, '').trim()
+    cell.querySelector('p').textContent = clean(c.desc)
+    $('cells').appendChild(cell)
   }
 
-  // Bond description
-  document.getElementById('bondWhy').textContent = v.why;
-  document.getElementById('bondHow').textContent = v.how;
+  // Full reading: one product per pair; the general shop if a pair has no product yet
+  const pairKey = pair.sort((x, y) => x - y).map(i => TYPES[i].name.toLowerCase().replace(/ /g, '_')).join('__')
+  $('bondUnlock').href = PAIR_LINKS[pairKey] ? PAIR_BASE + PAIR_LINKS[pairKey] : SHOP
+  $('bondMore').hidden = !conn.tagline
+  $('bondMore').href = 'library.html?connection=' + slug(v.verdict)
+  $('bondMore').textContent = `More about ${v.verdict}`
 
-  // Full reading: one product per pair. Falls back to the general shop if a pair has no product yet.
-  const pairKey = [i1, i2].sort((x, y) => x - y).map(i => TYPES[i].name.toLowerCase().replace(/ /g, '_')).join('__')
-  document.getElementById('bondUnlock').href = PAIR_LINKS[pairKey] ? PAIR_BASE + PAIR_LINKS[pairKey] : document.getElementById('bondUnlock').href
-
-  // Show result
-  const resultEl = document.getElementById('result');
-  resultEl.style.display = 'flex';
-  resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('result').hidden = false
+  $('tensionFill').style.width = '0'
+  requestAnimationFrame(() => { $('tensionFill').style.width = v.tension + '%' })
+  $('result').scrollIntoView({ behavior: 'smooth', block: 'start' })
+  $('bondName').focus({ preventScroll: true })
 }
 
-// ── POPULATE SELECTS ──────────────────────────────────────────────────────────
-function populateSelects() {
-  ['type1','type2'].forEach((id, idx) => {
-    const sel = document.getElementById(id);
-    TYPES.forEach((t, i) => {
-      const opt = document.createElement('option');
-      opt.value = i;
-      opt.textContent = t.name + ' Souls';
-      if (i === (idx === 0 ? 12 : 0)) opt.selected = true; // default: Andromedan + Siriusian
-      sel.appendChild(opt);
-    });
-  });
+function goBack() {
+  if (document.referrer.startsWith(location.origin + '/') && window.history.length > 1) window.history.back()
+  else location.href = 'library.html'
 }
 
-  const PAIR_BASE = 'https://starseedsoul.gumroad.com/l/'
-  const PAIR_LINKS = {
-    siriusian__siriusian:'sirs',
-    siriusian__pleiadian:'simple',
-    siriusian__lemurian:'sirlem',
-    siriusian__cassiopeian:'sircas',
-    siriusian__procyonian:'cvymc',
-    siriusian__lyran:'sirlyr',
-    siriusian__arcturian:'nnwsl',
-    siriusian__orion:'sorority',
-    siriusian__vegan:'serve',
-    siriusian__zeta_reticulan:'yejje',
-    siriusian__epsilon_eridan:'sirens',
-    siriusian__atlantean:'siratl',
-    siriusian__andromedan:'strand',
-    siriusian__polarisian:'sirpol',
-    siriusian__nibiruan:'siring',
-    siriusian__egyptian:'sirupy',
-    siriusian__titanian:'sirtit',
-    siriusian__blue_avian:'sirblu',
-    siriusian__tau_cetian:'sorta',
-    siriusian__aldebaran:'sired',
-    siriusian__centaurian:'sircen',
-    siriusian__herculean:'sigher',
-    siriusian__anunnaki:'siranu',
-    siriusian__hyperborean:'sirhyper',
-    pleiadian__pleiadian:'pleple',
-    pleiadian__lemurian:'plelm',
-    pleiadian__cassiopeian:'plecas',
-    pleiadian__procyonian:'plepro',
-    pleiadian__lyran:'plelyr',
-    pleiadian__arcturian:'plearc',
-    pleiadian__orion:'pleori',
-    pleiadian__vegan:'pleveg',
-    pleiadian__zeta_reticulan:'plezet',
-    pleiadian__epsilon_eridan:'pleeps',
-    pleiadian__atlantean:'pleatl',
-    pleiadian__andromedan:'pleand',
-    pleiadian__polarisian:'plepol',
-    pleiadian__nibiruan:'plenib',
-    pleiadian__egyptian:'pair-pleiadian-egyptian',
-    pleiadian__titanian:'pair-pleiadian-titanian',
-    pleiadian__blue_avian:'pair-pleiadian-blue-avian',
-    pleiadian__tau_cetian:'pair-pleiadian-tau-cetian',
-    pleiadian__aldebaran:'pair-pleiadian-aldebaran',
-    pleiadian__centaurian:'pair-pleiadian-centaurian',
-    pleiadian__herculean:'pair-pleiadian-herculean',
-    pleiadian__anunnaki:'pair-pleiadian-anunnaki',
-    pleiadian__hyperborean:'pair-pleiadian-hyperborean',
-    lemurian__lemurian:'pair-lemurian-lemurian',
-    lemurian__cassiopeian:'pair-lemurian-cassiopeian',
-    lemurian__procyonian:'pair-lemurian-procyonian',
-    lemurian__lyran:'pair-lemurian-lyran',
-    lemurian__arcturian:'pair-lemurian-arcturian',
-    lemurian__orion:'pair-lemurian-orion',
-    lemurian__vegan:'pair-lemurian-vegan',
-    lemurian__zeta_reticulan:'pair-lemurian-zeta-reticulan',
-    lemurian__epsilon_eridan:'pair-lemurian-epsilon-eridan',
-    lemurian__atlantean:'pair-lemurian-atlantean',
-    lemurian__andromedan:'pair-lemurian-andromedan',
-    lemurian__polarisian:'pair-lemurian-polarisian',
-    lemurian__nibiruan:'pair-lemurian-nibiruan',
-    lemurian__egyptian:'pair-lemurian-egyptian',
-    lemurian__titanian:'pair-lemurian-titanian',
-    lemurian__blue_avian:'pair-lemurian-blue-avian',
-    lemurian__tau_cetian:'pair-lemurian-tau-cetian',
-    lemurian__aldebaran:'pair-lemurian-aldebaran',
-    lemurian__centaurian:'pair-lemurian-centaurian',
-    lemurian__herculean:'pair-lemurian-herculean',
-    lemurian__anunnaki:'pair-lemurian-anunnaki',
-    lemurian__hyperborean:'pair-lemurian-hyperborean',
-    cassiopeian__cassiopeian:'pair-cassiopeian-cassiopeian',
-    cassiopeian__procyonian:'pair-cassiopeian-procyonian',
-    cassiopeian__lyran:'pair-cassiopeian-lyran',
-    cassiopeian__arcturian:'pair-cassiopeian-arcturian',
-    cassiopeian__orion:'pair-cassiopeian-orion',
-    cassiopeian__vegan:'pair-cassiopeian-vegan',
-    cassiopeian__zeta_reticulan:'pair-cassiopeian-zeta-reticulan',
-    cassiopeian__epsilon_eridan:'pair-cassiopeian-epsilon-eridan',
-    cassiopeian__atlantean:'pair-cassiopeian-atlantean',
-    cassiopeian__andromedan:'pair-cassiopeian-andromedan',
-    cassiopeian__polarisian:'pair-cassiopeian-polarisian',
-    cassiopeian__nibiruan:'pair-cassiopeian-nibiruan',
-    cassiopeian__egyptian:'pair-cassiopeian-egyptian',
-    cassiopeian__titanian:'pair-cassiopeian-titanian',
-    cassiopeian__blue_avian:'pair-cassiopeian-blue-avian',
-    cassiopeian__tau_cetian:'pair-cassiopeian-tau-cetian',
-    cassiopeian__aldebaran:'pair-cassiopeian-aldebaran',
-    cassiopeian__centaurian:'pair-cassiopeian-centaurian',
-    cassiopeian__herculean:'pair-cassiopeian-herculean',
-    cassiopeian__anunnaki:'pair-cassiopeian-anunnaki',
-    cassiopeian__hyperborean:'pair-cassiopeian-hyperborean',
-    procyonian__procyonian:'pair-procyonian-procyonian',
-    procyonian__lyran:'pair-procyonian-lyran',
-    procyonian__arcturian:'pair-procyonian-arcturian',
-    procyonian__orion:'pair-procyonian-orion',
-    procyonian__vegan:'pair-procyonian-vegan',
-    procyonian__zeta_reticulan:'pair-procyonian-zeta-reticulan',
-    procyonian__epsilon_eridan:'pair-procyonian-epsilon-eridan',
-    procyonian__atlantean:'pair-procyonian-atlantean',
-    procyonian__andromedan:'pair-procyonian-andromedan',
-    procyonian__polarisian:'pair-procyonian-polarisian',
-    procyonian__nibiruan:'pair-procyonian-nibiruan',
-    procyonian__egyptian:'pair-procyonian-egyptian',
-    procyonian__titanian:'pair-procyonian-titanian',
-    procyonian__blue_avian:'pair-procyonian-blue-avian',
-    procyonian__tau_cetian:'pair-procyonian-tau-cetian',
-    procyonian__aldebaran:'pair-procyonian-aldebaran',
-    procyonian__centaurian:'pair-procyonian-centaurian',
-    procyonian__herculean:'pair-procyonian-herculean',
-    procyonian__anunnaki:'pair-procyonian-anunnaki',
-    procyonian__hyperborean:'pair-procyonian-hyperborean',
-    lyran__lyran:'pair-lyran-lyran',
-    lyran__arcturian:'pair-lyran-arcturian',
-    lyran__orion:'pair-lyran-orion',
-    lyran__vegan:'pair-lyran-vegan',
-    lyran__zeta_reticulan:'pair-lyran-zeta-reticulan',
-    lyran__epsilon_eridan:'pair-lyran-epsilon-eridan',
-    lyran__atlantean:'pair-lyran-atlantean',
-    lyran__andromedan:'pair-lyran-andromedan',
-    lyran__polarisian:'pair-lyran-polarisian',
-    lyran__nibiruan:'pair-lyran-nibiruan',
-    lyran__egyptian:'pair-lyran-egyptian',
-    lyran__titanian:'pair-lyran-titanian',
-    lyran__blue_avian:'pair-lyran-blue-avian',
-    lyran__tau_cetian:'pair-lyran-tau-cetian',
-    lyran__aldebaran:'pair-lyran-aldebaran',
-    lyran__centaurian:'pair-lyran-centaurian',
-    lyran__herculean:'pair-lyran-herculean',
-    lyran__anunnaki:'pair-lyran-anunnaki',
-    lyran__hyperborean:'pair-lyran-hyperborean',
-    arcturian__arcturian:'pair-arcturian-arcturian',
-    arcturian__orion:'pair-arcturian-orion',
-    arcturian__vegan:'pair-arcturian-vegan',
-    arcturian__zeta_reticulan:'pair-arcturian-zeta-reticulan',
-    arcturian__epsilon_eridan:'pair-arcturian-epsilon-eridan',
-    arcturian__atlantean:'pair-arcturian-atlantean',
-    arcturian__andromedan:'pair-arcturian-andromedan',
-    arcturian__polarisian:'pair-arcturian-polarisian',
-    arcturian__nibiruan:'pair-arcturian-nibiruan',
-    arcturian__egyptian:'pair-arcturian-egyptian',
-    arcturian__titanian:'pair-arcturian-titanian',
-    arcturian__blue_avian:'pair-arcturian-blue-avian',
-    arcturian__tau_cetian:'pair-arcturian-tau-cetian',
-    arcturian__aldebaran:'pair-arcturian-aldebaran',
-    arcturian__centaurian:'pair-arcturian-centaurian',
-    arcturian__herculean:'pair-arcturian-herculean',
-    arcturian__anunnaki:'pair-arcturian-anunnaki',
-    arcturian__hyperborean:'pair-arcturian-hyperborean',
-    orion__orion:'pair-orion-orion',
-    orion__vegan:'pair-orion-vegan',
-    orion__zeta_reticulan:'pair-orion-zeta-reticulan',
-    orion__epsilon_eridan:'pair-orion-epsilon-eridan',
-    orion__atlantean:'pair-orion-atlantean',
-    orion__andromedan:'pair-orion-andromedan',
-    orion__polarisian:'pair-orion-polarisian',
-    orion__nibiruan:'pair-orion-nibiruan',
-    orion__egyptian:'pair-orion-egyptian',
-    orion__titanian:'pair-orion-titanian',
-    orion__blue_avian:'pair-orion-blue-avian',
-    orion__tau_cetian:'pair-orion-tau-cetian',
-    orion__aldebaran:'pair-orion-aldebaran',
-    orion__centaurian:'pair-orion-centaurian',
-    orion__herculean:'pair-orion-herculean',
-    orion__anunnaki:'pair-orion-anunnaki',
-    orion__hyperborean:'pair-orion-hyperborean',
-    vegan__vegan:'pair-vegan-vegan',
-    vegan__zeta_reticulan:'pair-vegan-zeta-reticulan',
-    vegan__epsilon_eridan:'pair-vegan-epsilon-eridan',
-    vegan__atlantean:'pair-vegan-atlantean',
-    vegan__andromedan:'pair-vegan-andromedan',
-    vegan__polarisian:'pair-vegan-polarisian',
-    vegan__nibiruan:'pair-vegan-nibiruan',
-    vegan__egyptian:'pair-vegan-egyptian',
-    vegan__titanian:'pair-vegan-titanian',
-    vegan__blue_avian:'pair-vegan-blue-avian',
-    vegan__tau_cetian:'pair-vegan-tau-cetian',
-    vegan__aldebaran:'pair-vegan-aldebaran',
-    vegan__centaurian:'pair-vegan-centaurian',
-    vegan__herculean:'pair-vegan-herculean',
-    vegan__anunnaki:'pair-vegan-anunnaki',
-    vegan__hyperborean:'pair-vegan-hyperborean',
-    zeta_reticulan__zeta_reticulan:'pair-zeta-reticulan-zeta-reticulan',
-    zeta_reticulan__epsilon_eridan:'pair-zeta-reticulan-epsilon-eridan',
-    zeta_reticulan__atlantean:'pair-zeta-reticulan-atlantean',
-    zeta_reticulan__andromedan:'pair-zeta-reticulan-andromedan',
-    zeta_reticulan__polarisian:'pair-zeta-reticulan-polarisian',
-    zeta_reticulan__nibiruan:'pair-zeta-reticulan-nibiruan',
-    zeta_reticulan__egyptian:'pair-zeta-reticulan-egyptian',
-    zeta_reticulan__titanian:'pair-zeta-reticulan-titanian',
-    zeta_reticulan__blue_avian:'pair-zeta-reticulan-blue-avian',
-    zeta_reticulan__tau_cetian:'pair-zeta-reticulan-tau-cetian',
-    zeta_reticulan__aldebaran:'pair-zeta-reticulan-aldebaran',
-    zeta_reticulan__centaurian:'pair-zeta-reticulan-centaurian',
-    zeta_reticulan__herculean:'pair-zeta-reticulan-herculean',
-    zeta_reticulan__anunnaki:'pair-zeta-reticulan-anunnaki',
-    zeta_reticulan__hyperborean:'pair-zeta-reticulan-hyperborean',
-    epsilon_eridan__epsilon_eridan:'pair-epsilon-eridan-epsilon-eridan',
-    epsilon_eridan__atlantean:'pair-epsilon-eridan-atlantean',
-    epsilon_eridan__andromedan:'pair-epsilon-eridan-andromedan',
-    epsilon_eridan__polarisian:'pair-epsilon-eridan-polarisian',
-    epsilon_eridan__nibiruan:'pair-epsilon-eridan-nibiruan',
-    epsilon_eridan__egyptian:'pair-epsilon-eridan-egyptian',
-    epsilon_eridan__titanian:'pair-epsilon-eridan-titanian',
-    epsilon_eridan__blue_avian:'pair-epsilon-eridan-blue-avian',
-    epsilon_eridan__tau_cetian:'pair-epsilon-eridan-tau-cetian',
-    epsilon_eridan__aldebaran:'pair-epsilon-eridan-aldebaran',
-    epsilon_eridan__centaurian:'pair-epsilon-eridan-centaurian',
-    epsilon_eridan__herculean:'pair-epsilon-eridan-herculean',
-    epsilon_eridan__anunnaki:'pair-epsilon-eridan-anunnaki',
-    epsilon_eridan__hyperborean:'pair-epsilon-eridan-hyperborean',
-    atlantean__atlantean:'pair-atlantean-atlantean',
-    atlantean__andromedan:'pair-atlantean-andromedan',
-    atlantean__polarisian:'pair-atlantean-polarisian',
-    atlantean__nibiruan:'pair-atlantean-nibiruan',
-    atlantean__egyptian:'pair-atlantean-egyptian',
-    atlantean__titanian:'pair-atlantean-titanian',
-    atlantean__blue_avian:'pair-atlantean-blue-avian',
-    atlantean__tau_cetian:'pair-atlantean-tau-cetian',
-    atlantean__aldebaran:'pair-atlantean-aldebaran',
-    atlantean__centaurian:'pair-atlantean-centaurian',
-    atlantean__herculean:'pair-atlantean-herculean',
-    atlantean__anunnaki:'pair-atlantean-anunnaki',
-    atlantean__hyperborean:'pair-atlantean-hyperborean',
-    andromedan__andromedan:'pair-andromedan-andromedan',
-    andromedan__polarisian:'pair-andromedan-polarisian',
-    andromedan__nibiruan:'pair-andromedan-nibiruan',
-    andromedan__egyptian:'pair-andromedan-egyptian',
-    andromedan__titanian:'pair-andromedan-titanian',
-    andromedan__blue_avian:'pair-andromedan-blue-avian',
-    andromedan__tau_cetian:'pair-andromedan-tau-cetian',
-    andromedan__aldebaran:'pair-andromedan-aldebaran',
-    andromedan__centaurian:'pair-andromedan-centaurian',
-    andromedan__herculean:'pair-andromedan-herculean',
-    andromedan__anunnaki:'pair-andromedan-anunnaki',
-    andromedan__hyperborean:'pair-andromedan-hyperborean',
-    polarisian__polarisian:'pair-polarisian-polarisian',
-    polarisian__nibiruan:'pair-polarisian-nibiruan',
-    polarisian__egyptian:'pair-polarisian-egyptian',
-    polarisian__titanian:'pair-polarisian-titanian',
-    polarisian__blue_avian:'pair-polarisian-blue-avian',
-    polarisian__tau_cetian:'pair-polarisian-tau-cetian',
-    polarisian__aldebaran:'pair-polarisian-aldebaran',
-    polarisian__centaurian:'pair-polarisian-centaurian',
-    polarisian__herculean:'pair-polarisian-herculean',
-    polarisian__anunnaki:'pair-polarisian-anunnaki',
-    polarisian__hyperborean:'pair-polarisian-hyperborean',
-    nibiruan__nibiruan:'pair-nibiruan-nibiruan',
-    nibiruan__egyptian:'pair-nibiruan-egyptian',
-    nibiruan__titanian:'pair-nibiruan-titanian',
-    nibiruan__blue_avian:'pair-nibiruan-blue-avian',
-    nibiruan__tau_cetian:'pair-nibiruan-tau-cetian',
-    nibiruan__aldebaran:'pair-nibiruan-aldebaran',
-    nibiruan__centaurian:'pair-nibiruan-centaurian',
-    nibiruan__herculean:'pair-nibiruan-herculean',
-    nibiruan__anunnaki:'pair-nibiruan-anunnaki',
-    nibiruan__hyperborean:'pair-nibiruan-hyperborean',
-    egyptian__egyptian:'pair-egyptian-egyptian',
-    egyptian__titanian:'pair-egyptian-titanian',
-    egyptian__blue_avian:'pair-egyptian-blue-avian',
-    egyptian__tau_cetian:'pair-egyptian-tau-cetian',
-    egyptian__aldebaran:'pair-egyptian-aldebaran',
-    egyptian__centaurian:'pair-egyptian-centaurian',
-    egyptian__herculean:'pair-egyptian-herculean',
-    egyptian__anunnaki:'pair-egyptian-anunnaki',
-    egyptian__hyperborean:'pair-egyptian-hyperborean',
-    titanian__titanian:'pair-titanian-titanian',
-    titanian__blue_avian:'pair-titanian-blue-avian',
-    titanian__tau_cetian:'pair-titanian-tau-cetian',
-    titanian__aldebaran:'pair-titanian-aldebaran',
-    titanian__centaurian:'pair-titanian-centaurian',
-    titanian__herculean:'pair-titanian-herculean',
-    titanian__anunnaki:'pair-titanian-anunnaki',
-    titanian__hyperborean:'pair-titanian-hyperborean',
-    blue_avian__blue_avian:'pair-blue-avian-blue-avian',
-    blue_avian__tau_cetian:'pair-blue-avian-tau-cetian',
-    blue_avian__aldebaran:'pair-blue-avian-aldebaran',
-    blue_avian__centaurian:'pair-blue-avian-centaurian',
-    blue_avian__herculean:'pair-blue-avian-herculean',
-    blue_avian__anunnaki:'pair-blue-avian-anunnaki',
-    blue_avian__hyperborean:'pair-blue-avian-hyperborean',
-    tau_cetian__tau_cetian:'pair-tau-cetian-tau-cetian',
-    tau_cetian__aldebaran:'pair-tau-cetian-aldebaran',
-    tau_cetian__centaurian:'pair-tau-cetian-centaurian',
-    tau_cetian__herculean:'pair-tau-cetian-herculean',
-    tau_cetian__anunnaki:'pair-tau-cetian-anunnaki',
-    tau_cetian__hyperborean:'pair-tau-cetian-hyperborean',
-    aldebaran__aldebaran:'pair-aldebaran-aldebaran',
-    aldebaran__centaurian:'pair-aldebaran-centaurian',
-    aldebaran__herculean:'pair-aldebaran-herculean',
-    aldebaran__anunnaki:'pair-aldebaran-anunnaki',
-    aldebaran__hyperborean:'pair-aldebaran-hyperborean',
-    centaurian__centaurian:'pair-centaurian-centaurian',
-    centaurian__herculean:'pair-centaurian-herculean',
-    centaurian__anunnaki:'pair-centaurian-anunnaki',
-    centaurian__hyperborean:'pair-centaurian-hyperborean',
-    herculean__herculean:'pair-herculean-herculean',
-    herculean__anunnaki:'pair-herculean-anunnaki',
-    herculean__hyperborean:'pair-herculean-hyperborean',
-    anunnaki__anunnaki:'pair-anunnaki-anunnaki',
-    anunnaki__hyperborean:'pair-anunnaki-hyperborean',
-    hyperborean__hyperborean:'pair-hyperborean-hyperborean'
-  }
+const PAIR_BASE = 'https://starseedsoul.gumroad.com/l/'
+const PAIR_LINKS = {
+  siriusian__siriusian:'sirs',
+  siriusian__pleiadian:'simple',
+  siriusian__lemurian:'sirlem',
+  siriusian__cassiopeian:'sircas',
+  siriusian__procyonian:'cvymc',
+  siriusian__lyran:'sirlyr',
+  siriusian__arcturian:'nnwsl',
+  siriusian__orion:'sorority',
+  siriusian__vegan:'serve',
+  siriusian__zeta_reticulan:'yejje',
+  siriusian__epsilon_eridan:'sirens',
+  siriusian__atlantean:'siratl',
+  siriusian__andromedan:'strand',
+  siriusian__polarisian:'sirpol',
+  siriusian__nibiruan:'siring',
+  siriusian__egyptian:'sirupy',
+  siriusian__titanian:'sirtit',
+  siriusian__blue_avian:'sirblu',
+  siriusian__tau_cetian:'sorta',
+  siriusian__aldebaran:'sired',
+  siriusian__centaurian:'sircen',
+  siriusian__herculean:'sigher',
+  siriusian__anunnaki:'siranu',
+  siriusian__hyperborean:'sirhyper',
+  pleiadian__pleiadian:'pleple',
+  pleiadian__lemurian:'plelm',
+  pleiadian__cassiopeian:'plecas',
+  pleiadian__procyonian:'plepro',
+  pleiadian__lyran:'plelyr',
+  pleiadian__arcturian:'plearc',
+  pleiadian__orion:'pleori',
+  pleiadian__vegan:'pleveg',
+  pleiadian__zeta_reticulan:'plezet',
+  pleiadian__epsilon_eridan:'pleeps',
+  pleiadian__atlantean:'pleatl',
+  pleiadian__andromedan:'pleand',
+  pleiadian__polarisian:'plepol',
+  pleiadian__nibiruan:'plenib',
+  pleiadian__egyptian:'pair-pleiadian-egyptian',
+  pleiadian__titanian:'pair-pleiadian-titanian',
+  pleiadian__blue_avian:'pair-pleiadian-blue-avian',
+  pleiadian__tau_cetian:'pair-pleiadian-tau-cetian',
+  pleiadian__aldebaran:'pair-pleiadian-aldebaran',
+  pleiadian__centaurian:'pair-pleiadian-centaurian',
+  pleiadian__herculean:'pair-pleiadian-herculean',
+  pleiadian__anunnaki:'pair-pleiadian-anunnaki',
+  pleiadian__hyperborean:'pair-pleiadian-hyperborean',
+  lemurian__lemurian:'pair-lemurian-lemurian',
+  lemurian__cassiopeian:'pair-lemurian-cassiopeian',
+  lemurian__procyonian:'pair-lemurian-procyonian',
+  lemurian__lyran:'pair-lemurian-lyran',
+  lemurian__arcturian:'pair-lemurian-arcturian',
+  lemurian__orion:'pair-lemurian-orion',
+  lemurian__vegan:'pair-lemurian-vegan',
+  lemurian__zeta_reticulan:'pair-lemurian-zeta-reticulan',
+  lemurian__epsilon_eridan:'pair-lemurian-epsilon-eridan',
+  lemurian__atlantean:'pair-lemurian-atlantean',
+  lemurian__andromedan:'pair-lemurian-andromedan',
+  lemurian__polarisian:'pair-lemurian-polarisian',
+  lemurian__nibiruan:'pair-lemurian-nibiruan',
+  lemurian__egyptian:'pair-lemurian-egyptian',
+  lemurian__titanian:'pair-lemurian-titanian',
+  lemurian__blue_avian:'pair-lemurian-blue-avian',
+  lemurian__tau_cetian:'pair-lemurian-tau-cetian',
+  lemurian__aldebaran:'pair-lemurian-aldebaran',
+  lemurian__centaurian:'pair-lemurian-centaurian',
+  lemurian__herculean:'pair-lemurian-herculean',
+  lemurian__anunnaki:'pair-lemurian-anunnaki',
+  lemurian__hyperborean:'pair-lemurian-hyperborean',
+  cassiopeian__cassiopeian:'pair-cassiopeian-cassiopeian',
+  cassiopeian__procyonian:'pair-cassiopeian-procyonian',
+  cassiopeian__lyran:'pair-cassiopeian-lyran',
+  cassiopeian__arcturian:'pair-cassiopeian-arcturian',
+  cassiopeian__orion:'pair-cassiopeian-orion',
+  cassiopeian__vegan:'pair-cassiopeian-vegan',
+  cassiopeian__zeta_reticulan:'pair-cassiopeian-zeta-reticulan',
+  cassiopeian__epsilon_eridan:'pair-cassiopeian-epsilon-eridan',
+  cassiopeian__atlantean:'pair-cassiopeian-atlantean',
+  cassiopeian__andromedan:'pair-cassiopeian-andromedan',
+  cassiopeian__polarisian:'pair-cassiopeian-polarisian',
+  cassiopeian__nibiruan:'pair-cassiopeian-nibiruan',
+  cassiopeian__egyptian:'pair-cassiopeian-egyptian',
+  cassiopeian__titanian:'pair-cassiopeian-titanian',
+  cassiopeian__blue_avian:'pair-cassiopeian-blue-avian',
+  cassiopeian__tau_cetian:'pair-cassiopeian-tau-cetian',
+  cassiopeian__aldebaran:'pair-cassiopeian-aldebaran',
+  cassiopeian__centaurian:'pair-cassiopeian-centaurian',
+  cassiopeian__herculean:'pair-cassiopeian-herculean',
+  cassiopeian__anunnaki:'pair-cassiopeian-anunnaki',
+  cassiopeian__hyperborean:'pair-cassiopeian-hyperborean',
+  procyonian__procyonian:'pair-procyonian-procyonian',
+  procyonian__lyran:'pair-procyonian-lyran',
+  procyonian__arcturian:'pair-procyonian-arcturian',
+  procyonian__orion:'pair-procyonian-orion',
+  procyonian__vegan:'pair-procyonian-vegan',
+  procyonian__zeta_reticulan:'pair-procyonian-zeta-reticulan',
+  procyonian__epsilon_eridan:'pair-procyonian-epsilon-eridan',
+  procyonian__atlantean:'pair-procyonian-atlantean',
+  procyonian__andromedan:'pair-procyonian-andromedan',
+  procyonian__polarisian:'pair-procyonian-polarisian',
+  procyonian__nibiruan:'pair-procyonian-nibiruan',
+  procyonian__egyptian:'pair-procyonian-egyptian',
+  procyonian__titanian:'pair-procyonian-titanian',
+  procyonian__blue_avian:'pair-procyonian-blue-avian',
+  procyonian__tau_cetian:'pair-procyonian-tau-cetian',
+  procyonian__aldebaran:'pair-procyonian-aldebaran',
+  procyonian__centaurian:'pair-procyonian-centaurian',
+  procyonian__herculean:'pair-procyonian-herculean',
+  procyonian__anunnaki:'pair-procyonian-anunnaki',
+  procyonian__hyperborean:'pair-procyonian-hyperborean',
+  lyran__lyran:'pair-lyran-lyran',
+  lyran__arcturian:'pair-lyran-arcturian',
+  lyran__orion:'pair-lyran-orion',
+  lyran__vegan:'pair-lyran-vegan',
+  lyran__zeta_reticulan:'pair-lyran-zeta-reticulan',
+  lyran__epsilon_eridan:'pair-lyran-epsilon-eridan',
+  lyran__atlantean:'pair-lyran-atlantean',
+  lyran__andromedan:'pair-lyran-andromedan',
+  lyran__polarisian:'pair-lyran-polarisian',
+  lyran__nibiruan:'pair-lyran-nibiruan',
+  lyran__egyptian:'pair-lyran-egyptian',
+  lyran__titanian:'pair-lyran-titanian',
+  lyran__blue_avian:'pair-lyran-blue-avian',
+  lyran__tau_cetian:'pair-lyran-tau-cetian',
+  lyran__aldebaran:'pair-lyran-aldebaran',
+  lyran__centaurian:'pair-lyran-centaurian',
+  lyran__herculean:'pair-lyran-herculean',
+  lyran__anunnaki:'pair-lyran-anunnaki',
+  lyran__hyperborean:'pair-lyran-hyperborean',
+  arcturian__arcturian:'pair-arcturian-arcturian',
+  arcturian__orion:'pair-arcturian-orion',
+  arcturian__vegan:'pair-arcturian-vegan',
+  arcturian__zeta_reticulan:'pair-arcturian-zeta-reticulan',
+  arcturian__epsilon_eridan:'pair-arcturian-epsilon-eridan',
+  arcturian__atlantean:'pair-arcturian-atlantean',
+  arcturian__andromedan:'pair-arcturian-andromedan',
+  arcturian__polarisian:'pair-arcturian-polarisian',
+  arcturian__nibiruan:'pair-arcturian-nibiruan',
+  arcturian__egyptian:'pair-arcturian-egyptian',
+  arcturian__titanian:'pair-arcturian-titanian',
+  arcturian__blue_avian:'pair-arcturian-blue-avian',
+  arcturian__tau_cetian:'pair-arcturian-tau-cetian',
+  arcturian__aldebaran:'pair-arcturian-aldebaran',
+  arcturian__centaurian:'pair-arcturian-centaurian',
+  arcturian__herculean:'pair-arcturian-herculean',
+  arcturian__anunnaki:'pair-arcturian-anunnaki',
+  arcturian__hyperborean:'pair-arcturian-hyperborean',
+  orion__orion:'pair-orion-orion',
+  orion__vegan:'pair-orion-vegan',
+  orion__zeta_reticulan:'pair-orion-zeta-reticulan',
+  orion__epsilon_eridan:'pair-orion-epsilon-eridan',
+  orion__atlantean:'pair-orion-atlantean',
+  orion__andromedan:'pair-orion-andromedan',
+  orion__polarisian:'pair-orion-polarisian',
+  orion__nibiruan:'pair-orion-nibiruan',
+  orion__egyptian:'pair-orion-egyptian',
+  orion__titanian:'pair-orion-titanian',
+  orion__blue_avian:'pair-orion-blue-avian',
+  orion__tau_cetian:'pair-orion-tau-cetian',
+  orion__aldebaran:'pair-orion-aldebaran',
+  orion__centaurian:'pair-orion-centaurian',
+  orion__herculean:'pair-orion-herculean',
+  orion__anunnaki:'pair-orion-anunnaki',
+  orion__hyperborean:'pair-orion-hyperborean',
+  vegan__vegan:'pair-vegan-vegan',
+  vegan__zeta_reticulan:'pair-vegan-zeta-reticulan',
+  vegan__epsilon_eridan:'pair-vegan-epsilon-eridan',
+  vegan__atlantean:'pair-vegan-atlantean',
+  vegan__andromedan:'pair-vegan-andromedan',
+  vegan__polarisian:'pair-vegan-polarisian',
+  vegan__nibiruan:'pair-vegan-nibiruan',
+  vegan__egyptian:'pair-vegan-egyptian',
+  vegan__titanian:'pair-vegan-titanian',
+  vegan__blue_avian:'pair-vegan-blue-avian',
+  vegan__tau_cetian:'pair-vegan-tau-cetian',
+  vegan__aldebaran:'pair-vegan-aldebaran',
+  vegan__centaurian:'pair-vegan-centaurian',
+  vegan__herculean:'pair-vegan-herculean',
+  vegan__anunnaki:'pair-vegan-anunnaki',
+  vegan__hyperborean:'pair-vegan-hyperborean',
+  zeta_reticulan__zeta_reticulan:'pair-zeta-reticulan-zeta-reticulan',
+  zeta_reticulan__epsilon_eridan:'pair-zeta-reticulan-epsilon-eridan',
+  zeta_reticulan__atlantean:'pair-zeta-reticulan-atlantean',
+  zeta_reticulan__andromedan:'pair-zeta-reticulan-andromedan',
+  zeta_reticulan__polarisian:'pair-zeta-reticulan-polarisian',
+  zeta_reticulan__nibiruan:'pair-zeta-reticulan-nibiruan',
+  zeta_reticulan__egyptian:'pair-zeta-reticulan-egyptian',
+  zeta_reticulan__titanian:'pair-zeta-reticulan-titanian',
+  zeta_reticulan__blue_avian:'pair-zeta-reticulan-blue-avian',
+  zeta_reticulan__tau_cetian:'pair-zeta-reticulan-tau-cetian',
+  zeta_reticulan__aldebaran:'pair-zeta-reticulan-aldebaran',
+  zeta_reticulan__centaurian:'pair-zeta-reticulan-centaurian',
+  zeta_reticulan__herculean:'pair-zeta-reticulan-herculean',
+  zeta_reticulan__anunnaki:'pair-zeta-reticulan-anunnaki',
+  zeta_reticulan__hyperborean:'pair-zeta-reticulan-hyperborean',
+  epsilon_eridan__epsilon_eridan:'pair-epsilon-eridan-epsilon-eridan',
+  epsilon_eridan__atlantean:'pair-epsilon-eridan-atlantean',
+  epsilon_eridan__andromedan:'pair-epsilon-eridan-andromedan',
+  epsilon_eridan__polarisian:'pair-epsilon-eridan-polarisian',
+  epsilon_eridan__nibiruan:'pair-epsilon-eridan-nibiruan',
+  epsilon_eridan__egyptian:'pair-epsilon-eridan-egyptian',
+  epsilon_eridan__titanian:'pair-epsilon-eridan-titanian',
+  epsilon_eridan__blue_avian:'pair-epsilon-eridan-blue-avian',
+  epsilon_eridan__tau_cetian:'pair-epsilon-eridan-tau-cetian',
+  epsilon_eridan__aldebaran:'pair-epsilon-eridan-aldebaran',
+  epsilon_eridan__centaurian:'pair-epsilon-eridan-centaurian',
+  epsilon_eridan__herculean:'pair-epsilon-eridan-herculean',
+  epsilon_eridan__anunnaki:'pair-epsilon-eridan-anunnaki',
+  epsilon_eridan__hyperborean:'pair-epsilon-eridan-hyperborean',
+  atlantean__atlantean:'pair-atlantean-atlantean',
+  atlantean__andromedan:'pair-atlantean-andromedan',
+  atlantean__polarisian:'pair-atlantean-polarisian',
+  atlantean__nibiruan:'pair-atlantean-nibiruan',
+  atlantean__egyptian:'pair-atlantean-egyptian',
+  atlantean__titanian:'pair-atlantean-titanian',
+  atlantean__blue_avian:'pair-atlantean-blue-avian',
+  atlantean__tau_cetian:'pair-atlantean-tau-cetian',
+  atlantean__aldebaran:'pair-atlantean-aldebaran',
+  atlantean__centaurian:'pair-atlantean-centaurian',
+  atlantean__herculean:'pair-atlantean-herculean',
+  atlantean__anunnaki:'pair-atlantean-anunnaki',
+  atlantean__hyperborean:'pair-atlantean-hyperborean',
+  andromedan__andromedan:'pair-andromedan-andromedan',
+  andromedan__polarisian:'pair-andromedan-polarisian',
+  andromedan__nibiruan:'pair-andromedan-nibiruan',
+  andromedan__egyptian:'pair-andromedan-egyptian',
+  andromedan__titanian:'pair-andromedan-titanian',
+  andromedan__blue_avian:'pair-andromedan-blue-avian',
+  andromedan__tau_cetian:'pair-andromedan-tau-cetian',
+  andromedan__aldebaran:'pair-andromedan-aldebaran',
+  andromedan__centaurian:'pair-andromedan-centaurian',
+  andromedan__herculean:'pair-andromedan-herculean',
+  andromedan__anunnaki:'pair-andromedan-anunnaki',
+  andromedan__hyperborean:'pair-andromedan-hyperborean',
+  polarisian__polarisian:'pair-polarisian-polarisian',
+  polarisian__nibiruan:'pair-polarisian-nibiruan',
+  polarisian__egyptian:'pair-polarisian-egyptian',
+  polarisian__titanian:'pair-polarisian-titanian',
+  polarisian__blue_avian:'pair-polarisian-blue-avian',
+  polarisian__tau_cetian:'pair-polarisian-tau-cetian',
+  polarisian__aldebaran:'pair-polarisian-aldebaran',
+  polarisian__centaurian:'pair-polarisian-centaurian',
+  polarisian__herculean:'pair-polarisian-herculean',
+  polarisian__anunnaki:'pair-polarisian-anunnaki',
+  polarisian__hyperborean:'pair-polarisian-hyperborean',
+  nibiruan__nibiruan:'pair-nibiruan-nibiruan',
+  nibiruan__egyptian:'pair-nibiruan-egyptian',
+  nibiruan__titanian:'pair-nibiruan-titanian',
+  nibiruan__blue_avian:'pair-nibiruan-blue-avian',
+  nibiruan__tau_cetian:'pair-nibiruan-tau-cetian',
+  nibiruan__aldebaran:'pair-nibiruan-aldebaran',
+  nibiruan__centaurian:'pair-nibiruan-centaurian',
+  nibiruan__herculean:'pair-nibiruan-herculean',
+  nibiruan__anunnaki:'pair-nibiruan-anunnaki',
+  nibiruan__hyperborean:'pair-nibiruan-hyperborean',
+  egyptian__egyptian:'pair-egyptian-egyptian',
+  egyptian__titanian:'pair-egyptian-titanian',
+  egyptian__blue_avian:'pair-egyptian-blue-avian',
+  egyptian__tau_cetian:'pair-egyptian-tau-cetian',
+  egyptian__aldebaran:'pair-egyptian-aldebaran',
+  egyptian__centaurian:'pair-egyptian-centaurian',
+  egyptian__herculean:'pair-egyptian-herculean',
+  egyptian__anunnaki:'pair-egyptian-anunnaki',
+  egyptian__hyperborean:'pair-egyptian-hyperborean',
+  titanian__titanian:'pair-titanian-titanian',
+  titanian__blue_avian:'pair-titanian-blue-avian',
+  titanian__tau_cetian:'pair-titanian-tau-cetian',
+  titanian__aldebaran:'pair-titanian-aldebaran',
+  titanian__centaurian:'pair-titanian-centaurian',
+  titanian__herculean:'pair-titanian-herculean',
+  titanian__anunnaki:'pair-titanian-anunnaki',
+  titanian__hyperborean:'pair-titanian-hyperborean',
+  blue_avian__blue_avian:'pair-blue-avian-blue-avian',
+  blue_avian__tau_cetian:'pair-blue-avian-tau-cetian',
+  blue_avian__aldebaran:'pair-blue-avian-aldebaran',
+  blue_avian__centaurian:'pair-blue-avian-centaurian',
+  blue_avian__herculean:'pair-blue-avian-herculean',
+  blue_avian__anunnaki:'pair-blue-avian-anunnaki',
+  blue_avian__hyperborean:'pair-blue-avian-hyperborean',
+  tau_cetian__tau_cetian:'pair-tau-cetian-tau-cetian',
+  tau_cetian__aldebaran:'pair-tau-cetian-aldebaran',
+  tau_cetian__centaurian:'pair-tau-cetian-centaurian',
+  tau_cetian__herculean:'pair-tau-cetian-herculean',
+  tau_cetian__anunnaki:'pair-tau-cetian-anunnaki',
+  tau_cetian__hyperborean:'pair-tau-cetian-hyperborean',
+  aldebaran__aldebaran:'pair-aldebaran-aldebaran',
+  aldebaran__centaurian:'pair-aldebaran-centaurian',
+  aldebaran__herculean:'pair-aldebaran-herculean',
+  aldebaran__anunnaki:'pair-aldebaran-anunnaki',
+  aldebaran__hyperborean:'pair-aldebaran-hyperborean',
+  centaurian__centaurian:'pair-centaurian-centaurian',
+  centaurian__herculean:'pair-centaurian-herculean',
+  centaurian__anunnaki:'pair-centaurian-anunnaki',
+  centaurian__hyperborean:'pair-centaurian-hyperborean',
+  herculean__herculean:'pair-herculean-herculean',
+  herculean__anunnaki:'pair-herculean-anunnaki',
+  herculean__hyperborean:'pair-herculean-hyperborean',
+  anunnaki__anunnaki:'pair-anunnaki-anunnaki',
+  anunnaki__hyperborean:'pair-anunnaki-hyperborean',
+  hyperborean__hyperborean:'pair-hyperborean-hyperborean'
+}
+const SHOP = 'https://starseedsoul.gumroad.com/?section=EQ01D5whAcB-aZ97zp8rmg==#EQ01D5whAcB-aZ97zp8rmg=='
 
-populateSelects();
+for (const [n, start] of [[1, 12], [2, 0]]) {   // Andromedan and Siriusian to begin with
+  TYPES.forEach((t, i) => $('type' + n).add(new Option(t.name, i, i === start, i === start)))
+  showFace(n)
+}
 </script>
-
 </body>
 </html>
