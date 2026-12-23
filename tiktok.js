@@ -93,15 +93,17 @@
   function showBanner() {
     var css = document.createElement('style');
     css.textContent =
-      '#ss-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;max-width:560px;margin:0 auto;' +
-      'background:#111;border:1px solid rgba(201,169,110,0.3);color:#C9C1B8;padding:18px 20px;' +
-      'font:300 13px/1.6 Inter,-apple-system,Helvetica,Arial,sans-serif;box-shadow:0 8px 32px rgba(0,0,0,0.5)}' +
-      '#ss-consent a{color:#C9A96E}' +
+      '#ss-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;box-sizing:border-box;max-width:560px;margin:0 auto;' +
+      'background:#fff;border-top:6px solid #AFFC41;border-radius:14px;color:#1B2B40;padding:16px 22px 20px;text-align:left;' +
+      'font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:0 12px 40px rgba(14,42,77,0.35)}' +
+      'body:has(.bottom-nav) #ss-consent{bottom:76px}' +
+      '#ss-consent a{color:#1F5FAE;text-decoration:underline}' +
       '#ss-consent .ss-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}' +
-      '#ss-consent button{flex:1;min-width:120px;padding:11px 16px;cursor:pointer;background:transparent;' +
-      'font:300 11px Inter,-apple-system,Helvetica,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;' +
-      'border:1px solid rgba(201,169,110,0.35);color:#C9A96E}' +
-      '#ss-consent button.ss-no{border-color:rgba(255,255,255,0.12);color:#7A7672}';
+      '#ss-consent button{flex:1;min-width:120px;min-height:46px;padding:10px 16px;cursor:pointer;border-radius:8px;' +
+      'font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;' +
+      'border:2px solid #AFFC41;background:#AFFC41;color:#24400A}' +
+      '#ss-consent button.ss-no{border-color:#1F5FAE;background:#fff;color:#1F5FAE}' +
+      '#ss-consent button:focus-visible{outline:3px solid #5DB4E8;outline-offset:2px}';
     document.head.appendChild(css);
 
     var b = document.createElement('div');
