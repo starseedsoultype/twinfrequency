@@ -385,7 +385,6 @@ function getConnectionType(origin1, origin2) {
   let flameAnimFrame = null
   let currentMatchType = null
   let currentMatchedUserId = null
-  let feedPage = 0
   let feedHasMore = false
   let feedLoading = false
 
@@ -430,7 +429,6 @@ function getConnectionType(origin1, origin2) {
         const feedData = await feedResp.json()
         profiles = feedData.profiles || []
         feedHasMore = feedData.has_more || false
-        feedPage = feedData.page || 0
         feedLoaded = true
       }
     } catch (e) { console.warn('Edge Function unavailable, falling back', e) }
@@ -634,27 +632,28 @@ function getConnectionType(origin1, origin2) {
     if (feedLoading || !feedHasMore) return
     feedLoading = true
     try {
-      const nextPage = feedPage + 1
       const { data: { session } } = await sb.auth.getSession()
-      const resp = await fetch(`${SUPABASE_URL}/functions/v1/get-feed?page=${nextPage}`, {
-        headers: { 'Authorization': `Bearer ${session.access_token}`, 'Content-Type': 'application/json' }
-      })
-      if (resp.ok) {
+      // The server already leaves out everyone liked or passed, so the next people are
+      // at the start of the list again. Go further only if a whole page was already shown.
+      const shown = new Set(profiles.map(p => p.id))
+      let newProfiles = []
+      for (let page = 0, more = true; more && !newProfiles.length; page++) {
+        const resp = await fetch(`${SUPABASE_URL}/functions/v1/get-feed?page=${page}`, {
+          headers: { 'Authorization': `Bearer ${session.access_token}`, 'Content-Type': 'application/json' }
+        })
+        if (!resp.ok) break
         const data = await resp.json()
-        const newProfiles = data.profiles || []
-        if (newProfiles.length > 0) {
-          const prevLen = profiles.length
-          profiles = [...profiles, ...newProfiles]
-          feedHasMore = data.has_more || false
-          feedPage = nextPage
-          // Add new cards to stack
-          const stack = document.getElementById('card-stack')
-          newProfiles.forEach((profile, i) => stack.appendChild(buildCard(profile, prevLen + i)))
-          showCard(currentIndex)
-        } else {
-          feedHasMore = false
-          document.getElementById('empty-state').classList.add('show'); renderEmptyConnections()
-        }
+        more = data.has_more || false
+        newProfiles = (data.profiles || []).filter(p => !shown.has(p.id))
+        feedHasMore = more || page > 0
+      }
+      if (newProfiles.length > 0) {
+        const prevLen = profiles.length
+        profiles = [...profiles, ...newProfiles]
+        // Add new cards to stack
+        const stack = document.getElementById('card-stack')
+        newProfiles.forEach((profile, i) => stack.appendChild(buildCard(profile, prevLen + i)))
+        showCard(currentIndex)
       } else {
         feedHasMore = false
         document.getElementById('empty-state').classList.add('show'); renderEmptyConnections()
