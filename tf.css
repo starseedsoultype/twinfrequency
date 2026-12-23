@@ -441,3 +441,68 @@ button.set-row:hover b{text-decoration:underline}
   .origin-grid{grid-template-columns:1fr 1fr}
   .modal-sheet{padding:22px 16px 8px}
 }
+
+/* Library (23.12.2026) */
+.lib{min-height:0;overflow-y:auto;display:block;outline:none}
+.lib-home{width:100%;max-width:1120px;margin:0 auto;padding:clamp(12px,2.6vh,28px) 24px 28px}
+.lib-top{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lib-top h1{font-size:clamp(30px,min(3.4vw,6vh),42px);font-weight:400;line-height:1.2;color:var(--blue)}
+.lib-top .field{max-width:400px;height:50px;margin:0;padding-left:48px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231F5FAE' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 16px center}
+.lib-home h2{font-size:22px;font-weight:500;line-height:1.3;color:var(--blue);margin:clamp(12px,2.6vh,24px) 0 10px}
+.lib-origins{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
+.lib-origin{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 15px/1.2 var(--font);color:var(--text);background:#fff;border:2px solid transparent;border-radius:14px;padding:10px 4px;cursor:pointer}
+.lib-origin img{width:clamp(56px,11vh,84px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover}
+.lib-origin:hover{border-color:var(--sky)}
+.lib-origin.mine{background:#F3FFE0;border-color:var(--lime)}
+.lib-origin small{position:absolute;top:-10px;font-size:13px;color:var(--lime-ink);background:var(--lime);border-radius:99px;padding:3px 10px}
+.lib-conns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button.conn-row{width:100%;text-align:left;font-family:var(--font);cursor:pointer}
+.lib-home [hidden],.lib [hidden]{display:none}
+.lib-none{text-align:center;font-size:19px;color:var(--muted);padding:40px 0}
+.lib .res-hero{padding:clamp(20px,4vh,44px) 0}
+.lib .res-hero .wrap,.lib .res-body{max-width:1120px}
+.lib .res-hero .h1:focus{outline:none}
+.lib .res-hero .lead{margin-bottom:0}
+.lib .pair img{width:min(42%,30vh)}
+.conn-orb{display:flex;justify-content:center}
+.conn-orb i{width:min(170px,26vh);aspect-ratio:1;border-radius:50%;border:5px solid #fff;opacity:.85}
+.conn-orb i+i{margin-left:-7%}
+.lib .res-body{grid-template-columns:1fr 1fr;padding-top:24px;padding-bottom:28px;gap:16px}
+.lib .res-card{padding:22px 26px}
+.lib .res-card h2{font-size:23px;margin-bottom:8px}
+.lib .res-card p{font-size:18px}
+.lib .res-card:nth-child(4){border-top-color:var(--ice)}
+.lib-wide{grid-column:1/-1;background:#fff;border-radius:14px;padding:22px 26px}
+.lib-wide h2{font-size:23px;font-weight:500;line-height:1.25;color:var(--blue);margin-bottom:12px}
+.lib-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.lib-tags li{font-size:17px;line-height:1.3;background:var(--bg-soft);border-radius:99px;padding:9px 18px}
+.lib-warm{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.lib-warm .origin-option{font-size:17px;padding:8px 18px 8px 8px}
+.lib-warm .btn{margin-left:auto}
+.lib-check{grid-column:1/-1;text-align:center;padding-top:4px}
+a.lib-story{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;border-radius:14px;padding:24px 26px;color:#fff}
+.lib-story b{display:block;font-size:24px;font-weight:400;line-height:1.25;color:var(--lime)}
+.lib-story span{font-size:17px}
+.lib-story i{flex:none;font-style:normal;font-weight:500;color:var(--ice)}
+.lib-story:hover i{text-decoration:underline}
+.lib-origin:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+@media (max-width:760px){
+  .lib-home{padding:14px 12px 20px}
+  .lib-top{display:block}
+  .lib-top .field{max-width:none;margin-top:10px}
+  .lib-origins{grid-template-columns:repeat(3,1fr)}
+  .lib-origin{font-size:15px}
+  .lib-origin img{width:68px}
+  .lib-conns,.lib .res-body{grid-template-columns:1fr}
+  .lib .res-hero .wrap{gap:18px;padding:0 16px}
+  .lib .pair{order:-1}
+  .lib .pair img{width:118px}
+  .conn-orb{order:-1}
+  .conn-orb i{width:96px}
+  .lib .res-body{padding:12px 12px 20px;gap:12px}
+  .lib .res-card,.lib-wide{padding:18px}
+  .lib-warm .origin-option,.lib-warm .btn,.lib-check .btn{width:100%}
+  .lib-check .btn,.lib-warm .btn{padding:16px 12px}
+  a.lib-story{display:block;padding:20px 18px}
+  .lib-story i{display:block;margin-top:10px}
+}
