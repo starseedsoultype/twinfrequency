@@ -1,7 +1,7 @@
 // Origin letter sequence.
 // POST /functions/v1/origin-sequence
-// { action: "run" }  from pg_cron, service role only. Does nothing while switched off.
-// { action: "status" | "set_enabled" | "test" }  from the admin page, admin only.
+// { action: "run" }  from pg_cron, X-Cron-Secret or service role only. Does nothing while switched off.
+// { action: "status" | "set_enabled" | "test" }  from the admin page, admin only (pg_cron may also read status).
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
@@ -201,17 +201,26 @@ async function test(typeName: string, to: string) {
   return { to, typeName, results }
 }
 
+// The same secret the other pg_cron jobs use. It does not change when the project API keys do.
+async function isCron(req: Request): Promise<boolean> {
+  const given = req.headers.get("X-Cron-Secret")
+  if (!given) return false
+  const { data } = await supabase.from("bot_config").select("value").eq("key", "cron_secret").maybeSingle()
+  return !!data?.value && given === data.value
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   try {
     const token = (req.headers.get("Authorization") ?? "").replace("Bearer ", "")
     const body = await req.json().catch(() => ({}))
-    const isService = !!token && token === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")
+    const isService = (!!token && token === Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")) || await isCron(req)
 
     if (body.action === "run") {
       if (!isService) return json({ error: "Forbidden" }, 403)
       return json(await run())
     }
+    if (body.action === "status" && isService) return json(await status())
 
     const { data: { user } } = await supabase.auth.getUser(token)
     if (!user) return json({ error: "Unauthorized" }, 401)
